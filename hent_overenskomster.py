@@ -266,6 +266,9 @@ def find_kl(h: Henter) -> list[Dokument]:
 
 
 MEDST_NR = re.compile(r"/(\d{3}-\d{2})(?:-|/|$)")
+# Cirkulærer fra 2008 og før har datoer i stedet for numre (fx /20081212-titel/). Vi henter fra 2009 og frem,
+# så en side kun med den slags links betyder, at listen er læst så langt, vi vil.
+MEDST_GAMMEL = re.compile(r"/(?:19|20)\d{6}(?:-|/|$)")
 MEDST_ERSTATTER = re.compile(r"(?:afløser|erstatter|ophæver)[^.]{0,200}?(\d{3}-\d{2})", re.I)
 
 
@@ -301,6 +304,9 @@ def find_medst(h: Henter, indeks: dict | None = None, tidlig_stop: bool = False,
             break
         if not genkendte:
             if not links:   # tom side: listen er slut
+                komplet = True
+            elif any(MEDST_GAMMEL.search(a["href"]) for a in links):   # nået cirkulærer fra før 2009
+                log.info("Medst side %d: kun cirkulærer fra før 2009, listen er læst så langt, vi henter", n)
                 komplet = True
             else:   # links, vi ikke kan tolke: stop, men marker ikke listen som læst helt
                 log.warning("Medst side %d: %d links uden genkendeligt nummer, stopper uden at markere listen som komplet", n, len(links))
