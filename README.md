@@ -50,7 +50,7 @@ Alt ligger i mappen `arkiv`:
 
 Hentningen kører automatisk hver nat ca. kl. 02.17 i GitHub Actions (`.github/workflows/natlig-hentning.yml`), så pc'en ikke skal være tændt. Filerne gemmes i Azure (`stoverenskomster`, container `arkiv`). Den kan også startes manuelt under fanen Actions, "Natlig hentning", "Run workflow".
 
-Login i Azure sker uden gemt adgangskode (OIDC). Det kræver tre variabler under Settings, Secrets and variables, Actions, Variables: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` og `AZURE_SUBSCRIPTION_ID`. App-registreringen `overenskomster-github` i Entra har kun rollen Storage Blob Data Contributor på `stoverenskomster`.
+Login i Azure sker uden gemt adgangskode (OIDC). ID'erne (ikke hemmelige) står i workflowet. App-registreringen `overenskomster-github` i Entra har kun rollen Storage Blob Data Contributor på `stoverenskomster`.
 
 Scriptet spørger kilderne, om filen er ændret, før det henter den. Kørslerne efter den første går derfor hurtigt.
 

@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "17 1 * * *"   # ca. kl. 02:17 dansk vintertid (03:17 sommertid)
   workflow_dispatch:        # kan også startes manuelt under Actions
+  push:                     # testkørsel, når selve workflowet ændres
+    branches: [main]
+    paths: [.github/workflows/natlig-hentning.yml]
 
 permissions:
   id-token: write   # login i Azure uden gemt adgangskode (OIDC)
@@ -26,7 +29,7 @@ jobs:
       - run: pip install -r requirements.txt
       - uses: azure/login@v2
         with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          client-id: e0f1fc76-43a0-41ce-a008-64bb0ecd758b   # app-identiteten overenskomster-github
+          tenant-id: db6a2304-951f-4fb8-84fc-5279cf6ba822
+          subscription-id: eaee7af3-303b-49dd-aeef-ed870cf5ec99   # abonnement AIcustom
       - run: python hent_overenskomster.py --azure https://stoverenskomster.blob.core.windows.net
