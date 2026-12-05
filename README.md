@@ -48,11 +48,9 @@ Alt ligger i mappen `arkiv`:
 
 ## Kør hver nat
 
-Åbn Opgavestyring (Task Scheduler), vælg "Opret grundlæggende opgave" og vælg dagligt kl. 03.00. Som handling vælger du "Start et program" med disse værdier:
+Hentningen kører automatisk hver nat ca. kl. 02.17 i GitHub Actions (`.github/workflows/natlig-hentning.yml`), så pc'en ikke skal være tændt. Filerne gemmes i Azure (`stoverenskomster`, container `arkiv`). Den kan også startes manuelt under fanen Actions, "Natlig hentning", "Run workflow".
 
-- Program: `C:\Users\<dig>\Documents\overenskomster\hente-script\.venv\Scripts\python.exe`
-- Argumenter: `hent_overenskomster.py`
-- Start i: `C:\Users\<dig>\Documents\overenskomster\hente-script`
+Login i Azure sker uden gemt adgangskode (OIDC). Det kræver tre variabler under Settings, Secrets and variables, Actions, Variables: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` og `AZURE_SUBSCRIPTION_ID`. App-registreringen `overenskomster-github` i Entra har kun rollen Storage Blob Data Contributor på `stoverenskomster`.
 
 Scriptet spørger kilderne, om filen er ændret, før det henter den. Kørslerne efter den første går derfor hurtigt.
 
