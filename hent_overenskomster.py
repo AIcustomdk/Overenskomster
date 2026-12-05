@@ -267,10 +267,13 @@ MEDST_NR = re.compile(r"/(\d{3}-\d{2})-")
 MEDST_ERSTATTER = re.compile(r"(?:afløser|erstatter|ophæver)[^.]{0,200}?(\d{3}-\d{2})", re.I)
 
 
-def find_medst(h: Henter, indeks: dict | None = None, maks_sider: int = MEDST_MAKS_SIDER) -> list[Dokument]:
-    """Gennemgår cirkulærelisten. Kendte cirkulærer (fra indekset) slås ikke op igen,
-    så natlige kørsler kun besøger nye cirkulærer."""
+def find_medst(h: Henter, indeks: dict | None = None, tidlig_stop: bool = False,
+               maks_sider: int = MEDST_MAKS_SIDER) -> tuple[list[Dokument], bool]:
+    """Gennemgår cirkulærelisten. Kendte cirkulærer (fra indekset) slås ikke op igen.
+    tidlig_stop: stop efter nogle sider kun med kendte cirkulærer. Bruges kun, når listen
+    tidligere er gennemgået helt. Returnerer (dokumenter, om listen blev læst helt til bunden)."""
     indeks = indeks or {}
+    komplet = False
     kendte = {k.split(":", 1)[1]: p for k, p in indeks.items() if k.startswith("medst:") and p.get("versioner")}
     cirkulærer: dict[str, tuple[str, str]] = {}
     sider_uden_nye = 0
@@ -289,9 +292,10 @@ def find_medst(h: Henter, indeks: dict | None = None, maks_sider: int = MEDST_MA
                 ukendte += m.group(1) not in kendte
         log.info("Medst side %d: %d nye cirkulærer", n, nye)
         if nye == 0:   # tom side eller kun gentagelser: listen er slut
+            komplet = True
             break
         sider_uden_nye = 0 if ukendte else sider_uden_nye + 1
-        if kendte and sider_uden_nye >= MEDST_STOP_EFTER_KENDTE:
+        if tidlig_stop and sider_uden_nye >= MEDST_STOP_EFTER_KENDTE:
             log.info("Medst: %d sider i træk uden nye cirkulærer, stopper", sider_uden_nye)
             break
 
@@ -315,7 +319,7 @@ def find_medst(h: Henter, indeks: dict | None = None, maks_sider: int = MEDST_MA
         år = "20" + nr[-2:]
         docs.append(Dokument("medst", f"medst:{nr}", titel or nr, rens_url(pdf), "Stat",
                              "Cirkulære", nr, år, side, {"erstatter": erstatter}, type="Cirkulære"))
-    return docs
+    return docs, komplet
 
 
 def find_privat(h: Henter) -> list[Dokument]:
@@ -352,7 +356,7 @@ def fjern_dubletter(docs: list[Dokument]) -> list[Dokument]:
     return ud
 
 
-KILDER = {"kl": find_kl, "medst": find_medst, "privat": find_privat}
+KILDER = {"kl": find_kl, "medst": lambda h: find_medst(h)[0], "privat": find_privat}
 
 
 # ---------------------------------------------------------------- lager
@@ -421,7 +425,13 @@ def læs_indeks(lager: Lager) -> dict:
     for p in indeks.values():   # ældre kørsler på Windows gemte stier med '\'
         for v in p.get("versioner", []):
             v["fil"] = v.get("fil", "").replace("\\", "/")
-    return indeks
+    # Første version oprettede tomme poster for fejlede hentninger. De ryddes væk.
+    return {k: p for k, p in indeks.items() if p.get("versioner") or p.get("titel")}
+
+
+def læs_status(lager: Lager) -> dict:
+    data = lager.læs("status.json")
+    return json.loads(data.decode("utf-8")) if data else {}
 
 
 def gem_indeks(lager: Lager, indeks: dict) -> None:
@@ -434,18 +444,20 @@ def csv_bytes(rækker: list[list]) -> bytes:
     return ("﻿" + buf.getvalue()).encode("utf-8")   # BOM, så Excel viser æøå rigtigt
 
 
-def log_ændring(lager: Lager, rækker: list[list[str]]) -> None:
-    if not rækker:
+FORSVUNDET = "Forsvundet fra kilden"
+
+
+def log_ændring(lager: Lager, rækker: list[list[str]], genfundne: set[str] | None = None) -> None:
+    """Tilføj rækker til aendringer.csv. Dokumenter, der er dukket op igen, får deres
+    'forsvundet'-rækker fjernet, så loggen ikke viser falske forsvindinger."""
+    genfundne = genfundne or set()
+    if not rækker and not genfundne:
         return
+    hoved = ["Tidspunkt", "Hændelse", "Nøgle", "Område", "Titel", "URL"]
     gammel = lager.læs("aendringer.csv")
-    if gammel:
-        tekst = gammel.decode("utf-8-sig")
-        buf = io.StringIO()
-        csv.writer(buf, delimiter=";", lineterminator="\r\n").writerows(rækker)
-        data = ("﻿" + tekst + buf.getvalue()).encode("utf-8")
-    else:
-        data = csv_bytes([["Tidspunkt", "Hændelse", "Nøgle", "Område", "Titel", "URL"]] + rækker)
-    lager.skriv("aendringer.csv", data, "text/csv; charset=utf-8")
+    eksisterende = list(csv.reader(io.StringIO(gammel.decode("utf-8-sig")), delimiter=";")) if gammel else [hoved]
+    eksisterende = [r for r in eksisterende if not (len(r) > 2 and r[1] == FORSVUNDET and r[2] in genfundne)]
+    lager.skriv("aendringer.csv", csv_bytes(eksisterende + rækker), "text/csv; charset=utf-8")
 
 
 def hent_og_gem(h: Henter, lager: Lager, d: Dokument, indeks: dict, ændringer: list) -> bool:
@@ -493,13 +505,17 @@ def hent_og_gem(h: Henter, lager: Lager, d: Dokument, indeks: dict, ændringer: 
     return True
 
 
-def marker_forsvundne(indeks: dict, fundne: set[str], kilder: list[str], ændringer: list) -> None:
+def marker_forsvundne(indeks: dict, fundne: set[str], kilder: list[str], ændringer: list) -> set[str]:
+    """Markér dokumenter fra de fuldt gennemgåede kilder, som ikke blev fundet. Returnerer genfundne."""
+    genfundne = set()
     for nøgle, post in indeks.items():
-        if post.get("kilde") in kilder and nøgle not in fundne and not post.get("forsvundet"):
+        if nøgle in fundne:
+            if post.pop("forsvundet", None):
+                genfundne.add(nøgle)
+        elif post.get("kilde") in kilder and not post.get("forsvundet"):
             post["forsvundet"] = nu()
-            ændringer.append([nu(), "Forsvundet fra kilden", nøgle, post.get("område", ""), post.get("titel", ""), ""])
-        elif nøgle in fundne and post.get("forsvundet"):
-            post.pop("forsvundet")
+            ændringer.append([nu(), FORSVUNDET, nøgle, post.get("område", ""), post.get("titel", ""), ""])
+    return genfundne
 
 
 def skriv_katalog(lager: Lager, indeks: dict) -> None:
@@ -507,7 +523,10 @@ def skriv_katalog(lager: Lager, indeks: dict) -> None:
                "Seneste fil", "URL", "Forsvundet", "Fejl"]]
     for nøgle, p in sorted(indeks.items()):
         v = p["versioner"][-1] if p["versioner"] else {}
-        rækker.append([p.get("område"), p.get("type", ""), p.get("kilde"), p.get("gruppe"), p.get("nummer"),
+        if not p.get("versioner") and not p.get("titel"):
+            continue
+        type_ = p.get("type") or ("Cirkulære" if p.get("kilde") == "medst" else dokumenttype(p.get("titel", "")))
+        rækker.append([p.get("område"), type_, p.get("kilde"), p.get("gruppe"), p.get("nummer"),
                        p.get("runde"), p.get("titel"), len(p["versioner"]), v.get("fil", ""),
                        v.get("url") or p.get("url", ""), p.get("forsvundet", ""), p.get("fejl", "")])
     lager.skriv("katalog.csv", csv_bytes(rækker), "text/csv; charset=utf-8")
@@ -524,14 +543,21 @@ def main() -> int:
     ap.add_argument("--container", default=os.environ.get("OVERENSKOMST_CONTAINER", "arkiv"))
     args = ap.parse_args()
 
-    ARKIV.mkdir(exist_ok=True)   # log.txt ligger altid lokalt
-    logging.basicConfig(
-        level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
-        handlers=[logging.StreamHandler(sys.stdout), logging.FileHandler(ARKIV / "log.txt", encoding="utf-8")],
-    )
+    ARKIV.mkdir(exist_ok=True)
+    kørselslog = io.StringIO()   # denne kørsels log, som også gemmes i lageret
+    handlers = [logging.StreamHandler(sys.stdout), logging.StreamHandler(kørselslog)]
+    if not args.azure:
+        handlers.append(logging.FileHandler(ARKIV / "log.txt", encoding="utf-8"))
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", handlers=handlers)
+    logging.getLogger("azure").setLevel(logging.WARNING)   # Azure-pakken logger ellers hvert HTTP-kald
     lager: Lager = AzureLager(args.azure, args.container) if args.azure else LokaltLager(ARKIV)
     log.info("Gemmer i %s", lager.beskrivelse())
-    return kør(lager, args.kun or list(KILDER), args.tørkørsel)
+    try:
+        return kør(lager, args.kun or list(KILDER), args.tørkørsel)
+    finally:
+        if args.azure and not args.tørkørsel:
+            gammel = (lager.læs("log.txt") or b"").decode("utf-8", "replace")
+            lager.skriv("log.txt", (gammel + kørselslog.getvalue()).encode("utf-8"), "text/plain; charset=utf-8")
 
 
 def kør(lager: Lager, kilder: list[str], tørkørsel: bool = False) -> int:
@@ -540,13 +566,23 @@ def kør(lager: Lager, kilder: list[str], tørkørsel: bool = False) -> int:
     ændringer: list[list[str]] = []
     fundne: set[str] = set()
 
+    status = læs_status(lager)
     for k in list(kilder):
-        docs = find_medst(h, indeks) if k == "medst" else KILDER[k](h)
+        if k == "medst":
+            docs, komplet = find_medst(h, indeks, tidlig_stop=bool(status.get("medst_fuld")))
+            if komplet:
+                status["medst_fuld"] = nu()
+            else:
+                log.info("Medst: listen er ikke læst helt, så ingen cirkulærer markeres som forsvundne")
+                kilder.remove(k)
+        else:
+            docs = KILDER[k](h)
         docs = fjern_dubletter(docs)
         log.info("%s: %d dokumenter fundet", k, len(docs))
         if not docs:
             log.error("%s: intet fundet. Har siden ændret sig?", k)
-            kilder.remove(k)   # markér ikke alt som forsvundet
+            if k in kilder:
+                kilder.remove(k)   # markér ikke alt som forsvundet
             continue
         for i, d in enumerate(docs, 1):
             fundne.add(d.nøgle)
@@ -554,15 +590,17 @@ def kør(lager: Lager, kilder: list[str], tørkørsel: bool = False) -> int:
                 print(f"{d.område};{d.type};{d.nøgle};{d.runde};{d.titel};{d.url}")
                 continue
             if d.kilde == "medst" and indeks.get(d.nøgle, {}).get("versioner"):
+                indeks[d.nøgle].update(type="Cirkulære", set_senest=nu())
                 continue   # et cirkulære ændres ikke; en ny version får et nyt nummer
             hent_og_gem(h, lager, d, indeks, ændringer)
             if i % 25 == 0:
                 gem_indeks(lager, indeks)   # så et afbrudt run ikke mister det hele
 
     if not tørkørsel:
-        marker_forsvundne(indeks, fundne, kilder, ændringer)
+        genfundne = marker_forsvundne(indeks, fundne, kilder, ændringer)
         gem_indeks(lager, indeks)
-        log_ændring(lager, ændringer)
+        lager.skriv("status.json", json.dumps(status, ensure_ascii=False).encode("utf-8"), "application/json")
+        log_ændring(lager, ændringer, genfundne)
         skriv_katalog(lager, indeks)
         log.info("Færdig. %d ændringer. Arkiv: %s", len(ændringer), lager.beskrivelse())
     return 0
