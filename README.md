@@ -21,7 +21,18 @@ Tørkørslen viser, hvad scriptet finder, uden at hente PDF'er. Når den ser rig
 python hent_overenskomster.py
 ```
 
-Første kørsel tager 15 til 30 minutter, fordi scriptet holder 2 sekunders pause mellem hvert kald til samme hjemmeside.
+Første kørsel tager 1 til 2 timer (der er ca. 1.500 statslige cirkulærer), fordi scriptet holder 2 sekunders pause mellem hvert kald til samme hjemmeside.
+
+## Gem i Azure i stedet for på pc'en
+
+```powershell
+az login
+python hent_overenskomster.py --azure https://stoverenskomster.blob.core.windows.net
+```
+
+Scriptet logger ind med din Azure-konto (eller med en managed identity, når det kører i Azure). Kontoen skal have rollen **Storage Blob Data Contributor** på lagerkontoen `stoverenskomster`. Alt gemmes i containeren `arkiv`. Kun `log.txt` ligger lokalt.
+
+Du kan også sætte miljøvariablen `OVERENSKOMST_AZURE_URL`, så behøver du ikke `--azure`.
 
 ## Hvad der kommer ud
 
@@ -50,6 +61,9 @@ Scriptet spørger kilderne, om filen er ændret, før det henter den. Kørslerne
 - **Scriptet giver sig til kende** som "AIcustom-overenskomstarkiv" og overholder robots.txt.
 - **DI og Dansk Erhverv er spærret** i koden (`SPÆRREDE_DOMÆNER`), indtil de har givet tilladelse.
 - **Fast nøgle pr. overenskomst:** KL bruger nummeret (fx `kl:60.01`), så OK24- og OK26-versionen af samme overenskomst havner samme sted. Staten bruger cirkulærenummeret, og scriptet noterer, hvilket nummer et cirkulære erstatter.
+- **Statens cirkulærer** ændres aldrig; en ny version får et nyt nummer. Kendte cirkulærer slås derfor ikke op igen, og natlige kørsler går hurtigt.
+- **robots.txt:** Blokerede links skrives i loggen. TEKNIQ forbyder robotter at hente deres PDF'er, så TEKNIQ er slået fra (`TEKNIQ_AKTIV`).
+- **Dokumenttype:** Hvert dokument markeres som Overenskomst, Aftale, Cirkulære, Vejledning eller Andet.
 - **Kilden giver ingen resultater:** Hvis en kilde pludselig ikke giver noget, markeres dokumenterne ikke som forsvundne. Det sker typisk, fordi hjemmesiden er lavet om. Tjek `log.txt`.
 
 ## Mangler i denne version
