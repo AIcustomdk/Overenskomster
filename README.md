@@ -4,15 +4,15 @@ Scriptet henter overenskomster fra KL, Medarbejder- og Kompetencestyrelsen og en
 
 ## Første gang (Windows)
 
-1. Installér Python 3.11 eller nyere fra python.org. Sæt flueben i "Add Python to PATH".
+1. Installér Python 3.11 eller nyere fra python.org, og installér Git for Windows (`winget install --id Git.Git -e`).
 2. Læg mappen `hente-script` i fx `Dokumenter\overenskomster`.
 3. Åbn PowerShell i mappen og kør:
 
 ```powershell
-python -m venv .venv
+py -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-python hent_overenskomster.py --tørkørsel --kun kl
+python hent_overenskomster.py --tørkørsel --kun kl   # 'python' virker, når .venv er aktiveret
 ```
 
 Tørkørslen viser, hvad scriptet finder, uden at hente PDF'er. Når den ser rigtig ud, kører du det for alvor:
