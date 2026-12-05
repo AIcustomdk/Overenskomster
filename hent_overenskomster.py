@@ -8,7 +8,9 @@ Kilder i denne version:
 
 Ikke med (se README): OK-portalen (regioner), DI og Dansk Erhverv.
 
-Kør:  python hent_overenskomster.py            (alle kilder)
+Kør:  python hent_overenskomster.py            (alle kilder, gem i mappen arkiv)
+      python hent_overenskomster.py --azure https://stoverenskomster.blob.core.windows.net
+                                               (gem i Azure-containeren "arkiv")
       python hent_overenskomster.py --kun kl   (kun én kilde: kl, medst, privat)
       python hent_overenskomster.py --tørkørsel (find dokumenter, men hent ikke PDF'er)
 """
@@ -17,8 +19,10 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import logging
+import os
 import re
 import sys
 import time
@@ -53,17 +57,20 @@ KL_SIDER = [
 KL_SPRING_OVER_GRUPPER = {"vejledninger", "faq", "genveje", "historiske vejledninger"}
 
 MEDST_LISTE = "https://cirkulaere.medst.dk/love-regler-og-aftaler/cirkulaerer/"
-MEDST_MAKS_SIDER = 40
+MEDST_MAKS_SIDER = 400       # listen går tilbage til ca. 2007
+MEDST_STOP_EFTER_KENDTE = 3  # stop, når så mange sider i træk kun har kendte cirkulærer
 
 TEKNIQ_LISTE = "https://www.tekniq.dk/dit-personale/overenskomster-og-lokalaftaler/se-alle-overenskomster/"
+# TEKNIQ's robots.txt forbyder /media/, hvor PDF'erne ligger. Slås til, hvis TEKNIQ giver lov.
+TEKNIQ_AKTIV = False
 
-# Private overenskomster, der ligger som faste PDF-links (udvides løbende)
+# Private overenskomster, der ligger som faste PDF-links (udvides løbende).
+# Fjernet 2026-12-05 pga. døde links eller blokering: HORESTA koncept- og hoteloverenskomst,
+# 3F kantine- og industrioverenskomst (byggeri), Finans Danmark STOK (403).
 PRIVATE_PDF = [
     ("HORESTA", "HORESTA-HK overenskomst 2025-2028", "https://www.horesta.dk/media/qf1dopbc/horesta_hk_overenskomst_2025-2028_samlet_final.pdf"),
-    ("HORESTA", "Konceptoverenskomst 2025-2028", "https://www.horesta.dk/media/ebibawfl/konceptoverenskomst-2025-2028-final-samlet.pdf"),
     ("HORESTA", "Elevoverenskomsten 2025-2028", "https://horesta.dk/media/kz0bsou2/2025-2028-elevoverenskomsten_final.pdf"),
     ("HORESTA", "Caféoverenskomst 2025-2028", "https://www.horesta.dk/media/tzln4j2g/cafeoverenskomst-2025-2028_final_samlet.pdf"),
-    ("Finans Danmark", "Standardoverenskomsten for finanssektoren (STOK) 2025-2028", "https://arbejdsgiver.finansdanmark.dk/system/files/documents/2025-05/Stok_2025-2028.pdf"),
     ("3F", "Bygningsoverenskomsten 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/byggegruppen/overenskomster/bygningsoverenskomsten-2025-2028_002.pdf"),
     ("3F", "Gulvoverenskomsten 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/byggegruppen/overenskomster/gulvoverenskomsten-2025-2028.pdf"),
     ("3F", "Industri- og VVS-overenskomsten 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/industrigruppen/overenskomster/industri--og-vvs-overenskomsten-2025-2028.pdf"),
@@ -71,18 +78,15 @@ PRIVATE_PDF = [
     ("3F", "Industriens organisationsaftaler", "https://www.3f.dk/-/media/files/artikler/overenskomst/industrigruppen/overenskomster/industriens_organisationsaftaler.pdf"),
     ("3F", "Skadeserviceoverenskomsten (3F og DI) 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/privat-service/overenskomster/skadeserviceoverenskomsten-mellem-3f-og-di-2025-2028.pdf"),
     ("3F", "Restaurantoverenskomst, fastløn (DE) 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/privat-service/overenskomster/restaurantoverenskomst-fastloen-de-2025-2028.pdf"),
-    ("3F", "Kantineoverenskomst 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/privat-service/overenskomster/kantineoverenskomst---2025-2028.pdf"),
     ("3F", "Cafeterieroverenskomst 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/privat-service/overenskomster/cafeterier-overenskomst-2025-28.pdf"),
     ("3F", "DE-overenskomst for Netto 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/transportgruppen/dea---overenskomst-for-netto-2025-2028.pdf"),
     ("Blik & Rør", "Industri- og VVS-overenskomsten 2025-2028", "https://blikroer.dk/sites/default/files/2026-06/Endelig%20Industri-%20og%20VVS%20overenskomst%202025-2028_1.pdf"),
     ("Dansk Journalistforbund", "Industriens Overenskomst 2025-2028", "https://www.djf.dk/wp-content/uploads/2025/06/industriens_OK_1025-28.pdf"),
     ("Coop", "Butiksoverenskomsten 2025-2028", "https://coop.dk/media/0jadsbh0/butiksoverenskomsten-2025-2028.pdf"),
     ("Coop", "Coop håndværkeroverenskomst 2025", "https://coop.dk/media/1vfejysa/coop-haandvaerkeroverenskomst-2025.pdf"),
-    ("3F", "Industrioverenskomsten (byggeri) 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/byggegruppen/overenskomster/industrioverenskomsten-2025-2028_001.pdf"),
     ("3F", "SKANOL transport- og logistikoverenskomst 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/transportgruppen/skanol---transport--og-logistikoverenskomst-2025-2028.pdf"),
     ("3F", "DIO II overenskomst for Hjem-IS 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/transportgruppen/dio-ii-overenskomst-for-hjem-is-2025-2028.pdf"),
     ("Blik & Rør", "Særoverenskomst VVS-området 2025-2028", "https://blikroer.dk/sites/default/files/2026-06/S%C3%A6roverenskomst%20VVS-omr%C3%A5det%202025%20-%202028.pdf"),
-    ("HORESTA", "Hoteloverenskomst, fastløn 2025-2028", "https://shop.horesta.dk/media/l0rn3zju/hoteloverenskomst-fastloen-2025-2028_final_samlet-20-05-25.pdf"),
     ("DM", "Arkitektoverenskomsten 2025-2028", "https://dm.dk/media/l3nch4oe/arkitektoverenskomsten-2025-2028.pdf"),
 ]
 
@@ -106,6 +110,7 @@ class Dokument:
     runde: str = ""       # OK24, OK26, 2025-2028 ...
     side: str = ""        # siden, hvor linket blev fundet
     ekstra: dict = field(default_factory=dict)
+    type: str = ""        # Overenskomst, Aftale, Cirkulære, Vejledning, Andet
 
 
 # ---------------------------------------------------------------- netværk
@@ -133,7 +138,10 @@ class Henter:
             except requests.RequestException:
                 self._robots[host] = None  # ingen robots.txt = tilladt
         rp = self._robots[host]
-        return rp is None or rp.can_fetch(USER_AGENT, url)
+        if rp is not None and not rp.can_fetch(USER_AGENT, url):
+            log.warning("Blokeret af robots.txt: %s", url)
+            return False
+        return True
 
     def _vent(self, url: str) -> None:
         host = urlparse(url).netloc
@@ -211,6 +219,21 @@ def normaliser_runde(r: str) -> str:
     return f"OK{m.group(1)}" if m else ""
 
 
+VEJLEDNING_ORD = ("vejledning", "faq", "præsentation", "pjece", "plakat", "brev ", "brev til", "materialesamling",
+                  "årshjul", "q&a", "orientering", "lpnyt", "fælles billeder", "håndbog", "vejledende")
+
+
+def dokumenttype(titel: str) -> str:
+    t = titel.lower()
+    if any(o in t for o in VEJLEDNING_ORD):
+        return "Vejledning"
+    if "overenskomst" in t:
+        return "Overenskomst"
+    if re.search(r"aftale|protokollat|reglement|forlig", t):
+        return "Aftale"
+    return "Andet"
+
+
 # ---------------------------------------------------------------- kilder
 
 def find_kl(h: Henter) -> list[Dokument]:
@@ -234,7 +257,8 @@ def find_kl(h: Henter) -> list[Dokument]:
             gl = docs.get(nøgle)
             if gl and gl.runde >= runde:
                 continue
-            docs[nøgle] = Dokument("kl", nøgle, titel, url, "Kommune", gruppe, nr, runde, side)
+            docs[nøgle] = Dokument("kl", nøgle, titel, url, "Kommune", gruppe, nr, runde, side,
+                                   type=dokumenttype(titel))
         log.info("KL %s: %d dokumenter", side.rsplit("/", 1)[-1], len(docs) - docs_før)
     return list(docs.values())
 
@@ -243,26 +267,42 @@ MEDST_NR = re.compile(r"/(\d{3}-\d{2})-")
 MEDST_ERSTATTER = re.compile(r"(?:afløser|erstatter|ophæver)[^.]{0,200}?(\d{3}-\d{2})", re.I)
 
 
-def find_medst(h: Henter, maks_sider: int = MEDST_MAKS_SIDER) -> list[Dokument]:
+def find_medst(h: Henter, indeks: dict | None = None, maks_sider: int = MEDST_MAKS_SIDER) -> list[Dokument]:
+    """Gennemgår cirkulærelisten. Kendte cirkulærer (fra indekset) slås ikke op igen,
+    så natlige kørsler kun besøger nye cirkulærer."""
+    indeks = indeks or {}
+    kendte = {k.split(":", 1)[1]: p for k, p in indeks.items() if k.startswith("medst:") and p.get("versioner")}
     cirkulærer: dict[str, tuple[str, str]] = {}
+    sider_uden_nye = 0
     for n in range(1, maks_sider + 1):
         soup = h.html(f"{MEDST_LISTE}?pageNumber={n}")
         if soup is None:
             break
-        nye = 0
-        links = soup.select("a[href*='/cirkulaerer/20']")
+        links = soup.select("a[href*='/cirkulaerer/']")
+        nye = ukendte = 0
         for a in links:
             url = urljoin(MEDST_LISTE, a["href"])
             m = MEDST_NR.search(url)
             if m and m.group(1) not in cirkulærer:
                 cirkulærer[m.group(1)] = (url, a.get_text(" ", strip=True))
                 nye += 1
+                ukendte += m.group(1) not in kendte
         log.info("Medst side %d: %d nye cirkulærer", n, nye)
-        if not links:   # Medst' sideopdeling er ustabil, så stop først når en side er tom
+        if nye == 0:   # tom side eller kun gentagelser: listen er slut
+            break
+        sider_uden_nye = 0 if ukendte else sider_uden_nye + 1
+        if kendte and sider_uden_nye >= MEDST_STOP_EFTER_KENDTE:
+            log.info("Medst: %d sider i træk uden nye cirkulærer, stopper", sider_uden_nye)
             break
 
     docs = []
     for nr, (side, titel) in sorted(cirkulærer.items()):
+        if nr in kendte:   # brug det, vi allerede ved, i stedet for at slå siden op igen
+            p = kendte[nr]
+            docs.append(Dokument("medst", f"medst:{nr}", p.get("titel") or titel, p["versioner"][-1]["url"], "Stat",
+                                 "Cirkulære", nr, p.get("runde", ""), p.get("side", side),
+                                 p.get("ekstra", {}), type="Cirkulære"))
+            continue
         soup = h.html(side)
         if soup is None:
             continue
@@ -274,14 +314,14 @@ def find_medst(h: Henter, maks_sider: int = MEDST_MAKS_SIDER) -> list[Dokument]:
         erstatter = sorted({x for x in MEDST_ERSTATTER.findall(tekst) if x != nr})
         år = "20" + nr[-2:]
         docs.append(Dokument("medst", f"medst:{nr}", titel or nr, rens_url(pdf), "Stat",
-                             "Cirkulære", nr, år, side, {"erstatter": erstatter}))
+                             "Cirkulære", nr, år, side, {"erstatter": erstatter}, type="Cirkulære"))
     return docs
 
 
 def find_privat(h: Henter) -> list[Dokument]:
-    docs = [Dokument("privat", f"privat:{slug(org)}:{slug(t)}", t, u, "Privat", org)
+    docs = [Dokument("privat", f"privat:{slug(org)}:{slug(t)}", t, u, "Privat", org, type=dokumenttype(t))
             for org, t, u in PRIVATE_PDF]
-    soup = h.html(TEKNIQ_LISTE)
+    soup = h.html(TEKNIQ_LISTE) if TEKNIQ_AKTIV else None
     if soup is not None:
         undersider = {urljoin(TEKNIQ_LISTE, a["href"]) for a in soup.select("a[href*='se-alle-overenskomster/']")}
         undersider.discard(TEKNIQ_LISTE)
@@ -293,11 +333,80 @@ def find_privat(h: Henter) -> list[Dokument]:
                 if a["href"].lower().split("?")[0].endswith(".pdf"):
                     t = a.get_text(" ", strip=True) or Path(urlparse(a["href"]).path).stem
                     docs.append(Dokument("privat", f"privat:tekniq:{slug(t)}", t,
-                                         rens_url(urljoin(side, a["href"])), "Privat", "TEKNIQ", side=side))
+                                         rens_url(urljoin(side, a["href"])), "Privat", "TEKNIQ", side=side,
+                                         type=dokumenttype(t)))
     return docs
 
 
+def fjern_dubletter(docs: list[Dokument]) -> list[Dokument]:
+    """Samme PDF kan stå flere steder under forskellige linktekster. Behold den første."""
+    set_: set[str] = set()
+    ud = []
+    for d in docs:
+        if d.url in set_:
+            continue
+        set_.add(d.url)
+        ud.append(d)
+    if len(ud) < len(docs):
+        log.info("Fjernede %d dubletter", len(docs) - len(ud))
+    return ud
+
+
 KILDER = {"kl": find_kl, "medst": find_medst, "privat": find_privat}
+
+
+# ---------------------------------------------------------------- lager
+
+class Lager:
+    """Hvor arkivet gemmes: en lokal mappe eller en Azure-container. Stier er altid med '/'."""
+
+    def læs(self, sti: str) -> bytes | None: ...
+    def skriv(self, sti: str, data: bytes, indholdstype: str = "application/octet-stream") -> None: ...
+    def beskrivelse(self) -> str: ...
+
+
+class LokaltLager(Lager):
+    def __init__(self, rod: Path) -> None:
+        self.rod = rod
+        rod.mkdir(parents=True, exist_ok=True)
+
+    def læs(self, sti: str) -> bytes | None:
+        f = self.rod / sti
+        return f.read_bytes() if f.exists() else None
+
+    def skriv(self, sti: str, data: bytes, indholdstype: str = "application/octet-stream") -> None:
+        f = self.rod / sti
+        f.parent.mkdir(parents=True, exist_ok=True)
+        tmp = f.with_name(f.name + ".tmp")
+        tmp.write_bytes(data)
+        tmp.replace(f)
+
+    def beskrivelse(self) -> str:
+        return str(self.rod)
+
+
+class AzureLager(Lager):
+    """Logger ind med DefaultAzureCredential: 'az login' på en pc, managed identity i Azure."""
+
+    def __init__(self, konto_url: str, container: str = "arkiv") -> None:
+        from azure.identity import DefaultAzureCredential
+        from azure.storage.blob import BlobServiceClient
+        self.c = BlobServiceClient(konto_url, credential=DefaultAzureCredential()).get_container_client(container)
+        self.navn = f"{konto_url.rstrip('/')}/{container}"
+
+    def læs(self, sti: str) -> bytes | None:
+        from azure.core.exceptions import ResourceNotFoundError
+        try:
+            return self.c.download_blob(sti).readall()
+        except ResourceNotFoundError:
+            return None
+
+    def skriv(self, sti: str, data: bytes, indholdstype: str = "application/octet-stream") -> None:
+        from azure.storage.blob import ContentSettings
+        self.c.upload_blob(sti, data, overwrite=True, content_settings=ContentSettings(content_type=indholdstype))
+
+    def beskrivelse(self) -> str:
+        return self.navn
 
 
 # ---------------------------------------------------------------- arkiv
@@ -306,31 +415,41 @@ def nu() -> str:
     return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
 
 
-def læs_indeks() -> dict:
-    f = ARKIV / "indeks.json"
-    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+def læs_indeks(lager: Lager) -> dict:
+    data = lager.læs("indeks.json")
+    indeks = json.loads(data.decode("utf-8")) if data else {}
+    for p in indeks.values():   # ældre kørsler på Windows gemte stier med '\'
+        for v in p.get("versioner", []):
+            v["fil"] = v.get("fil", "").replace("\\", "/")
+    return indeks
 
 
-def gem_indeks(indeks: dict) -> None:
-    f = ARKIV / "indeks.json"
-    tmp = f.with_suffix(".tmp")
-    tmp.write_text(json.dumps(indeks, ensure_ascii=False, indent=1), encoding="utf-8")
-    tmp.replace(f)
+def gem_indeks(lager: Lager, indeks: dict) -> None:
+    lager.skriv("indeks.json", json.dumps(indeks, ensure_ascii=False, indent=1).encode("utf-8"), "application/json")
 
 
-def log_ændring(rækker: list[list[str]]) -> None:
+def csv_bytes(rækker: list[list]) -> bytes:
+    buf = io.StringIO()
+    csv.writer(buf, delimiter=";", lineterminator="\r\n").writerows(rækker)
+    return ("﻿" + buf.getvalue()).encode("utf-8")   # BOM, så Excel viser æøå rigtigt
+
+
+def log_ændring(lager: Lager, rækker: list[list[str]]) -> None:
     if not rækker:
         return
-    f = ARKIV / "aendringer.csv"
-    ny = not f.exists()
-    with f.open("a", newline="", encoding="utf-8-sig") as fh:
-        w = csv.writer(fh, delimiter=";")
-        if ny:
-            w.writerow(["Tidspunkt", "Hændelse", "Nøgle", "Område", "Titel", "URL"])
-        w.writerows(rækker)
+    gammel = lager.læs("aendringer.csv")
+    if gammel:
+        tekst = gammel.decode("utf-8-sig")
+        buf = io.StringIO()
+        csv.writer(buf, delimiter=";", lineterminator="\r\n").writerows(rækker)
+        data = ("﻿" + tekst + buf.getvalue()).encode("utf-8")
+    else:
+        data = csv_bytes([["Tidspunkt", "Hændelse", "Nøgle", "Område", "Titel", "URL"]] + rækker)
+    lager.skriv("aendringer.csv", data, "text/csv; charset=utf-8")
 
 
-def hent_og_gem(h: Henter, d: Dokument, indeks: dict, ændringer: list) -> None:
+def hent_og_gem(h: Henter, lager: Lager, d: Dokument, indeks: dict, ændringer: list) -> bool:
+    """Returnerer True, hvis indekset er ændret."""
     post = indeks.setdefault(d.nøgle, {"versioner": []})
     sidste = post["versioner"][-1] if post["versioner"] else None
 
@@ -342,33 +461,36 @@ def hent_og_gem(h: Henter, d: Dokument, indeks: dict, ændringer: list) -> None:
             headers["If-Modified-Since"] = sidste["last_modified"]
 
     r = h.get(d.url, headers)
+    post.update(titel=d.titel, område=d.område, gruppe=d.gruppe, nummer=d.nummer, runde=d.runde,
+                kilde=d.kilde, side=d.side, type=d.type, url=d.url, ekstra=d.ekstra)
     if r is None:
-        return
-    post.update(titel=d.titel, område=d.område, gruppe=d.gruppe, nummer=d.nummer,
-                runde=d.runde, kilde=d.kilde, side=d.side, set_senest=nu(), ekstra=d.ekstra)
+        post["fejl"] = nu()
+        return True
+    post.pop("fejl", None)
+    post["set_senest"] = nu()
     if r.status_code == 304:
-        return
+        return True
     if not r.content.startswith(b"%PDF"):
         log.warning("Ikke en PDF: %s", d.url)
-        return
+        post["fejl"] = nu()
+        return True
 
     sha = hashlib.sha256(r.content).hexdigest()
     if sidste and sidste["sha256"] == sha:
         sidste.update(url=d.url, etag=r.headers.get("ETag"), last_modified=r.headers.get("Last-Modified"))
-        return
+        return True
 
-    mappe = ARKIV / "pdf" / slug(d.nøgle.replace(":", "-"))
-    mappe.mkdir(parents=True, exist_ok=True)
-    fil = mappe / f"{datetime.now():%Y-%m-%d}_{sha[:10]}.pdf"
-    fil.write_bytes(r.content)
+    sti = f"pdf/{slug(d.nøgle.replace(':', '-'))}/{datetime.now():%Y-%m-%d}_{sha[:10]}.pdf"
+    lager.skriv(sti, r.content, "application/pdf")
     post["versioner"].append({
-        "sha256": sha, "fil": str(fil.relative_to(ARKIV)), "url": d.url, "hentet": nu(),
+        "sha256": sha, "fil": sti, "url": d.url, "hentet": nu(),
         "etag": r.headers.get("ETag"), "last_modified": r.headers.get("Last-Modified"),
         "runde": d.runde, "titel": d.titel,
     })
     hændelse = "Ny" if sidste is None else "Ændret"
     ændringer.append([nu(), hændelse, d.nøgle, d.område, d.titel, d.url])
     log.info("%s: %s (%s)", hændelse, d.titel, d.nøgle)
+    return True
 
 
 def marker_forsvundne(indeks: dict, fundne: set[str], kilder: list[str], ændringer: list) -> None:
@@ -380,14 +502,15 @@ def marker_forsvundne(indeks: dict, fundne: set[str], kilder: list[str], ændrin
             post.pop("forsvundet")
 
 
-def skriv_katalog(indeks: dict) -> None:
-    with (ARKIV / "katalog.csv").open("w", newline="", encoding="utf-8-sig") as fh:
-        w = csv.writer(fh, delimiter=";")
-        w.writerow(["Område", "Kilde", "Gruppe", "Nummer", "Runde", "Titel", "Versioner", "Seneste fil", "URL", "Forsvundet"])
-        for nøgle, p in sorted(indeks.items()):
-            v = p["versioner"][-1] if p["versioner"] else {}
-            w.writerow([p.get("område"), p.get("kilde"), p.get("gruppe"), p.get("nummer"), p.get("runde"),
-                        p.get("titel"), len(p["versioner"]), v.get("fil", ""), v.get("url", ""), p.get("forsvundet", "")])
+def skriv_katalog(lager: Lager, indeks: dict) -> None:
+    rækker = [["Område", "Type", "Kilde", "Gruppe", "Nummer", "Runde", "Titel", "Versioner",
+               "Seneste fil", "URL", "Forsvundet", "Fejl"]]
+    for nøgle, p in sorted(indeks.items()):
+        v = p["versioner"][-1] if p["versioner"] else {}
+        rækker.append([p.get("område"), p.get("type", ""), p.get("kilde"), p.get("gruppe"), p.get("nummer"),
+                       p.get("runde"), p.get("titel"), len(p["versioner"]), v.get("fil", ""),
+                       v.get("url") or p.get("url", ""), p.get("forsvundet", ""), p.get("fejl", "")])
+    lager.skriv("katalog.csv", csv_bytes(rækker), "text/csv; charset=utf-8")
 
 
 # ---------------------------------------------------------------- main
@@ -396,40 +519,52 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--kun", choices=sorted(KILDER), action="append", help="kun denne kilde (kan gentages)")
     ap.add_argument("--tørkørsel", action="store_true", help="find dokumenter, men hent ingen PDF'er")
+    ap.add_argument("--azure", metavar="KONTO_URL", default=os.environ.get("OVERENSKOMST_AZURE_URL"),
+                    help="gem i Azure, fx https://stoverenskomster.blob.core.windows.net (ellers mappen arkiv)")
+    ap.add_argument("--container", default=os.environ.get("OVERENSKOMST_CONTAINER", "arkiv"))
     args = ap.parse_args()
 
-    ARKIV.mkdir(exist_ok=True)
+    ARKIV.mkdir(exist_ok=True)   # log.txt ligger altid lokalt
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
         handlers=[logging.StreamHandler(sys.stdout), logging.FileHandler(ARKIV / "log.txt", encoding="utf-8")],
     )
-    kilder = args.kun or list(KILDER)
+    lager: Lager = AzureLager(args.azure, args.container) if args.azure else LokaltLager(ARKIV)
+    log.info("Gemmer i %s", lager.beskrivelse())
+    return kør(lager, args.kun or list(KILDER), args.tørkørsel)
+
+
+def kør(lager: Lager, kilder: list[str], tørkørsel: bool = False) -> int:
     h = Henter()
-    indeks = læs_indeks()
+    indeks = læs_indeks(lager)
     ændringer: list[list[str]] = []
     fundne: set[str] = set()
 
-    for k in kilder:
-        docs = KILDER[k](h)
+    for k in list(kilder):
+        docs = find_medst(h, indeks) if k == "medst" else KILDER[k](h)
+        docs = fjern_dubletter(docs)
         log.info("%s: %d dokumenter fundet", k, len(docs))
         if not docs:
             log.error("%s: intet fundet. Har siden ændret sig?", k)
-            kilder = [x for x in kilder if x != k]   # markér ikke alt som forsvundet
+            kilder.remove(k)   # markér ikke alt som forsvundet
             continue
-        for d in docs:
+        for i, d in enumerate(docs, 1):
             fundne.add(d.nøgle)
-            if args.tørkørsel:
-                print(f"{d.område};{d.nøgle};{d.runde};{d.titel};{d.url}")
-            else:
-                hent_og_gem(h, d, indeks, ændringer)
-                gem_indeks(indeks)
+            if tørkørsel:
+                print(f"{d.område};{d.type};{d.nøgle};{d.runde};{d.titel};{d.url}")
+                continue
+            if d.kilde == "medst" and indeks.get(d.nøgle, {}).get("versioner"):
+                continue   # et cirkulære ændres ikke; en ny version får et nyt nummer
+            hent_og_gem(h, lager, d, indeks, ændringer)
+            if i % 25 == 0:
+                gem_indeks(lager, indeks)   # så et afbrudt run ikke mister det hele
 
-    if not args.tørkørsel:
+    if not tørkørsel:
         marker_forsvundne(indeks, fundne, kilder, ændringer)
-        gem_indeks(indeks)
-        log_ændring(ændringer)
-        skriv_katalog(indeks)
-        log.info("Færdig. %d ændringer. Arkiv: %s", len(ændringer), ARKIV)
+        gem_indeks(lager, indeks)
+        log_ændring(lager, ændringer)
+        skriv_katalog(lager, indeks)
+        log.info("Færdig. %d ændringer. Arkiv: %s", len(ændringer), lager.beskrivelse())
     return 0
 
 
