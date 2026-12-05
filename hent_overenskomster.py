@@ -59,6 +59,8 @@ KL_SPRING_OVER_GRUPPER = {"vejledninger", "faq", "genveje", "historiske vejledni
 MEDST_LISTE = "https://cirkulaere.medst.dk/love-regler-og-aftaler/cirkulaerer/"
 MEDST_MAKS_SIDER = 400       # listen går tilbage til ca. 2007
 MEDST_STOP_EFTER_KENDTE = 3  # stop, når så mange sider i træk kun har kendte cirkulærer
+# Skift navnet, hvis en fejl har gemt en forkert "læst helt"-markering (v1 blev sat for tidligt)
+MEDST_STATUS_NØGLE = "medst_fuld_v2"
 
 TEKNIQ_LISTE = "https://www.tekniq.dk/dit-personale/overenskomster-og-lokalaftaler/se-alle-overenskomster/"
 # TEKNIQ's robots.txt forbyder /media/, hvor PDF'erne ligger. Slås til, hvis TEKNIQ giver lov.
@@ -263,7 +265,7 @@ def find_kl(h: Henter) -> list[Dokument]:
     return list(docs.values())
 
 
-MEDST_NR = re.compile(r"/(\d{3}-\d{2})-")
+MEDST_NR = re.compile(r"/(\d{3}-\d{2})(?:-|/|$)")
 MEDST_ERSTATTER = re.compile(r"(?:afløser|erstatter|ophæver)[^.]{0,200}?(\d{3}-\d{2})", re.I)
 
 
@@ -282,17 +284,26 @@ def find_medst(h: Henter, indeks: dict | None = None, tidlig_stop: bool = False,
         if soup is None:
             break
         links = soup.select("a[href*='/cirkulaerer/']")
-        nye = ukendte = 0
+        nye = ukendte = genkendte = 0
         for a in links:
             url = urljoin(MEDST_LISTE, a["href"])
             m = MEDST_NR.search(url)
-            if m and m.group(1) not in cirkulærer:
+            if not m:
+                continue
+            genkendte += 1
+            if m.group(1) not in cirkulærer:
                 cirkulærer[m.group(1)] = (url, a.get_text(" ", strip=True))
                 nye += 1
                 ukendte += m.group(1) not in kendte
         log.info("Medst side %d: %d nye cirkulærer", n, nye)
-        if nye == 0:   # tom side eller kun gentagelser: listen er slut
+        if genkendte and nye == 0:   # kun gentagelser: vi er forbi sidste side
             komplet = True
+            break
+        if not genkendte:
+            if not links:   # tom side: listen er slut
+                komplet = True
+            else:   # links, vi ikke kan tolke: stop, men marker ikke listen som læst helt
+                log.warning("Medst side %d: %d links uden genkendeligt nummer, stopper uden at markere listen som komplet", n, len(links))
             break
         sider_uden_nye = 0 if ukendte else sider_uden_nye + 1
         if tidlig_stop and sider_uden_nye >= MEDST_STOP_EFTER_KENDTE:
@@ -316,7 +327,7 @@ def find_medst(h: Henter, indeks: dict | None = None, tidlig_stop: bool = False,
             continue
         tekst = soup.get_text(" ", strip=True)
         erstatter = sorted({x for x in MEDST_ERSTATTER.findall(tekst) if x != nr})
-        år = "20" + nr[-2:]
+        år = ("19" if int(nr[-2:]) > 50 else "20") + nr[-2:]
         docs.append(Dokument("medst", f"medst:{nr}", titel or nr, rens_url(pdf), "Stat",
                              "Cirkulære", nr, år, side, {"erstatter": erstatter}, type="Cirkulære"))
     return docs, komplet
@@ -569,9 +580,9 @@ def kør(lager: Lager, kilder: list[str], tørkørsel: bool = False) -> int:
     status = læs_status(lager)
     for k in list(kilder):
         if k == "medst":
-            docs, komplet = find_medst(h, indeks, tidlig_stop=bool(status.get("medst_fuld")))
+            docs, komplet = find_medst(h, indeks, tidlig_stop=bool(status.get(MEDST_STATUS_NØGLE)))
             if komplet:
-                status["medst_fuld"] = nu()
+                status[MEDST_STATUS_NØGLE] = nu()
             else:
                 log.info("Medst: listen er ikke læst helt, så ingen cirkulærer markeres som forsvundne")
                 kilder.remove(k)
