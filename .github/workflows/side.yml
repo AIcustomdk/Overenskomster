@@ -1,0 +1,47 @@
+name: Udgiv hjemmeside
+
+# Lægger site/ og nyeste data.json ud på Azure Static Web Apps (swa-overenskomster),
+# som serverer overenskomstai.dk. Kører, når siden ændres, efter hver natlig hentning og manuelt.
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/side.yml"]
+  workflow_run:
+    workflows: ["Natlig hentning"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: side
+  cancel-in-progress: true
+
+jobs:
+  udgiv:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: e0f1fc76-43a0-41ce-a008-64bb0ecd758b
+          tenant-id: db6a2304-951f-4fb8-84fc-5279cf6ba822
+          subscription-id: eaee7af3-303b-49dd-aeef-ed870cf5ec99
+      - name: Hent nyeste data.json
+        run: az storage blob download --auth-mode login --account-name stoverenskomster --container-name arkiv --name site/data.json --file site/data.json --only-show-errors > /dev/null
+      - name: Hent udrulningsnøgle
+        id: nogle
+        run: |
+          k=$(az staticwebapp secrets list -n swa-overenskomster -g rg-overenskomster --query properties.apiKey -o tsv)
+          echo "::add-mask::$k"
+          echo "k=$k" >> "$GITHUB_OUTPUT"
+      - uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.nogle.outputs.k }}
+          action: upload
+          app_location: site
+          skip_app_build: true
+          skip_api_build: true

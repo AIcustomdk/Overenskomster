@@ -1,0 +1,11 @@
+{
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "SAMEORIGIN"
+  },
+  "routes": [
+    {"route": "/data.json", "headers": {"Cache-Control": "public, max-age=900"}}
+  ],
+  "mimeTypes": {"json": "application/json"}
+}
