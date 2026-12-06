@@ -81,20 +81,26 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 .forslag{list-style:none;margin:10px 0 0;padding:0}
 .forslag li{padding:10px 0;border-top:1px solid var(--line)}
 body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3vw,16px)}
+@media(min-width:1001px){body:has(.split:not(.uden-ai)){--hb:56px}body:has(.split:not(.uden-ai)) header{position:sticky;top:0;z-index:10}body:has(.split:not(.uden-ai)) .brand .top{height:56px;flex-wrap:nowrap;padding-block:0}body:has(.split:not(.uden-ai)) .bar{top:var(--hb)}}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
 .split.uden-ai{grid-template-columns:minmax(0,1fr)}
 .split .wrap{max-width:none;margin:0;padding-inline:max(3vw,16px) 28px}
 .split.uden-ai .wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
 .split .head{grid-template-columns:minmax(0,1fr);gap:18px}
-.hoejre{position:sticky;top:0;height:100vh;overflow-y:auto;border-left:1px solid var(--line);background:color-mix(in srgb,var(--tint) 55%,var(--bg));padding:20px max(2vw,16px) 24px;display:flex;flex-direction:column;gap:16px}
+.hoejre{position:sticky;top:var(--hb,0px);height:calc(100vh - var(--hb,0px));overflow-y:auto;border-left:1px solid var(--line);background:color-mix(in srgb,var(--tint) 55%,var(--bg));padding:20px max(2vw,16px) 24px;display:flex;flex-direction:column;gap:16px}
 .hoejre[hidden]{display:none}
 .hoejre .find{margin:0;background:var(--bg)}
 .hint{border:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:10px;padding:14px 16px}
 .hint h2{font-size:20px;margin:0 0 4px}.hint .note{margin:0}
-.aip{display:flex;flex-direction:column;flex:1 0 auto;min-height:420px;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.aip{display:flex;flex-direction:column;flex:1 1 0;min-height:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
 .aip[hidden]{display:none}
 .dh{display:flex;justify-content:space-between;gap:12px;align-items:start;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--tint)}
-.aip .db{overflow-y:auto;flex:1}
+.aip .db{display:flex;flex-direction:column;flex:1;min-height:0;padding:0}
+.rul{position:relative;flex:1;min-height:0;overflow-y:auto;padding:16px 20px;scroll-padding-top:12px}
+#askf{padding:12px 20px 0;border-top:1px solid var(--line)}
+.aip .ai{margin:6px 0 0;padding:0 20px 12px;font-size:12px}
+.hoejre.chat #find,.hoejre.chat #hint{display:none}
+.hoejre.chat{padding-block:12px}
 .taenker{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:15px;padding:6px 0}
 .taenker i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:prik 1.2s infinite ease-in-out}
 .taenker i:nth-child(2){animation-delay:.15s}.taenker i:nth-child(3){animation-delay:.3s}
@@ -118,7 +124,7 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
 .vurd button[aria-pressed=true]{background:var(--tint);border-color:var(--blue)}
 .aimaerke{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--blue)}
 .aib{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:4px 7px;border-radius:6px;background:var(--blue);color:light-dark(#fff,#0d0e18)}
-#askf textarea{width:100%;font:inherit;min-height:220px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+#askf textarea{width:100%;font:inherit;min-height:120px;max-height:40vh;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
 .af{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .ai{font-size:13px;color:var(--mute);margin:12px 0 0}
 .fejl{color:var(--warn)}
@@ -177,8 +183,7 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
     <section class="aip" id="aip" hidden aria-labelledby="dlgt">
       <div class="dh"><div><p class="aimaerke"><span class="aib">AI</span> Spørg AI i denne overenskomst</p><h2 id="dlgt"></h2><div class="meta" id="dlgm"></div></div><button class="luk" type="button" id="luk" aria-label="Luk">×</button></div>
       <div class="db">
-        <div id="dlgadv"></div>
-        <div id="samtale" aria-live="polite"></div>
+        <div class="rul" id="rul"><div id="dlgadv"></div><div id="samtale" aria-live="polite"></div></div>
         <form id="askf">
           <label for="askq" class="meta">Dit spørgsmål til dokumentet (Enter sender, Shift+Enter giver ny linje)</label>
           <textarea id="askq" maxlength="1000" required placeholder="Fx: Hvor meget er weekendtillægget?"></textarea>
@@ -201,7 +206,7 @@ const OMR = [
   {k:"Region", note:"Regionernes overenskomster ligger på OK-portalen og bliver tilføjet her snart.", link:"https://www.okportal.dk"},
   {k:"Stat", note:"Cirkulærer fra Medarbejder- og Kompetencestyrelsen fra 2009 og frem, nyeste først."}
 ];
-const VIS = 25;
+const VIS = 8;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => n.toLocaleString("da-DK");
 const dato = s => { if(!s) return ""; const [y,m,d] = s.slice(0,10).split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("da-DK",{day:"numeric",month:"short",year:"numeric"}); };
@@ -284,10 +289,11 @@ function åbn(id){
   $("dlgm").innerHTML = [d.kilde, d.nummer, d.runde].filter(Boolean).map(esc).join(" · ") + ` · <a href="${esc(d.pdf)}" rel="noopener">PDF</a>`;
   $("dlgadv").innerHTML = d.gaeldende === false ? `<p class="advar">${d.afloest_af && d.afloest_af.length ? `Dokumentet er afløst af ${d.afloest_af.map(esc).join(", ")}.` : "Dokumentet er fjernet hos kilden."} Svaret gælder måske ikke længere.</p>` : "";
   $("samtale").innerHTML = ""; $("askq").value = "";
-  $("aip").hidden = false; $("hint").hidden = true; $("askq").focus();
+  $("aip").hidden = false; $("hint").hidden = true; $("hoejre").classList.add("chat"); $("askq").focus();
 }
 function svarHtml(r){
-  const dele = r.dele.map(p => `<p>${esc(p.tekst.trim())}</p>` + p.kilder.map(k => `<div class="kilde">${k.forlig ? `<span class="tag">${esc(k.runde || "Nyere")}-forlig</span> ` : ""}"${esc(k.citat)}" <a href="${sidelink(k.pdf || r.dokument.pdf, k.side)}" target="_blank" rel="noopener">side ${esc(k.side)}</a></div>`).join("")).join("");
+  const md = t => esc(t.trim()).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  const dele = r.dele.map(p => `<p>${md(p.tekst)}</p>` + p.kilder.map(k => `<div class="kilde">${k.forlig ? `<span class="tag">${esc(k.runde || "Nyere")}-forlig</span> ` : ""}"${esc(k.citat)}" <a href="${sidelink(k.pdf || r.dokument.pdf, k.side)}" target="_blank" rel="noopener">side ${esc(k.side)}</a></div>`).join("")).join("");
   const tjek = (r.nyere_forlig || []).length ? `<p class="meta">Tjekket mod nyere forlig: ${r.nyere_forlig.map(f => `<a href="${esc(f.pdf)}" target="_blank" rel="noopener">${esc(f.titel)}</a>${f.runde ? ` (${esc(f.runde)})` : ""}`).join(", ")}</p>` : "";
   return `<div class="a">${dele}${tjek}</div><div class="vurd" data-id="${esc(r.svar_id)}">Var svaret rigtigt? <button type="button" data-v="op" aria-label="Ja" aria-pressed="false">👍</button><button type="button" data-v="ned" aria-label="Nej" aria-pressed="false">👎</button></div>`;
 }
@@ -298,13 +304,14 @@ $("askf").addEventListener("submit", e => {
   stopMik();
   boks.innerHTML = `<p class="q">${esc(q)}</p><div class="a">${TÆNK("AI'en læser dokumentet og skriver et svar. Det tager typisk 5-15 sekunder.")}</div>`;
   $("samtale").append(boks); $("askb").disabled = true; $("askq").value = "";
-  boks.scrollIntoView({block: "nearest"});
+  $("rul").scrollTop = boks.offsetTop - $("rul").offsetTop - 8;
   post("spoerg", {id: aktiv.id, spoergsmaal: q, tidligere: historik}).then(r => {
     boks.innerHTML = `<p class="q">${esc(q)}</p>` + svarHtml(r);
+    $("rul").scrollTop = boks.offsetTop - $("rul").offsetTop - 8;
     historik.push({spoergsmaal: q, svar: r.dele.map(p => p.tekst).join("")});
     visTilbage(r.tilbage);
   }).catch(err => { boks.querySelector(".a").innerHTML = `<span class="fejl">${esc(err.message)}</span>`; if (!$("askq").value) $("askq").value = q; })
-    .finally(() => { $("askb").disabled = false; $("askq").focus(); });
+    .finally(() => { $("askb").disabled = false; $("askq").focus({preventScroll: true}); });
 });
 $("samtale").addEventListener("click", e => {
   const b = e.target.closest("[data-v]"); if (!b) return;
@@ -312,7 +319,7 @@ $("samtale").addEventListener("click", e => {
   box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
   post("feedback", {svar_id: box.dataset.id, vurdering: b.dataset.v}).catch(() => {});
 });
-function lukAi(){ stopMik(); $("aip").hidden = true; $("hint").hidden = false; }
+function lukAi(){ stopMik(); $("aip").hidden = true; $("hint").hidden = false; $("hoejre").classList.remove("chat"); }
 $("luk").addEventListener("click", lukAi);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("aip").hidden) lukAi(); });
 $("askq").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!$("askb").disabled) $("askf").requestSubmit(); } });
