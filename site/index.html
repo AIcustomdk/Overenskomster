@@ -116,22 +116,24 @@ let docs = [], valgt = "", åbne = new Set();
 try { const g = JSON.parse(localStorage.getItem("ok-filter")||"{}"); valgt = g.omr||""; } catch(e) {}
 
 function nrSort(a, b){
+  if (a.omraade === "Privat") return a.titel.localeCompare(b.titel, "da");
   if (a.omraade === "Stat") return (b.runde+b.nummer).localeCompare(a.runde+a.nummer, "da");
   return (a.gruppe||"").localeCompare(b.gruppe||"", "da") || (a.nummer||"").localeCompare(b.nummer||"", "da", {numeric:true}) || a.titel.localeCompare(b.titel, "da");
 }
 function række(d){
-  const nr = d.nummer ? esc(d.nummer) : "";
+  const privat = d.omraade === "Privat";
+  const nr = privat ? esc(d.gruppe) : d.nummer ? esc(d.nummer) : "";
   const runde = d.runde ? (d.nummer ? `<span>${esc(d.runde)}</span>` : `<span style="display:inline;margin:0">${esc(d.runde)}</span>`) : "";
-  const tags = `<span class="tag">${esc(d.type)}</span>` + (d.forsvundet ? `<span class="tag gone">Fjernet hos kilden ${esc(dato(d.forsvundet))}</span>` : "");
+  const tags = `<span class="tag">${esc(d.type)}</span>` + (d.forsvundet ? `<span class="tag gone">Fjernet hos kilden ${esc(dato(d.forsvundet))}</span>` : "") + (privat ? "" : esc(d.kilde));
   const erst = d.erstatter && d.erstatter.length ? ` · erstatter ${d.erstatter.map(esc).join(", ")}` : "";
   const side = d.side ? `<a href="${esc(d.side)}" rel="noopener">Kildeside</a>` : "";
-  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${esc(d.kilde)}${erst}</div></div><div class="lnk"><a href="${esc(d.pdf)}" rel="noopener">PDF</a>${side}</div></li>`;
+  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${erst}</div></div><div class="lnk"><a href="${esc(d.pdf)}" rel="noopener">PDF</a>${side}</div></li>`;
 }
 function filtrer(){
   const q = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const t = $("type").value, r = $("runde").value;
   return docs.filter(d => (!t || d.type === t) && (!r || d.runde === r) &&
-    q.every(w => (d.titel+" "+d.nummer+" "+d.gruppe+" "+d.kilde).toLowerCase().includes(w)));
+    q.every(w => (d.titel+" "+d.nummer+" "+d.gruppe+" "+d.kilde+" "+d.omraade).toLowerCase().includes(w)));
 }
 function tegn(){
   const hits = filtrer();
