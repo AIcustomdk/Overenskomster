@@ -47,7 +47,7 @@ TEST_MODELLER = {"claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"}
 MAKS_SPØRGSMÅL = 1000          # tegn
 MAKS_TIDLIGERE = 3              # opfølgende spørgsmål i samme samtale
 MAKS_DOKUMENT = 800_000         # tegn (ca. 200.000 tokens) i alt pr. spørgsmål
-MAKS_VALGTE = 5                 # "Mine overenskomster": spørg i op til 5 ad gangen
+MAKS_VALGTE = 10                # "Mine overenskomster": spørg i op til 10 ad gangen
 GEM_DAGE = 90
 
 SYSTEM = """Du hjælper med at slå op i danske overenskomster, aftaler og cirkulærer.

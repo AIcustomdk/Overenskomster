@@ -215,5 +215,5 @@ def test_spoerg_paa_tvaers_af_valgte(monkeypatch):
 
 
 def test_for_mange_valgte():
-    s, d = kald(fa.spoerg, {"ids": [f"kl:{i}" for i in range(6)], "spoergsmaal": "x"})
+    s, d = kald(fa.spoerg, {"ids": [f"kl:{i}" for i in range(11)], "spoergsmaal": "x"})
     assert s == 400
