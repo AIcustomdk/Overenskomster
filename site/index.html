@@ -57,7 +57,10 @@ ul.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .ti{overflow-wrap:anywhere}
 .meta{font-size:13px;color:var(--mute)}
 .tag{display:inline-block;font-size:13px;padding:0 7px;border-radius:99px;background:var(--tint);color:var(--ink);margin-right:6px}
-.tag.ny{background:#e8590c;color:#fff;font-weight:600;cursor:help}
+.tag.ny{background:#e8590c;color:#fff;font-weight:600;cursor:pointer;border:0;font-family:inherit;line-height:inherit}
+.nyboks{background:light-dark(#fff1e6,#3a1d08);border:2px solid #e8590c;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.nyboks b{color:light-dark(#b23f00,#ffb27a)}
+.nyboks ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 .tag.gone{background:transparent;color:var(--warn);border:1px solid currentColor}
 .opd{white-space:nowrap}
 .lnk{display:flex;gap:12px;font-size:14px;white-space:nowrap}
@@ -241,7 +244,7 @@ function række(d){
     : d.kildedato ? `${d.kildedato_usikker ? "Uændret siden" : "Opdateret"} ${esc(dato(d.kildedato))}` : ""].filter(Boolean).join(" · ");
   const nyeDocs = (d.nyere || []).map(id => docs.find(x => x.id === id)).filter(Boolean);
   const nyRunde = nyeDocs.map(x => x.runde).filter(Boolean).sort().pop() || "nyere";
-  const nyere = nyeDocs.length ? ` · <span class="tag ny" title="${esc("Ændret ved: " + nyeDocs.map(x => x.titel).join("; ") + ". AI'en tjekker automatisk forliget med, når du spørger.")}">Ændret ved ${esc(nyRunde)}-forlig</span>` : "";
+  const nyere = nyeDocs.length ? ` · <button type="button" class="tag ny" data-ask="${esc(d.id)}" title="${esc("Ændret ved: " + nyeDocs.map(x => x.titel).join("; ") + ". AI'en læser automatisk forliget med, når du spørger.")}">Ændret ved ${esc(nyRunde)}-forlig</button>` : "";
   const erst = d.erstatter && d.erstatter.length ? ` · erstatter ${d.erstatter.map(esc).join(", ")}` : "";
   const side = d.side ? `<a href="${esc(d.side)}" rel="noopener">Kildeside</a>` : "";
   const afl = d.afloest_af && d.afloest_af.length ? ` · <span class="fejl">afløst af ${d.afloest_af.map(esc).join(", ")}</span>` : "";
@@ -314,12 +317,19 @@ const post = (sti, krop) => fetch(`${API}/${sti}`, {method:"POST", headers:{"Con
   .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.fejl || "Noget gik galt. Prøv igen om lidt."); return d; });
 const sidelink = (pdf, side) => `${esc(pdf)}#page=${side}`;
 function visTilbage(n){ $("tilb").textContent = n == null || n > 100 ? "" : n > 0 ? `${n} gratis spørgsmål tilbage i dag` : "Ingen gratis spørgsmål tilbage i dag"; }
+function nyBoks(liste){
+  const ids = [...new Set(liste.flatMap(d => d.nyere || []))];
+  const ny = ids.map(id => docs.find(x => x.id === id)).filter(Boolean);
+  if (!ny.length) return "";
+  const runde = ny.map(x => x.runde).filter(Boolean).sort().pop() || "et nyere";
+  return `<div class="nyboks"><b>Ændret ved ${esc(runde)}-forlig.</b> Når du spørger, læser AI'en automatisk forliget med og fortæller, hvad der gælder nu, og hvad der er ændret. Du skal ikke selv vælge forliget.<ul>${ny.map(x => `<li><a href="${esc(x.pdf)}" target="_blank" rel="noopener">${esc(x.titel)}</a></li>`).join("")}</ul></div>`;
+}
 function åbnMine(){
   const valgte = mineDocs().filter(d => d.tekst).slice(0, MAKS_MINE); if (!valgte.length) return;
   aktiv = {ids: valgte.map(d => d.id)}; historik = [];
   $("dlgt").textContent = "Mine overenskomster"; $("aimrk").textContent = "Spørg AI i dine valgte overenskomster";
   $("dlgm").innerHTML = valgte.map(d => `<a href="${esc(d.pdf)}" rel="noopener">${esc(d.titel)}</a>`).join(" · ");
-  $("dlgadv").innerHTML = "";
+  $("dlgadv").innerHTML = nyBoks(valgte);
   $("samtale").innerHTML = ""; $("askq").value = "";
   $("aip").hidden = false; $("hint").hidden = true; $("hoejre").classList.add("chat"); $("askq").focus();
   spor("spoerg-mine-aabn", {antal: valgte.length});
@@ -330,6 +340,7 @@ function åbn(id){
   $("dlgt").textContent = d.titel;
   $("dlgm").innerHTML = [d.kilde, d.nummer, d.runde].filter(Boolean).map(esc).join(" · ") + ` · <a href="${esc(d.pdf)}" rel="noopener">PDF</a>`;
   $("dlgadv").innerHTML = d.gaeldende === false ? `<p class="advar">${d.afloest_af && d.afloest_af.length ? `Dokumentet er afløst af ${d.afloest_af.map(esc).join(", ")}.` : "Dokumentet er fjernet hos kilden."} Svaret gælder måske ikke længere.</p>` : "";
+  $("dlgadv").innerHTML += nyBoks([d]);
   $("samtale").innerHTML = ""; $("askq").value = "";
   $("aip").hidden = false; $("hint").hidden = true; $("hoejre").classList.add("chat"); $("askq").focus();
 }
