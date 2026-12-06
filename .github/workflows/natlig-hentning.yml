@@ -2,11 +2,8 @@ name: Natlig hentning
 
 on:
   schedule:
-    - cron: "17 1 * * *"   # ca. kl. 02:17 dansk vintertid (03:17 sommertid)
+    - cron: "23 1 * * *"   # ca. kl. 02:23 dansk vintertid (03:23 sommertid); GitHub kan forsinke planlagte kørsler
   workflow_dispatch:        # kan også startes manuelt under Actions
-  push:                     # testkørsel, når selve workflowet ændres
-    branches: [main]
-    paths: [.github/workflows/natlig-hentning.yml]
 
 permissions:
   id-token: write   # login i Azure uden gemt adgangskode (OIDC)
