@@ -360,6 +360,33 @@ def status(req: func.HttpRequest) -> func.HttpResponse:
     return _svar({"tilbage": _tæl(_bruger(req), "spoerg", GRATIS_PR_DAG, kun_læs=True), "gratis_pr_dag": GRATIS_PR_DAG})
 
 
+# ------------------------------------------------------------------ forhåndsvisning
+
+_SIDE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "side.html")
+
+
+@app.route(route="side", methods=["GET"])
+def side(req: func.HttpRequest) -> func.HttpResponse:
+    """Forhåndsvisning af hjemmesiden på samme vært som API'et (ingen CORS).
+    side.html kopieres fra site/index.html ved udrulning. Siden henter
+    data.json relativt, dvs. /api/data.json nedenfor."""
+    try:
+        with open(_SIDE, "rb") as f:
+            html = f.read()
+    except FileNotFoundError:
+        return _fejl("Siden er ikke udrullet.", 404)
+    return func.HttpResponse(html, mimetype="text/html", charset="utf-8",
+                             headers={"Cache-Control": "no-cache", "X-Robots-Tag": "noindex"})
+
+
+@app.route(route="data.json", methods=["GET"])
+def sitedata(req: func.HttpRequest) -> func.HttpResponse:
+    data = _læs_json("site/data.json", 600)
+    if data is None:
+        return _fejl("Data findes ikke endnu.", 404)
+    return _svar(data)
+
+
 # ------------------------------------------------------------------ oprydning hver nat
 
 @app.timer_trigger(schedule="0 30 3 * * *", arg_name="timer", run_on_startup=False)

@@ -3,7 +3,7 @@ name: Udrul spørge-API
 on:
   push:
     branches: [main]
-    paths: ["api/**", ".github/workflows/api.yml"]
+    paths: ["api/**", "site/index.html", ".github/workflows/api.yml"]
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,8 @@ jobs:
         run: |
           pip install -r requirements.txt pytest
           python -m pytest -q
+      - name: Læg hjemmesiden med som forhåndsvisning (/api/side)
+        run: cp site/index.html api/side.html
       - uses: azure/login@v2
         with:
           client-id: e0f1fc76-43a0-41ce-a008-64bb0ecd758b
