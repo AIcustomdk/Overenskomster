@@ -1,0 +1,1774 @@
+[
+ {
+  "nr": 1,
+  "model": "claude-haiku-5-5",
+  "id": "kl:60.01",
+  "spoergsmaal": "Hvor mange timer er den normale ugentlige arbejdstid for en fuldtidsansat pædagog?",
+  "status": 200,
+  "sekunder": 11.8,
+  "svar": "Dokumentet angiver ikke direkte, hvor mange timer en fuldtidsansat pædagog arbejder om ugen. Det henviser til en anden aftale for arbejdstiden: Aftale om arbejdstidsregler for pædagogisk personale ved daginstitutioner, klubber, skolefritidsordninger mv. gælder (60.11). Den aftale skal du slå op for at få den præcise normperiode.\n\nDokumentet nævner dog et tal, som kan give et holdepunkt. I forbindelse med højere individuel arbejdstid står der: ud over (gennemsnitlig) 37 timer om ugen til maksimalt (gennemsnitlig) 42 timer om ugen. Det tyder på, at 37 timer er udgangspunktet for en fuld uge, men teksten siger ikke udtrykkeligt, at det er den normale arbejdstid for en fuldtidsansat.",
+  "kilder": [
+   {
+    "citat": "Arbejdstid og koloniophold\n\nStk. 1\nAftale om arbejdstidsregler for pædagogisk personale ved daginstitutioner,\nklubber, skolefritidsordninger mv. gælder (60.11).",
+    "side": 19
+   },
+   {
+    "citat": "1\nAnsættelsesmyndigheden og den enkelte ansatte kan indgå aftale om forøgelse af arbejdstiden ud over (gennemsnitlig) 37 timer om ugen til maksimalt (gennemsnitlig) 42 timer om ugen.",
+    "side": 20
+   }
+  ],
+  "tokens": {
+   "ind": 43,
+   "cache_skriv": 81576,
+   "cache_laes": 0,
+   "ud": 892
+  },
+  "kr": 0.109
+ },
+ {
+  "nr": 2,
+  "model": "claude-haiku-5-5",
+  "id": "kl:60.01",
+  "spoergsmaal": "Hvilken løntrin starter en nyuddannet pædagog på?",
+  "status": 200,
+  "sekunder": 14.6,
+  "svar": "En nyuddannet pædagog starter på **løntrin 26**, med et tillæg på **14.682 kr.** fra 1. januar 2026. Fra 1. april 2027 stiger tillægget til **18.000 kr.**\n\nGrundlønnen dækker de funktioner, den ansatte er i stand til at varetage som nyuddannet/nyansat. Satserne står i en tabel under grundløn: Pædagoger og støttepædagoger 26 + 14.682 kr. ... 26 + 18.000 kr.\n\nDokumentet skriver ikke selv \"løntrin\" i tabellen, men samme talmåde bruges andre steder, fx \"løntrin 30 + 14.682 kr.\" i § 9, så tallet 26 er løntrinnet.\n\nGrundlønnen er kun én del af lønnen. Lønnen består også af funktionsløn, kvalifikationsløn og resultatløn, og Lønnen består af 5 elementer. Dokumentet siger ikke, hvad der gælder for en bestemt person.",
+  "kilder": [
+   {
+    "citat": "1\nGrundlønnen dækker de funktioner, den ansatte er i stand til at varetage\nsom nyuddannet/nyansat.",
+    "side": 11
+   },
+   {
+    "citat": "1. april 2027\n Pædagoger og støttepæ-       26 + 14.682 kr.           26 + 18.000 kr.",
+    "side": 11
+   },
+   {
+    "citat": "1\nLønnen består af 5 elementer:\n1.",
+    "side": 8
+   }
+  ],
+  "tokens": {
+   "ind": 29,
+   "cache_skriv": 0,
+   "cache_laes": 81576,
+   "ud": 1452
+  },
+  "kr": 0.01
+ },
+ {
+  "nr": 3,
+  "model": "claude-haiku-5-5",
+  "id": "kl:73.01",
+  "spoergsmaal": "Hvad får en social- og sundhedsassistent i tillæg for at arbejde om aftenen?",
+  "status": 200,
+  "sekunder": 17.9,
+  "svar": "Dokumentet fastsætter ikke en bestemt tillægssats for almindeligt aftenarbejde for social- og sundhedsassistenter. **Det kan jeg ikke finde i dette dokument.**\n\nDer er dog et par relevante bestemmelser:\n\n**Aften- og nattillæg er pensionsgivende.** Aften- og nattillæg, lørdagstillæg og søn- og helligdagstillæg er pensionsgivende med 8,15% for de pensionsberettigede ansatte. Bestemmelsen gælder kun månedslønnede pensionsberettigede ansatte. Størrelsen af selve tillægget står ikke her.\n\n**Ældre aften/nattillæg.** Dokumentet nævner, at forudsætningerne for at ansatte bevarer det årlige aften/nattillæg tildelt efter 2013-overenskomstens § 5, stk. 2, nr. 7, som en personlig ordning er: Den ansatte oppebærer tillægget den 31. marts 2016, og den ansatte arbejder i faste aften- og nattevagter. Det gælder kun for ansatte, der fik tillægget før 2016. Det er ikke en generel ordning for nyansatte.\n\n**Funktionsløn for ansvarshavende i aften- og nattjeneste.** Hvis man er pålagt funktion som ansvarshavende i aften- og nattjeneste ved plejehjem eller i integrerede ordninger, ydes et tillæg på 8.400 kr. årligt (31/3 2000-niveau). Dette gælder dog kun indtil 31. marts 2027, og det er knyttet til en bestemt funktion, ikke til almindelig aftenvagt.\n\n**Hvor man kan finde mere.** Dokumentet henviser selv til andre aftaler:\n- Arbejdstid er omfattet af Arbejdstidsaftale for ansatte i kommunernes ældre-, sundheds- og handicapområde, kostproduktion mv. gælder (79.01). Det er her, man bør se efter eventuelle regler om aften- og weekendarbejde.\n- Lokale tillæg kan aftales efter Aftale om lokal løndannelse for social- og sundhedspersonale (09.02).\n\nHvis du vil vide den konkrete sats for aftenarbejde, bør du derfor slå op i arbejdstidsaftalen (79.01) eller i den lokale aftale på din arbejdsplads.",
+  "kilder": [
+   {
+    "citat": "Stk. 7\nAften- og nattillæg, lørdagstillæg og søn- og helligdagstillæg er pensionsgivende med\n8,15% for de pensionsberettigede ansatte.",
+    "side": 17
+   },
+   {
+    "citat": "Bemærkning:\n       Bestemmelsen gælder kun månedslønnede pensionsberettigede ansatte.",
+    "side": 17
+   },
+   {
+    "citat": "6\nForudsætningerne for at ansatte bevarer det årlige aften/nattillæg tildelt efter 2013overenskomstens § 5, stk.",
+    "side": 50
+   },
+   {
+    "citat": "7, som en personlig ordning er:\n•  Den ansatte oppebærer tillægget den 31. marts 2016\n•  Den ansatte arbejder i samme stilling, som pågældende var ansat i pr.",
+    "side": 50
+   },
+   {
+    "citat": "31. marts\n   2016\n•  Den ansatte arbejder i faste aften- og nattevagter, dvs.",
+    "side": 50
+   },
+   {
+    "citat": "[O.26](Gældende indtil 31. marts 2027): Social- og sundhedsassistenter og plejehjems-\n    assistenter, der er pålagt funktion som\n    a)  ansvarshavende i aften- og nattjeneste ved plejehjem eller i integrerede ordnin-\n       ger eller\n    b)  1. assistent ved plejehjem\n   ydes et tillæg på 8.400 kr. årligt (31/3 2000-niveau).",
+    "side": 7
+   },
+   {
+    "citat": "[O.26](Gældende indtil 31. marts 2027): Social- og sundhedsassistenter og plejehjems-\n    assistenter, der er pålagt funktion som\n    a)  ansvarshavende i aften- og nattjeneste ved plejehjem eller i integrerede ordnin-\n       ger eller\n    b)  1. assistent ved plejehjem\n   ydes et tillæg på 8.400 kr. årligt (31/3 2000-niveau).",
+    "side": 7
+   },
+   {
+    "citat": "[O.26](Gældende indtil 31. marts 2027): Social- og sundhedspersonale, som er pålagt\n   funktion som gruppeleder i integrerede ordninger inden for KL’s forhandlingsom-\n    råde, bortset fra Københavns Kommune og Frederiksberg Kommune, ydes et tillæg\n   på 8.400 kr.",
+    "side": 7
+   },
+   {
+    "citat": "Arbejdstid\nArbejdstidsaftale for ansatte i kommunernes ældre-, sundheds- og handicapområde,\nkostproduktion mv. gælder (79.01).",
+    "side": 19
+   },
+   {
+    "citat": "Aftale om lokal løndannelse for social- og sundhedspersonale (09.02).",
+    "side": 5
+   }
+  ],
+  "tokens": {
+   "ind": 39,
+   "cache_skriv": 80706,
+   "cache_laes": 0,
+   "ud": 2432
+  },
+  "kr": 0.113
+ },
+ {
+  "nr": 4,
+  "model": "claude-haiku-5-5",
+  "id": "kl:73.01",
+  "spoergsmaal": "Hvem er omfattet af overenskomsten?",
+  "status": 200,
+  "sekunder": 7.8,
+  "svar": "Overenskomsten omfatter først og fremmest personer, der er uddannet og ansat som bestemte faggrupper. Overenskomsten omfatter personer, der er uddannet og ansat som: 1. social- og sundhedshjælper, 2. social- og sundhedsassistent, 3. hjemmehjælper, 4. sygehjælper, 5. beskæftigelsesvejleder, 6. plejehjemsassistent og 7. plejer.\n\nDen omfatter også andre stillingskategorier. Overenskomsten omfatter desuden personer, der er ansat som/i: 8. plejemedhjælper, 9. sundhedsmedhjælper, 10. praksisnær udviklingsstilling, og derudover bl.a. pædagogisk assistent i en pædagogisk stilling, jf. Protokollat 7, 12. ledende beskæftigelsesvejleder, 13. afdelingsleder, 14. elev under uddannelse til social- og sundhedshjælper eller til social- og sundhedsassistent. Også 15. social- og sundhedspersonale uden en social- og sundhedsfaglig grunduddannelse og medarbejdere, der ansættes på baggrund af egne tidligere brugererfaringer (peers-medarbejder), jf. Protokollat 8. er omfattet.\n\nOverenskomsten gælder for ansatte hos bestemte arbejdsgivere. Overenskomsten omfatter de i stk. 1 nævnte personer, som er ansat: 1. i kommuner i KL's forhandlingsområde, 2. i virksomheder, som har bemyndiget KL til med bindende virkning at indgå overenskomster mv., eller 3. på selvejende institutioner, med hvilke Københavns Kommune har indgået driftsoverenskomst.\n\nHvilken aflønningsform man har, afhænger af ansættelsens længde:\n- Social- og sundhedspersonale, som er ansat til mere end 1 måneds beskæftigelse, aflønnes med månedsløn.\n- Social- og sundhedspersonale, som er ansat til højst 1 måneds beskæftigelse, aflønnes med timeløn.\n- Elever aflønnes med månedsløn.\n\nHvad de enkelte stillingsbetegnelser dækker, står i Bilag A, som uddyber de ovennævnte stillingskategorier.",
+  "kilder": [
+   {
+    "citat": "1\nOverenskomsten omfatter personer, der er uddannet og ansat som:\n1.  social- og sundhedshjælper,\n2.  social- og sundhedsassistent,\n3.  hjemmehjælper,\n4.  sygehjælper,\n5.  beskæftigelsesvejleder,\n6.  plejehjemsassistent og\n7.  plejer.",
+    "side": 4
+   },
+   {
+    "citat": "Overenskomsten omfatter desuden personer, der er ansat som/i:\n8.  plejemedhjælper,\n9.  sundhedsmedhjælper,\n10. praksisnær udviklingsstilling, jf.",
+    "side": 4
+   },
+   {
+    "citat": "Overenskomsten omfatter desuden personer, der er ansat som/i:\n8.  plejemedhjælper,\n9.  sundhedsmedhjælper,\n10. praksisnær udviklingsstilling, jf. Bilag D,\n11. pædagogisk assistent i en pædagogisk stilling, jf. Protokollat 7,\n12. ledende beskæftigelsesvejleder,\n13. afdelingsleder,\n14. elev under uddannelse til social- og sundhedshjælper eller til social- og sundhedsas-\n    sistent,\n15. social- og sundhedspersonale uden en social- og sundhedsfaglig grunduddannelse\n   og\n16. medarbejdere, der ansættes på baggrund af egne tidligere brugererfaringer (peers-\n    medarbejder), jf.",
+    "side": 4
+   },
+   {
+    "citat": "Overenskomsten omfatter desuden personer, der er ansat som/i:\n8.  plejemedhjælper,\n9.  sundhedsmedhjælper,\n10. praksisnær udviklingsstilling, jf.",
+    "side": 4
+   },
+   {
+    "citat": "Protokollat 8.",
+    "side": 4
+   },
+   {
+    "citat": "2\nOverenskomsten omfatter de i stk. 1 nævnte personer, som er ansat:\n1.   i kommuner i KL's forhandlingsområde,\n2.   i virksomheder, som har bemyndiget KL til med bindende virkning at indgå over-\n   enskomster mv., eller\n3.  på selvejende institutioner, med hvilke Københavns Kommune har indgået drifts-\n   overenskomst, og for hvilke Københavns Kommune med bindende virkning kan\n   indgå overenskomst om løn- og ansættelsesforhold.",
+    "side": 4
+   },
+   {
+    "citat": "1\nSocial- og sundhedspersonale, som er ansat til mere end 1 måneds beskæftigelse, aflønnes med månedsløn, jf.",
+    "side": 5
+   },
+   {
+    "citat": "2\nSocial- og sundhedspersonale, som er ansat til højst 1 måneds beskæftigelse, aflønnes\nmed timeløn, jf.",
+    "side": 5
+   },
+   {
+    "citat": "3\nElever aflønnes med månedsløn, jf.",
+    "side": 5
+   },
+   {
+    "citat": "Bemærkning:\n       Uddybning af de ovennævnte stillingskategorier kan ses i Bilag A til overens-\n        komsten.",
+    "side": 4
+   }
+  ],
+  "tokens": {
+   "ind": 22,
+   "cache_skriv": 0,
+   "cache_laes": 80706,
+   "ud": 1298
+  },
+  "kr": 0.009
+ },
+ {
+  "nr": 5,
+  "model": "claude-haiku-5-5",
+  "id": "kl:66.01",
+  "spoergsmaal": "Hvor mange børn må en dagplejer have i pleje?",
+  "status": 200,
+  "sekunder": 8.5,
+  "svar": "Dagplejere i eget hjem og dagplejere udenfor eget hjem har samme hovedregel: de skal fast modtage op til 4 børn. Dagplejere i henhold til § 2 er forpligtede til fast at modtage op til 4 børn i dagpleje. For dagplejere udenfor eget hjem gælder det samme: Dagplejere i henhold til § 3 er forpligtede til fast at modtage op til 4 børn i dagpleje.\n\n**Det femte barn (5. pladsen)**\n\nDer kan også være et barn på 5. pladsen, men kun midlertidigt. Der kan efter ledelsens beslutning som en midlertidig foranstaltning indskrives et barn på 5. pladsen for en periode af indtil 3 måneders varighed. Modtagelse af et barn på 5. pladsen kan strække sig over en periode på mere end 3 måneder, såfremt dette konkret er aftalt mellem ledelsen og dagplejeren.\n\n**Gæstebørn**\n\nGæstebørn tæller ikke med i de faste 4 pladser. Dagplejere er forpligtede til at varetage gæstedagpleje af børn, som er indskrevet hos anden dagplejer i forbindelse med den anden dagplejers fravær. Gæstebørn kan også placeres på 5. pladsen.\n\n**Seniorordningen**\n\nDagplejere i eget hjem over en vis alder kan have andre grænser. For dagplejere, der er fyldt 63 år, gælder bl.a.: Det kan lokalt mellem kommunen og den enkelte dagplejer aftales, at dagplejeren maksimalt kan modtage 3 fast indskrevne børn. Det står i Protokollat 2 (seniorordningen), punkt 3, niveau B.\n\nDokumentet siger ikke, om der findes lokale aftaler i din kommune. Hvis det er relevant, kan de stå i en lokalaftale.",
+  "kilder": [
+   {
+    "citat": "2\nDagplejere i henhold til § 2 er forpligtede til fast at modtage op til 4 børn i dagpleje.",
+    "side": 6
+   },
+   {
+    "citat": "3\nDagplejere i henhold til § 3 er forpligtede til fast at modtage op til 4 børn i dagpleje.",
+    "side": 8
+   },
+   {
+    "citat": "4 Dagplejebørn som indskrives midlertidigt på 5. pladsen\nDer kan efter ledelsens beslutning som en midlertidig foranstaltning indskrives et barn\npå 5. pladsen for en periode af indtil 3 måneders varighed.",
+    "side": 7
+   },
+   {
+    "citat": "Modtagelse af et barn på 5. pladsen kan strække sig over en periode på mere end 3 måneder, såfremt dette konkret er aftalt mellem ledelsen og dagplejeren.",
+    "side": 7
+   },
+   {
+    "citat": "3 Modtagelse af børn som er fast indskrevet hos anden dagplejer (gæstedagpleje)\nDagplejere er forpligtede til at varetage gæstedagpleje af børn, som er indskrevet hos\nanden dagplejer i forbindelse med den anden dagplejers fravær.",
+    "side": 7
+   },
+   {
+    "citat": "66.01\n                                                                  O.26\n                                                                 45/2026\n                                                                             Side 42\n 2) Det kan lokalt mellem kommunen og den enkelte dagplejer aftales, at dagplejeren\n    maksimalt kan modtage 3 fast indskrevne børn.",
+    "side": 42
+   }
+  ],
+  "tokens": {
+   "ind": 26,
+   "cache_skriv": 88465,
+   "cache_laes": 0,
+   "ud": 1690
+  },
+  "kr": 0.121
+ },
+ {
+  "nr": 6,
+  "model": "claude-haiku-5-5",
+  "id": "kl:41.21",
+  "spoergsmaal": "Hvordan er opsigelsesvarslet for en rengøringsassistent, der har været ansat i 2 år?",
+  "status": 200,
+  "sekunder": 6.6,
+  "svar": "Dokumentet angiver ikke et bestemt antal dage eller måneder for opsigelsesvarslet efter to års ansættelse. Det henviser til funktionærloven, og det er der varslet står.\n\n**Månedslønnede**\n\nFunktionærlovens opsigelsesvarsler anvendes, når en ansat opsiges eller siger sin stilling op. Bestemmelsen i lovens § 5, stk. 2, om afskedigelse med forkortet opsigelsesvarsel (120-dages reglen) finder ikke anvendelse.\n\nDet følger også af § 9, hvor for rengøringsassistenter gælder vilkår efter funktionærlovens bestemmelser, medmindre der er aftalt afvigelser herfra.\n\n**Timelønnede**\n\nHvis den ansatte er timelønnet, gælder en anden regel: Det gensidige opsigelsesvarsel er fra dag til dag.\n\n**Afskedigelsesnævn**\n\nDokumentet nævner også en beskyttelse ved uansøgt afsked: Hvis den ansatte har været uafbrudt beskæftiget i kommunen i mindst 8 måneder på det tidspunkt, hvor opsigelsen meddeles, kan 3F – Fagligt Fælles Forbund kræve sagen indbragt for et afskedigelsesnævn, hvis der ikke opnås enighed ved en forhandling. Hvis en ansat på to års anciennitet opsiges uansøgt, kan 3F altså kræve sagen indbragt for nævnet.\n\nHvis du vil vide, hvor mange måneder eller dage varslet er ved to års ansættelse, skal du slå det op i funktionærloven, som overenskomsten henviser til. Dokumentet giver ikke tallet.",
+  "kilder": [
+   {
+    "citat": "1\nFunktionærlovens opsigelsesvarsler anvendes, når en ansat opsiges eller siger sin stilling\nop.",
+    "side": 17
+   },
+   {
+    "citat": "Bestemmelsen i lovens § 5, stk. 2, om afskedigelse med forkortet opsigelsesvarsel\n(120-dages reglen) finder ikke anvendelse.",
+    "side": 17
+   },
+   {
+    "citat": "Funktionærlov\nFor rengøringsassistenter gælder vilkår efter funktionærlovens bestemmelser, medmindre der er aftalt afvigelser herfra, jf.",
+    "side": 10
+   },
+   {
+    "citat": "Opsigelse\nDet gensidige opsigelsesvarsel er fra dag til dag.",
+    "side": 23
+   },
+   {
+    "citat": "5\nHvis den ansatte har været uafbrudt beskæftiget i kommunen i mindst 8 måneder på det\ntidspunkt, hvor opsigelsen meddeles, kan 3F – Fagligt Fælles Forbund kræve sagen indbragt for et afskedigelsesnævn, hvis der ikke opnås enighed ved en forhandling efter\nstk.",
+    "side": 18
+   }
+  ],
+  "tokens": {
+   "ind": 44,
+   "cache_skriv": 49722,
+   "cache_laes": 0,
+   "ud": 1202
+  },
+  "kr": 0.069
+ },
+ {
+  "nr": 7,
+  "model": "claude-haiku-5-5",
+  "id": "kl:30.11",
+  "spoergsmaal": "Har man ret til betalt frokostpause?",
+  "status": 200,
+  "sekunder": 6.7,
+  "svar": "Ja, i hvert fald i den forstand, at spisepausen inkluderer i arbejdstiden. Dokumentet bruger ikke ordet \"betalt\", men når pausen er en del af arbejdstiden, er den ikke fratrukket lønnen.\n\n**Fuldtidsansatte:** For fuldtidsbeskæftigede inkluderer arbejdstiden 1/2 times daglig spisepause.\n\n**Deltidsansatte:** For deltidsbeskæftigede inkluderer arbejdstiden 1/2 times daglig spisepause, hvis beskæftigelsen er mere end 4 timer pr. dag. Arbejder man 4 timer eller mindre om dagen, nævnes pausen altså ikke.\n\n**Timelønnede:** Bestemmelsen om spisepause gælder også for timelønnede. I oversigten over de bestemmelser, der gælder for dem, står § 19 Spisepause.\n\nDokumentet siger ikke, hvornår på dagen pausen skalholdes, og heller ikke hvordan den konkret placeres. Det fastsættes lokalt, jf. at arbejdstidens placering fastsættes ved lokal forhandling.",
+  "kilder": [
+   {
+    "citat": "1\nFor fuldtidsbeskæftigede inkluderer arbejdstiden 1/2 times daglig spisepause.",
+    "side": 25
+   },
+   {
+    "citat": "1\nFor fuldtidsbeskæftigede inkluderer arbejdstiden 1/2 times daglig spisepause.",
+    "side": 25
+   },
+   {
+    "citat": "2\nFor deltidsbeskæftigede inkluderer arbejdstiden 1/2 times daglig spisepause, hvis beskæftigelsen er mere end 4 timer pr. dag.",
+    "side": 25
+   },
+   {
+    "citat": "1\nTimelønnede medarbejdere er i øvrigt omfattet af følgende:\n § 3-7, 9          Løn\n § 15           ATP\n § 17                Arbejdstidens placering\n § 18               Lokale aftalemuligheder\n § 19              Spisepause\n § 20               Særlige fridage\n § 22               Lørdags- og søndagstjeneste på biblioteker og for eventkoordinatorer\n § 24                Fridage, særlig søndagsbetaling og ekstraordinært tilkald (ved billet-\n                      salg mv.)",
+    "side": 36
+   },
+   {
+    "citat": "3\nArbejdstidens placering fastsættes ved lokal forhandling.",
+    "side": 25
+   }
+  ],
+  "tokens": {
+   "ind": 20,
+   "cache_skriv": 99059,
+   "cache_laes": 0,
+   "ud": 1038
+  },
+  "kr": 0.132
+ },
+ {
+  "nr": 8,
+  "model": "claude-haiku-5-5",
+  "id": "kl:31.01",
+  "spoergsmaal": "Hvordan honoreres merarbejde for akademikere?",
+  "status": 200,
+  "sekunder": 10.6,
+  "svar": "Merarbejde for akademikere ansat i kommuner honoreres efter **Protokollat 3 – Aftale om godtgørelse for merarbejde**, som overenskomsten selv henviser til. Aftale om godtgørelse for merarbejde til overenskomstansatte akademikere gælder, jf. Protokollat 3.\n\n**Hvad er merarbejde?**\n\nGodtgørelse kan alene ydes for tjenstligt merarbejde, som er af midlertidig karakter, og som er pålagt den ansatte i henhold til særlig ordre eller ifølge en godkendt tjenestefordeling eller i øvrigt på forhånd har været godkendt. Desuden skal merarbejdet have været af større omfang og har strakt sig over en periode, der normalt ikke må være mindre end 4 uger.\n\n**Indberetning og fastsættelse**\n\nFor at godtgørelse kan ydes, skal den pågældende til sin foresatte afgive en indberetning om grundlaget for merarbejdet og dettes omfang. Det skal ske ved merarbejdets ophør, eller hvis merarbejdet strækker sig over længere tid, mindst hvert kvartal.\n\nDet er kommunalbestyrelsen, der fastsætter omfanget: Den enkelte kommunalbestyrelse fastsætter merarbejdets omfang.\n\n**Godtgørelsen: tjenestefrihed først**\n\nDet er hovedreglen, at merarbejdet gives som fri. Godtgørelse for merarbejde ydes så vidt muligt i form af tjenestefrihed af samme varighed som det præsterede merarbejde med tillæg af 50%. Friheden bør normalt være tildelt den ansatte inden udløbet af det kvartal, der ligger umiddelbart efter det tidspunkt, da merarbejdes omfang er opgjort.\n\n**Betaling, hvis fri ikke kan gives**\n\nHvis tjenestefrihed ikke kan gives, betales merarbejdet. Timesatsen beregnes som 1/1924 af lønnen i henhold til Overenskomst for akademikere ansat i kommuner, §§ 2-5, med tillæg af 1/3 af den samlede pensionsprocent i henhold til § 13 og med tillæg af 50%.\n\nDet betyder, at evt. resultatløn, jf. § 6 i overenskomst for akademikere i kommuner, indgår tillige, hvis resultatlønnen er udmøntet som et løbende fast tillæg uden tidsbegrænsning. Rådighedstillæg mv. indgår ikke i beregningen.\n\nHvis man har valgt at få en del af pensionsbidraget udbetalt kontant, er reglerne disse: den enkelte medarbejder i henhold til bestemmelser om frit valg kan have valgt at få den del af pensionsbidraget, som overstiger 16,4%, udbetalt som et kontant beløb. Der vil i tilfælde heraf kun skulle tillægges 1/3 af pensionsprocenten på 16,4. Fra 1. april 2025 gælder en tilsvarende regel med 15 % som grænse: Der vil i tilfælde heraf kun skulle tillægges 1/3 af den aktuelle pensionsprocent.\n\n**Lokale aftaler**\n\nDer kan lokalt aftales to ting: at udbetaling finder sted på tidligere tidspunkt end forudsat i § 6, eller at afspadsering finder sted på et senere tidspunkt end nævnt i § 5, stk. 2, og der kan mellem kommunen og (lokale) repræsentanter for vedkommende forhandlingsberettigede organisation afholdes en årlig drøftelse af merarbejdets omfang.\n\n**Undtagelse**\n\nAftalen gælder ikke for alle. Aftale om godtgørelse for merarbejde til overenskomstansatte akademikere (merarbejdsaftalen) finder ikke anvendelse for støttepsykologer.\n\nDokumentet indeholder ikke en beregning for en bestemt person. Ønsker du den konkrete sats, skal den udregnes ud fra den enkeltes løn og pensionsprocent.",
+  "kilder": [
+   {
+    "citat": "5\nAftale om godtgørelse for merarbejde til overenskomstansatte akademikere gælder, jf.\nProtokollat 3.",
+    "side": 18
+   },
+   {
+    "citat": "1\nGodtgørelse kan alene ydes for tjenstligt merarbejde, som er af midlertidig karakter, og\nsom er pålagt den ansatte i henhold til særlig ordre eller ifølge en godkendt tjenestefordeling eller i øvrigt på forhånd har været godkendt som en forudsætning for den forsvarlige varetagelse af de med stillingen forbundne tjenstlige pligter.",
+    "side": 36
+   },
+   {
+    "citat": "2\nGodtgørelse kan endvidere kun ydes, hvis merarbejdet har været af større omfang og\nhar strakt sig over en periode, der normalt ikke må være mindre end 4 uger.",
+    "side": 36
+   },
+   {
+    "citat": "Indberetning\nFor at godtgørelse kan ydes, skal den pågældende til sin foresatte afgive en indberetning\nom grundlaget for merarbejdet og dettes omfang.",
+    "side": 37
+   },
+   {
+    "citat": "Sådan indberetning afgives ved merarbejdets ophør, eller hvis merarbejdet strækker sig over længere tid, mindst hvert kvartal.",
+    "side": 37
+   },
+   {
+    "citat": "Merarbejdets fastsættelse\nDen enkelte kommunalbestyrelse fastsætter merarbejdets omfang.",
+    "side": 37
+   },
+   {
+    "citat": "1\nGodtgørelse for merarbejde ydes så vidt muligt i form af tjenestefrihed af samme varighed som det præsterede merarbejde med tillæg af 50%.",
+    "side": 37
+   },
+   {
+    "citat": "2\nSådan tjenestefrihed bør normalt være tildelt den ansatte inden udløbet af det kvartal,\nder ligger umiddelbart efter det tidspunkt, da merarbejdes omfang er opgjort, jf.",
+    "side": 37
+   },
+   {
+    "citat": "Betaling\nHvis tjenestefrihed ikke kan ydes, godtgøres merarbejdet med en timesats, der beregnes\nsom 1/1924 af lønnen i henhold til Overenskomst for akademikere ansat i kommuner,\n§§ 2-5, med tillæg af 1/3 af den samlede pensionsprocent i henhold til § 13 og med tillæg af 50%.\n\n31.01\n                                                                  O.24\n                                                                 12/2025\n                                                                             Side 38\nEvt.",
+    "side": 37
+   },
+   {
+    "citat": "resultatløn, jf. § 6 i overenskomst for akademikere i kommuner, indgår tillige, hvis\nresultatlønnen er udmøntet som et løbende fast tillæg uden tidsbegrænsning.",
+    "side": 38
+   },
+   {
+    "citat": "Rådighedstillæg mv. indgår ikke i beregningen.",
+    "side": 38
+   },
+   {
+    "citat": "Bemærkning:\n        Fra 1. april 2024 – 31. marts 2025:\n      Opmærksomheden henledes på, at den enkelte medarbejder i henhold til be-\n        stemmelser om frit valg kan have valgt at få den del af pensionsbidraget, som\n         overstiger 16,4%, udbetalt som et kontant beløb. Der vil i tilfælde heraf kun\n         skulle tillægges 1/3 af pensionsprocenten på 16,4.",
+    "side": 38
+   },
+   {
+    "citat": "[O.24]Fra 1. april 2025:\n      Opmærksomheden henledes på, at den enkelte medarbejder i henhold til be-\n        stemmelser om frit valg kan have valgt at få den del af pensionsbidraget, som\n         overstiger 15,00%, udbetalt helt eller delvist som et kontant beløb og/eller ind-\n         betaling til en opsparingsordning. Der vil i tilfælde heraf kun skulle tillægges\n       1/3 af den aktuelle pensionsprocent.",
+    "side": 38
+   },
+   {
+    "citat": "Lokale aftaler\nDer kan mellem kommunen/forvaltningen/institutionen og tillidsrepræsentanten træffes aftale om,\n1.  at udbetaling finder sted på tidligere tidspunkt end forudsat i § 6, eller at afspadse-\n    ring finder sted på et senere tidspunkt end nævnt i § 5, stk. 2, og\n2.  der kan mellem kommunen og (lokale) repræsentanter for vedkommende forhand-\n    lingsberettigede organisation afholdes en årlig drøftelse af merarbejdets omfang.",
+    "side": 38
+   },
+   {
+    "citat": "d)  Aftale om godtgørelse for merarbejde til overenskomstansatte akademikere (merar-\n     bejdsaftalen) finder ikke anvendelse for støttepsykologer.",
+    "side": 28
+   }
+  ],
+  "tokens": {
+   "ind": 25,
+   "cache_skriv": 86618,
+   "cache_laes": 0,
+   "ud": 2455
+  },
+  "kr": 0.121
+ },
+ {
+  "nr": 9,
+  "model": "claude-haiku-5-5",
+  "id": "kl:70.01",
+  "spoergsmaal": "Hvilke tillæg er der for nattevagt for sygeplejersker?",
+  "status": 200,
+  "sekunder": 13.0,
+  "svar": "Det kan jeg ikke finde i dette dokument som et fast nattillæg for sygeplejersker. Dokumentet nævner ikke en bestemt sats for nattevagt.\n\n**Det dokumentet har om tillæg for sygeplejersker**\n\nSygeplejersker får en række tillæg, men de hænger sammen med uddannelse og erfaring, ikke med vagttidspunkt. For eksempel Til sygeplejersker med mindre end 4 års sammenlagt beskæftigelse på baggrund af grunduddannelsen ydes et årligt pensionsgivende tillæg på 3.100 kr. (1/1 2006-niveau). Der findes også tillæg for erfaring, fx Til sygeplejersker med mindst 4 års sammenlagt beskæftigelse på baggrund af grunduddannelsen ydes et årligt pensionsgivende tillæg på 2.150 kr.\n\n**Arbejde på særlige tidspunkter**\n\nDet nærmeste dokumentet kommer en nattillæg-regel er reglerne om arbejdstid:\n\n- Udgangspunktet er, at aftale om arbejdstid for de kommunale døgnområder gælder for syge- og sundhedsplejersker, jf. § 12A. Det vil sige, at satserne for nattearbejde skal findes i den aftale, ikke i denne overenskomst.\n- Sygeplejersker, der selv tilrettelægger deres arbejdstid, er omfattet af andre regler. Der står: Hvis det efter aftale med ledelsen findes hensigtsmæssigt fast eller i en periode at placere arbejdstid efter kl. 18.00 eller på lørdage, søndage, søgnehelligdage eller særlige fridage, skal der lokalt aftales tillæg for arbejde på særlige tidspunkter. Denne regel gælder dog for den gruppe, der selv tilrettelægger arbejdstiden, og dokumentet angiver ikke en fast sats.\n- Dokumentet henviser også til særydelser i den samme aftale: Særydelserne i Aftale om arbejdstid for de kommunale døgnområder (79.03) § 13, stk. 2. Dokumentet beskriver ikke, hvad særydelserne består af, eller hvad de udgør.\n\n**Hvor du kan finde svaret**\n\n- Aftale om arbejdstid for de kommunale døgnområder (79.03), som dokumentet selv henviser til, og især § 13 om særydelser.\n- En lokal aftale med din arbejdsplads, hvis du er omfattet af reglerne om selvtilrettelæggelse.",
+  "kilder": [
+   {
+    "citat": "2 Sygeplejersker\n1.   Til sygeplejersker med mindre end 4 års sammenlagt beskæftigelse på baggrund af\n    grunduddannelsen ydes et årligt pensionsgivende tillæg på 3.100 kr.",
+    "side": 10
+   },
+   {
+    "citat": "Til sygeplejersker med mindst 4 års sammenlagt beskæftigelse på baggrund af\n    grunduddannelsen ydes et årligt pensionsgivende tillæg på 2.150 kr.",
+    "side": 10
+   },
+   {
+    "citat": "1\nUdgangspunktet er, at aftale om arbejdstid for de kommunale døgnområder gælder for\nsyge- og sundhedsplejersker, jf. § 12A.",
+    "side": 20
+   },
+   {
+    "citat": "18.00 eller på lørdage, søndage, søgnehelligdage eller særlige fridage, skal der lokalt aftales tillæg for arbejde på særlige tidspunkter.",
+    "side": 21
+   },
+   {
+    "citat": "5\nSærydelserne i Aftale om arbejdstid for de kommunale døgnområder (79.03) § 13, stk.\n2, jf.",
+    "side": 17
+   }
+  ],
+  "tokens": {
+   "ind": 31,
+   "cache_skriv": 95449,
+   "cache_laes": 0,
+   "ud": 2608
+  },
+  "kr": 0.133
+ },
+ {
+  "nr": 10,
+  "model": "claude-haiku-5-5",
+  "id": "privat:coop:butiksoverenskomsten-2025-2028",
+  "spoergsmaal": "Hvad er tillægget for arbejde søndag?",
+  "status": 200,
+  "sekunder": 16.1,
+  "svar": "For arbejde på søndage og helligdage betales et forskudttidstillæg pr. time. Satserne er:\n\n- **Søn- og helligdage kl. 00.00-24.00:** For arbejde inden for normal effektiv ugentlig arbejdstid på 37 timer betales følgende tillæg pr. time, og satsen er 60,85 kr. fra 1. maj 2025, 63,00 kr. fra 1. marts 2026 og 65,20 kr. fra 1. marts 2027.\n\nDer gælder også disse regler:\n\n- Tillægget ydes ikke ved overarbejde og fridage, og der regnes ved udbetaling af tillægget med kvarte timer.\n- For unge under 18 år og elever er tillægget det halve af ovennævnte satser.\n\nHvis butikken har søndagsåbent, står der også en alternativ ordning. Hvor det er rimelig begrundet i virksomhedens forhold, kan arbejdstiden tilrettelægges således, at der i stedet for nævnte weekendfrihed enten ydes frihed på et andet tidspunkt i planperioden med 20 min. for hver times effektive arbejdstid, der udføres på søndage, eller der betales et særligt tillæg svarende til 1/3 af medarbejderens personlige timeløn pr. time for hver times effektiv arbejdstid, der udføres.\n\nOrdningen med 1/3 af timelønnen er altså et særskilt tillæg for søndagsarbejde i søndagsåbne butikker og erstatter ikke forskudttidstillægget i tabellen ovenfor. Teksten siger ikke udtrykkeligt, om de to kan kombineres.",
+  "kilder": [
+   {
+    "citat": "Forskudttidstillæg\nFor arbejde inden for normal effektiv ugentlig arbejdstid på 37 timer betales\nfølgende tillæg pr. time:\n\n                                               1. maj 2025       1. marts 2026      1. marts 2027\n\n Hverdage 18.00-23.00                     31,05 kr.",
+    "side": 12
+   },
+   {
+    "citat": "Søn- og helligdage 00.00-24.00             60,85 kr.          63,00 kr.          65,20 kr.",
+    "side": 12
+   },
+   {
+    "citat": "11\n\nTillægget ydes ikke ved overarbejde og fridage, og der regnes ved udbetaling af\ntillægget med kvarte timer.",
+    "side": 12
+   },
+   {
+    "citat": "For unge under 18 år og elever er tillægget det halve af ovennævnte satser.",
+    "side": 13
+   },
+   {
+    "citat": "Hvor det er rimelig begrundet i virksomhedens forhold, kan arbejdstiden\n     tilrettelægges således, at der i stedet for nævnte weekendfrihed:\n\n            • ydes frihed på et andet tidspunkt i planperioden med 20 min.",
+    "side": 9
+   },
+   {
+    "citat": "for\n           hver times effektive arbejdstid, der udføres på søndage, eller\n            • der betales et særligt tillæg svarende til 1/3 af medarbejderens personli-\n           ge timeløn pr. time for hver times effektiv arbejdstid, der udføres.",
+    "side": 9
+   }
+  ],
+  "tokens": {
+   "ind": 23,
+   "cache_skriv": 155328,
+   "cache_laes": 0,
+   "ud": 1555
+  },
+  "kr": 0.207
+ },
+ {
+  "nr": 11,
+  "model": "claude-haiku-5-5",
+  "id": "privat:coop:butiksoverenskomsten-2025-2028",
+  "spoergsmaal": "Hvor mange uger opsigelse har en butiksansat efter 3 års ansættelse?",
+  "status": 200,
+  "sekunder": 6.0,
+  "svar": "Det afhænger af, om medarbejderen er funktionær eller ikke-funktionær.\n\n**Ikke-funktionærer:** Efter 3 års uafbrudt beskæftigelse: 3 måneder til udgangen af en måned. Det gælder, når virksomheden siger medarbejderen op. Det er samme udgangspunkt som i overenskomstens opsigelsesregler for ikke-funktionærer, hvor der for virksomhedens side gælder: Efter 3 måneders uafbrudt beskæftigelse: 1 måned til udgangen af en måned. • Efter 2 års uafbrudt beskæftigelse: 2 måneder til udgangen af en måned.\n\n**Funktionærer:** Her henviser overenskomsten videre: For medarbejdere, der er funktionærer, henvises til funktionærlovens bestemmelser. Funktionærlovens regler er ikke i dette dokument, så jeg kan ikke oplyse varslet for funktionærer.\n\nDokumentet siger ikke, hvilken af de to grupper den konkrete medarbejder tilhører. Det afgør, hvilken regel der gælder.",
+  "kilder": [
+   {
+    "citat": "•     Efter 3 års uafbrudt beskæftigelse: 3 måneder til udgangen af en må-\n         ned.",
+    "side": 55
+   },
+   {
+    "citat": "53\n\nFra arbejdsgiverside:\n     •     Efter 3 måneders uafbrudt beskæftigelse: 1 måned til udgangen af en\n        måned.",
+    "side": 54
+   },
+   {
+    "citat": "Funktionærer\nFor medarbejdere, der er funktionærer, henvises til funktionærlovens bestemmelser.",
+    "side": 54
+   }
+  ],
+  "tokens": {
+   "ind": 37,
+   "cache_skriv": 0,
+   "cache_laes": 155328,
+   "ud": 1028
+  },
+  "kr": 0.013
+ },
+ {
+  "nr": 12,
+  "model": "claude-haiku-5-5",
+  "id": "privat:dansk-journalistforbund:industriens-overenskomst-2025-2028",
+  "spoergsmaal": "Hvad er mindstebetalingssatsen pr. time pr. 1. marts 2026?",
+  "status": 200,
+  "sekunder": 8.9,
+  "svar": "I dokumentet findes mindstebetalingssatserne for timelønsarbejde i § 22, stk. 1. Her står der for perioden fra 1. marts 2026 følgende:\n\nPr. 1. marts 2026:\n- For voksne medarbejdere: kr. 143,40\n- For medarbejdere under 18 år: kr. 82,60\n\nSatserne er altså 143,40 kr. pr. time for voksne medarbejdere og 82,60 kr. pr. time for medarbejdere under 18 år.",
+  "kilder": [
+   {
+    "citat": "1. marts 2026\n\n          For voksne medarbejdere                     kr. 143,40\n\n          For medarbejdere under 18 år                kr.",
+    "side": 67
+   },
+   {
+    "citat": "82,60\n\n          Pr.",
+    "side": 67
+   }
+  ],
+  "tokens": {
+   "ind": 37,
+   "cache_skriv": 275977,
+   "cache_laes": 0,
+   "ud": 221
+  },
+  "kr": 0.36
+ },
+ {
+  "nr": 13,
+  "model": "claude-haiku-5-5",
+  "id": "privat:dansk-journalistforbund:industriens-overenskomst-2025-2028",
+  "spoergsmaal": "Hvor mange feriefridage har man ret til?",
+  "status": 200,
+  "sekunder": 3.6,
+  "svar": "Dokumentet fastslår, at medarbejderen har ret til fem feriefridage inden for et ferieår. Der er dog to versioner af bestemmelsen, afhængig af dato.\n\n**Gældende til 31. august 2025:**\nNedenstående stk. 2 er gældende frem til 31. august 2025. Stk. 2: Medarbejderen har ret til fem feriefridage inden for et ferieår.\n\n**Gældende fra 1. september 2025:**\nNedenstående stk. 2 er gældende fra 1. september 2025. Stk. 2: Medarbejderen har ret til fem feriefridage inden for et ferieår.\n\nAntallet er altså det samme i begge versioner. Retten til at afholde dem gælder dog med en betingelse: Berettiget er alle, der har været beskæftiget i virksomheden uafbrudt i 9 måneder. Hvis man har været ansat i 9 måneder den 31. august, er der ret til fem feriefridage i det ferieår, der slutter samme dag, og herefter er der ret til fem nye feriefridage i det efterfølgende ferieår, der begynder 1. september.\n\nHvis man skifter job i løbet af en ferieafholdelsesperiode, gælder en begrænsning i den ældre version: Medarbejdere, der skifter job i løbet af en ferieafholdelsesperiode, kan kun afholde fem feriefridage i hver ferieafholdelsesperiode, der knytter sig til de tildelte feriefridage.",
+  "kilder": [
+   {
+    "citat": "Om retten til at afholde feriefridagene gælder:\n\n             a.  Berettiget er alle, der har været beskæftiget i virksomheden uaf-\n             brudt i 9 måneder.",
+    "side": 59
+   },
+   {
+    "citat": "Herefter er der ret til fem nye fe-\n   riefridage i det efterfølgende ferieår, der begynder 1. september.",
+    "side": 60
+   },
+   {
+    "citat": "h. Medarbejdere, der skifter job i løbet af en ferieafholdelsesperi-\n              ode, kan kun afholde fem feriefridage i hver ferieafholdelsesperi-\n              ode, der knytter sig til de tildelte feriefridage.",
+    "side": 59
+   }
+  ],
+  "tokens": {
+   "ind": 22,
+   "cache_skriv": 0,
+   "cache_laes": 275977,
+   "ud": 615
+  },
+  "kr": 0.02
+ },
+ {
+  "nr": 14,
+  "model": "claude-haiku-5-5",
+  "id": "privat:3f:bygningsoverenskomsten-2025-2028",
+  "spoergsmaal": "Hvordan betales overarbejde de første timer?",
+  "status": 200,
+  "sekunder": 5.4,
+  "svar": "Beordret overarbejde betales for de første 3 timer pr. dag med et tillæg på 50 %. Beordret overarbejde betales for de første 3 timer pr. dag med et tillæg af 50 %. Efterfølgende timer betales med et tillæg af 100 %.\n\nTillægget beregnes ud fra den enkeltes timeløn: Overarbejdstillægget beregnes af den personlige timeløn.\n\nOverarbejde regnes fra arbejdstidens ophør i en periode på 3 timer. Overarbejde regnes fra arbejdstidens ophør til 3 timer derefter, indbefattet ½ times spisepause straks efter arbejdstidens ophør.\n\nDer gælder også særlige satser for lørdage. Overarbejde på lørdage betales fra normal hverdagsarbejdstids begyndelse med 50 % tillæg for de første 3 timer. For de efterfølgende timer betales 100 %.",
+  "kilder": [
+   {
+    "citat": "1 Overarbejdstillæg\nBeordret overarbejde betales for de første 3 timer pr. dag med et tillæg\naf 50 %. Efterfølgende timer betales med et tillæg af 100 %.",
+    "side": 33
+   },
+   {
+    "citat": "6 Personlig timeløn\n           Overarbejdstillægget beregnes af den personlige timeløn.",
+    "side": 34
+   },
+   {
+    "citat": "1 Overarbejdets påbegyndelse\n          Overarbejde regnes fra arbejdstidens ophør til 3 timer derefter, ind-\n            befattet ½ times spisepause straks efter arbejdstidens ophør.",
+    "side": 32
+   },
+   {
+    "citat": "3 Lørdagsarbejde\n          Overarbejde på lørdage betales fra normal hverdagsarbejdstids be-\n           gyndelse med 50 % tillæg for de første 3 timer. For de efterfølgende\n           timer betales 100 %.",
+    "side": 34
+   }
+  ],
+  "tokens": {
+   "ind": 22,
+   "cache_skriv": 201654,
+   "cache_laes": 0,
+   "ud": 782
+  },
+  "kr": 0.265
+ },
+ {
+  "nr": 15,
+  "model": "claude-haiku-5-5",
+  "id": "privat:horesta:horesta-hk-overenskomst-2025-2028",
+  "spoergsmaal": "Hvor meget indbetales der til pension?",
+  "status": 200,
+  "sekunder": 7.9,
+  "svar": "Pensionsbidraget står i **§ 13, stk. 2** i overenskomsten. Pensionsbidraget beregnes af den pensionsgivende løn (den skattepligtige indkomst optjent hos arbejdsgiveren ved arbejde omfattet af overenskomsten).\n\n**Satsen fra overenskomstens start (1. marts 2025):**\nVirksomhedens bidrag er 10 %, og medarbejderens bidrag er 2 %. Det samlede pensionsbidrag er 12 %.\n\n**Satsen fra 1. maj 2025:**\nPr. 1. maj 2025 udgør virksomhedens bidrag 11 pct., og medarbejderens bidrag udgør 2 pct. Det samlede pensionsbidrag er 13 %.\n\n**Hvis virksomheden allerede har en højere pension:**\nI tilfælde, hvor der lokalt er aftalt et arbejdsgiverbidrag, der er højere end overenskomstens for de af overenskomsten omfattede medarbejdere, reguleres dette tilsvarende med 1,0 pct.point.\n\n**Hvem der er omfattet:**\nAlle medarbejdere, som i en af overenskomsten omfattet virksomhed udfører arbejde, der er dækket af overenskomsten, skal have en pensionsordning, når følgende betingelser er opfyldt: a. Aftalen omfatter medarbejdere, der er fyldt 20 år. Derudover gælder: Medarbejderen skal uden afbrydelse have været i ansættelse i 3 måneder hos én eller flere virksomheder omfattet af overenskomsten. Dog ses bort fra dette anciennitetskrav i tilfælde, hvor medarbejderen ved ansættelsen i forvejen er omfattet af en arbejdsmarkedspensionsordning, som er baseret på en kollektiv aftale.\n\n**Pension under barsel:**\nUnder barsel indbetales et ekstra bidrag. Under de 10 ugers orlov, jf. barselslovens § 7, stk. 1 indbetales et ekstra pensionsbidrag til medarbejdere med 9 måneders anciennitet på det det forventede fødselstids-punkt. Beløbene står i en tabel i samme paragraf.\n\nDokumentet nævner ikke, hvor mange procent der skal indbetales efter 2025, ud over de satser, der er angivet ovenfor.",
+  "kilder": [
+   {
+    "citat": "Pensionsbidragets størrelse\n   Pensionsbidraget beregnes af den pensionsgivende løn (den skattepligtige\n   indkomst optjent hos arbejdsgiveren ved arbejde omfattet af overenskom-\n    sten).",
+    "side": 28
+   },
+   {
+    "citat": "Virksomhedens bidrag er 10 %, og medarbejderens bidrag er 2 %. Det sam-\n   lede pensionsbidrag er 12 %.",
+    "side": 28
+   },
+   {
+    "citat": "Pr. 1. maj 2025 udgør virksomhedens bidrag 11 pct., og medarbejderens bi-\n   drag udgør 2 pct. Det samlede pensionsbidrag er 13 %.”",
+    "side": 28
+   },
+   {
+    "citat": "I tilfælde, hvor der lokalt er aftalt et arbejdsgiverbidrag, der er højere\n   end overenskomstens for de af overenskomsten omfattede medarbej-\n   dere, reguleres dette tilsvarende med 1,0 pct.point.",
+    "side": 28
+   },
+   {
+    "citat": "Betingelser\nAlle medarbejdere, som i en af overenskomsten omfattet virksomhed udfører arbejde, der er dækket af overenskomsten, skal have en pensionsordning, når følgende betingelser er opfyldt:\n\na. Aftalen omfatter medarbejdere, der er fyldt 20 år.",
+    "side": 27
+   },
+   {
+    "citat": "b. Medarbejderen skal uden afbrydelse have været i ansættelse i 3 måneder\nhos én eller flere virksomheder omfattet af overenskomsten.",
+    "side": 27
+   },
+   {
+    "citat": "Der ses bort fra dette anciennitetskrav i tilfælde, hvor medarbejderen ved ansættelsen i forvejen er omfattet af en arbejdsmarkedspensionsordning, som\ner baseret på en kollektiv aftale.",
+    "side": 27
+   },
+   {
+    "citat": "1 indbetales et ekstra\npensionsbidrag til medarbejdere med 9 måneders anciennitet på det\ndet forventede fødselstids-punkt:\n\nPensionsbidraget udgør:\n\nArbejdsgiverbidrag        Arbejdstagerbidrag      Samlet bidrag\nKr.pr.time/kr.pr.md         Kr.pr.time/kr.pr.md     Kr.pr.time/kr.pr.md\n18,45/2.957,00              3,69/592,00         22,14/3.549,00\n\nTil deltidsansatte indbetales et forholdsmæssigt bidrag.",
+    "side": 41
+   }
+  ],
+  "tokens": {
+   "ind": 20,
+   "cache_skriv": 93807,
+   "cache_laes": 0,
+   "ud": 1596
+  },
+  "kr": 0.127
+ },
+ {
+  "nr": 16,
+  "model": "claude-haiku-5-5",
+  "id": "privat:dm:arkitektoverenskomsten-2025-2028",
+  "spoergsmaal": "Har man ret til løn under barsel, og i hvor mange uger?",
+  "status": 200,
+  "sekunder": 10.8,
+  "svar": "Ja, under visse betingelser. Dokumentet fastslår først, at retten til løn er betinget af, at arbejdsgiveren opnår ret til refusion af barselsdagpenge. Ved den ansattes nedsatte dagpengeret nedsættes arbejdsgiverens lønforpligtelse med et tilsvarende beløb.\n\nAntallet af uger afhænger af, hvem der holder orlov:\n\n**Mor**\nUnder fravær på grund af graviditet, fødsel og adoption har mor ret til sædvanlig løn i op til 20 uger i alt. Mor kan placere de 20 ugers orlov med løn fra det tidspunkt, der skønnes at være 4 uger til fødslen. 6 af ugerne kan efter aftale placeres fleksibelt inden for 52 uger efter fødslen eller ved adoption modtagelsen af barnet.\n\n**Anden forælder**\nDen anden forælder har ved fødsel og adoption ret til i alt 13 ugers orlov med sædvanlig løn. Den anden forælder kan placere de 13 ugers orlov med løn inden for de første 52 uger efter fødslen. De 2 af ugerne skal holdes sammenhængende inden for 10 uger efter fødslen eller ved adoption modtagelsen af barnet. De resterende 11 ugers betalte orlov skal holdes som hele uger, medmindre andet aftales.\n\n**Fri fordeling mellem forældrene**\nDer ydes yderligere 2 uger med sædvanlig løn (for børn født/modtaget pr. 1. juni 2025: 4 uger) til fri fordeling mellem forældrene. Disse uger skal placeres inden for 52 uger efter fødslen eller ved adoption modtagelsen af barnet.\n\n**Sociale forældre og nærtstående familiemedlemmer**\nFor børn født eller modtaget 1. juni 2025 eller senere gælder særlige regler. Til en social forælder, der har fået overdraget orlov fra barnets mor og/eller den anden forælder efter reglerne i barselslovens § 23 b, betaler arbejdsgiveren sædvanlig løn efter overenskomstens § 9, stk. 2 og/eller stk. 3, og/eller stk. 4. Det er en forudsætning, at den sociale forælder har fået overdraget retten til barselsdagpenge og opfylder betingelserne i stk. 1.\n\n**Samlet oversigt**\nDokumentet har en tabel for børn født før 1. juni 2025, hvor mor har 20 uger og den anden forælder 13 uger, og 2 uger (pr. 1. juni 2025: 4 uger) er til fri fordeling mellem forældrene. I alt op til 22 uger (pr. 1. juni 2025: 24 uger) for mor og op til 15 uger (pr. 1. juni 2025: 17 uger) for den anden forælder.\n\nFor den sociale forælder eller nærtstående familiemedlem oplyser tabellen: Fravær efter fødsel: I de første 10 uger: 8 uger for den sociale forælder og 0 uger for det nærtstående familiemedlem. Fravær efter fødsel: Resterende uger skal afholdes inden for 52 uger: 11 uger for begge. Til fri fordeling: 4 uger for det nærtstående familiemedlem. I alt op til 23 uger for den sociale forælder og op til 15 uger for det nærtstående familiemedlem.\n\nHvis du vil vide, hvordan de tilsvarende beløb udbetales, kan det ikke findes i dette dokument.",
+  "kilder": [
+   {
+    "citat": "Retten til løn er betinget af, at arbejdsgiveren opnår ret til refusion af\nbarselsdagpenge.",
+    "side": 23
+   },
+   {
+    "citat": "Ved den ansattes nedsatte dagpengeret nedsættes\narbejdsgiverens lønforpligtelse med et tilsvarende beløb.",
+    "side": 23
+   },
+   {
+    "citat": "2\nUnder fravær på grund af graviditet, fødsel og adoption har mor ret\ntil sædvanlig løn i op til 20 uger i alt.",
+    "side": 23
+   },
+   {
+    "citat": "Mor kan placere de 20 ugers orlov med løn fra det tidspunkt, der\nskønnes at være 4 uger til fødslen.",
+    "side": 23
+   },
+   {
+    "citat": "6 af ugerne kan efter aftale placeres fleksibelt inden for 52 uger efter\nfødslen eller ved adoption modtagelsen af barnet.",
+    "side": 23
+   },
+   {
+    "citat": "3\nDen anden forælder har ved fødsel og adoption ret til i alt 13 ugers\norlov med sædvanlig løn.",
+    "side": 23
+   },
+   {
+    "citat": "Den anden forælder kan placere de 13 ugers orlov med løn inden for\nde første 52 uger efter fødslen.",
+    "side": 23
+   },
+   {
+    "citat": "De 2 af ugerne skal holdes sammenhængende inden for 10 uger efter\nfødslen eller ved adoption modtagelsen af barnet. De resterende 11\nugers betalte orlov skal holdes som hele uger, medmindre andet aftales.",
+    "side": 23
+   },
+   {
+    "citat": "4\n         Der ydes yderligere 2 uger med sædvanlig løn (for børn født/modta-\n           get pr. 1. juni 2025: 4 uger) til fri fordeling mellem forældrene.",
+    "side": 24
+   },
+   {
+    "citat": "Disse uger skal placeres inden for 52 uger efter fødslen eller ved\n          adoption modtagelsen af barnet.",
+    "side": 24
+   },
+   {
+    "citat": "5\n          For børn født eller ved adoption modtaget 1. juni 2025 eller senere\n          gælder følgende:\n\n             Til en social forælder, der har fået overdraget orlov fra barnets mor\n            og/eller den anden forælder efter reglerne i barselslovens § 23 b, be-\n             taler arbejdsgiveren sædvanlig løn efter overenskomstens § 9, stk.",
+    "side": 24
+   },
+   {
+    "citat": "5\n          For børn født eller ved adoption modtaget 1. juni 2025 eller senere\n          gælder følgende:\n\n             Til en social forælder, der har fået overdraget orlov fra barnets mor\n            og/eller den anden forælder efter reglerne i barselslovens § 23 b, be-\n             taler arbejdsgiveren sædvanlig løn efter overenskomstens § 9, stk. 2\n            og/eller stk. 3, og/eller stk. 4.",
+    "side": 24
+   },
+   {
+    "citat": "Det er en forudsætning for retten til sædvanlig løn, at den sociale\n           forælder eller nærtstående familiemedlem har fået overdraget retten\n                 til barselsdagpenge og opfylder betingelserne i stk.",
+    "side": 24
+   },
+   {
+    "citat": "2, 3 og 4 kan vises på følgende måde:\n\n         Fravær med sæd-  Mor           Den anden foræl-\n          vanlig løn                          der\n                           20 uger              13 uger\n              Til fri fordeling mel-       2 uger (pr. 1. juni 2025: 4 uger)\n          lem forældrene\n              I alt             Op til 22 uger (pr. 1.  Op til 15 uger (pr. 1.\n                                    juni 2025: 24 uger)    juni 2025: 17 uger)\n\n22\n\n§ 9\n\nReglerne i stk.",
+    "side": 24
+   },
+   {
+    "citat": "1.    der              miliemedlem\n juni 2025\n Fravær før forventet  0 uger             0 uger\n fødselstidspunkt\n Fravær efter fødsel: I  8 uger             0 uger\n de første 10 uger\n Fravær efter fødsel:    11 uger                 11 uger\n Resterende uger skal\n afholdes inden for 52\n uger\n Til fri fordeling: Skal                 4 uger\n afholdes inden for 52\n uger\n I alt             Op til 23 uger      Op til 15 uger\n\nStk.",
+    "side": 25
+   }
+  ],
+  "tokens": {
+   "ind": 28,
+   "cache_skriv": 57607,
+   "cache_laes": 0,
+   "ud": 2332
+  },
+  "kr": 0.082
+ },
+ {
+  "nr": 17,
+  "model": "claude-haiku-5-5",
+  "id": "medst:001-23",
+  "spoergsmaal": "Hvad er satsen for time- og dagpenge ved tjenesterejser?",
+  "status": 200,
+  "sekunder": 6.6,
+  "svar": "Satsen for dagpenge fremgår i aftalen, men den aktuelle sats skal slås op i det nyeste satsreguleringscirkulære. Dagpenges aktuelle størrelse, der fremgår af det til enhver tid gældende satsreguleringscirkulære, fastsættes på følgende måde.\n\n**Satser pr. 1. januar 2021 i dokumentet:**\n\n- For de fleste lande: Bortset fra de i stk. 3 nævnte lande udgør dagpenge pr. 1. januar 2021 532 kr.\n- For enkelte lande gælder særlige satser. For Danmark (inkl. Færøerne) er satsen 457 kr., og der findes satser for en række andre lande, fx Bulgarien 396 kr., Slovakiet 378 kr.\n\n**Regulering:**\n\nDagpenge reguleres hver 1. januar med den samme procentsats, der anvendes ved den årlige regulering i medfør af ligningslovens § 9A, stk. 13. Det fremkomne beløb afrundes opad til nærmeste kronebeløb, dog kan beløbet ikke overstige satsen, der er fastsat i ligningslovens § 9 A, stk. 2.\n\n**Timepenge:**\n\nDagpenge udbetales for hver fulde 24 timer, tjenesterejsen varer. For timer herudover udbetales timepenge pr. påbegyndt time. Timepenge udgør 1/24 af dagpengene.\n\nDokumentet indeholder altså ikke den aktuelle sats for 2024 eller senere. Den finder du i det seneste satsreguleringscirkulære fra Medarbejder- og Kompetencestyrelsen.",
+  "kilder": [
+   {
+    "citat": "Dagpenge\nDagpenges aktuelle størrelse, der fremgår af det til enhver tid gældende satsreguleringscirkulære, fastsættes på følgende måde:\n\nStk.",
+    "side": 23
+   },
+   {
+    "citat": "Bortset fra de i stk. 3 nævnte lande udgør dagpenge pr. 1. januar 2021 532\nkr.",
+    "side": 23
+   },
+   {
+    "citat": "1. januar 2021:\n\nDanmark (inkl. Færøerne) 457 kr.,\n\nBulgarien 396 kr., Slovakiet 378 kr., Mozambique 355 kr., Sydafrika 294 kr., Tunesien 421kr., Zambia 404 kr., Zimbabwe 305 kr., Ægypten 408 kr., Bolivia 305\nkr., Colombia 404 kr., Cuba 427 kr., Bangladesh 404 kr., Bhutan 223 kr., Indien\n294 kr., Iran 305 kr., Malaysia 299 kr., Nepal 248 kr., Pakistan 252 kr.",
+    "side": 23
+   },
+   {
+    "citat": "Færøerne) 457 kr.,\n\nBulgarien 396 kr., Slovakiet 378 kr., Mozambique 355 kr., Sydafrika 294 kr., Tunesien 421kr., Zambia 404 kr., Zimbabwe 305 kr., Ægypten 408 kr., Bolivia 305\nkr., Colombia 404 kr., Cuba 427 kr., Bangladesh 404 kr., Bhutan 223 kr., Indien\n294 kr., Iran 305 kr., Malaysia 299 kr., Nepal 248 kr., Pakistan 252 kr.",
+    "side": 23
+   },
+   {
+    "citat": "Dagpenge reguleres hver 1. januar med den samme procentsats, der anvendes ved den årlige regulering i medfør af ligningslovens § 9A, stk. 13. Det\nfremkomne beløb afrundes opad til nærmeste kronebeløb, dog kan beløbet ikke\noverstige satsen, der er fastsat i ligningslovens § 9 A, stk.",
+    "side": 23
+   },
+   {
+    "citat": "Dagpenge udbetales for hver fulde 24 timer, tjenesterejsen varer. For timer herudover udbetales timepenge pr. påbegyndt time. Timepenge udgør 1/24\naf dagpengene.",
+    "side": 17
+   }
+  ],
+  "tokens": {
+   "ind": 32,
+   "cache_skriv": 27275,
+   "cache_laes": 0,
+   "ud": 1336
+  },
+  "kr": 0.04
+ },
+ {
+  "nr": 18,
+  "model": "claude-haiku-5-5",
+  "id": "kl:60.01",
+  "spoergsmaal": "Hvad er reglerne for hjemmearbejde og arbejde på distancen?",
+  "status": 200,
+  "sekunder": 6.2,
+  "svar": "Det kan jeg ikke finde i dette dokument. Overenskomsten indeholder ingen regler om hjemmearbejde eller arbejde på distancen.\n\nDokumentet nævner dog emnet ét sted, i bilaget om generelle ansættelsesvilkår. Her står 18 Tele- og hjemmearbejde (04.87) Ja Ja Ja. Tabellen viser altså, at aftalen om tele- og hjemmearbejde (04.87) gælder for månedslønnede, timelønnede og pædagogstuderende i lønnet praktik.\n\nOverenskomsten selv henviser til disse generelle aftaler. For månedslønnede står der, at Aftaler i Protokollat om generelle ansættelsesvilkår (04.00) gælder efter deres indhold. Aftalerne er oplistet i bilag D. For timelønnede gælder det tilsvarende, jf. Aftaler i Protokollat om generelle ansættelsesvilkår gælder efter deres indhold. Aftalerne er oplistet i bilag D.\n\nFor de konkrete regler skal du læse selve aftalen om tele- og hjemmearbejde (04.87). Du kan også spørge din arbejdsgiver eller din lokale BUPL-repræsentant, om der er lokale aftaler om emnet.",
+  "kilder": [
+   {
+    "citat": "1     Ansættelsesbeviser (04.11)            Ja            Nej           Ja\n 2     Lønninger (04.30)                    Ja           Ja           Ja\n 3     Løngaranti for ansatte omfattet af op-    Ja           Ja            Nej\n       gave- og strukturreformen (04.32) og\n       Løngaranti for ansatte i jobcentre\n        (04.33)\n 4     Beskæftigelsesanciennitet (04.40)      Ja           Ja            Nej\n 5      Midlertidig tjeneste i højere stilling       Ja           Ja            Nej\n        (funktion) (04.51)\n 6     Lønberegning/lønfradrag (04.38)        Ja            Nej           Nej\n 7     Åremålsansættelse (04.50)            Ja           Ja            Nej\n 8    Supplerende pension (23.10)           Nej           Nej           Nej\n 9    Opsamlingsordningen (26.01)           Nej           Nej           Nej\n 10    Gruppeliv (23.11)                    Ja            Nej           Ja\n 11    Tilrettelæggelse af arbejdstid (04.81)    Ja           Ja           Ja\n 12    Decentrale arbejdstidsaftaler (04.82)    Ja           Ja           Ja\n 13    Deltidsarbejde (04.83)                Ja           Ja            Nej\n 14    Deltidsansattes adgang til højere tjene-  Ja           Ja            Nej\n         stetid (04.85)\n 15   Tidsbegrænset ansættelse (04.84)      Ja           Ja            Nej\n 16   Merarbejde for tjenestemænd uden     Ja            Nej           Nej\n        højeste tjenestetid (21.52)\n 17    Konvertering af ulempetillæg (04.86)    Ja           Ja           Ja\n 18    Tele- og hjemmearbejde (04.87)        Ja           Ja           Ja\n 19    Ferie (05.12)                        Ja           Ja           Ja\n 20    6. ferieuge m.m.",
+    "side": 64
+   },
+   {
+    "citat": "1 Generelle ansættelsesvilkår\nAftaler i Protokollat om generelle ansættelsesvilkår (04.00) gælder efter deres indhold. Aftalerne er oplistet i bilag D.\n\n       Bemærkning:\n        Ansatte efter denne overenskomst har pligt til at gøre midlertidig\n          tjeneste, jf.",
+    "side": 25
+   },
+   {
+    "citat": "2 Generelle ansættelsesvilkår\nAftaler i Protokollat om generelle ansættelsesvilkår gælder efter deres indhold.\nAftalerne er oplistet i bilag D.\n\n60.01\n                                                        O.26\n                                                      47/2026\n                                                                Side 31\n       Bemærkning:\n       Timelønnede har ikke krav på fuld løn under sygdom, men er\n        omfattet af lov om sygedagpenge.",
+    "side": 30
+   }
+  ],
+  "tokens": {
+   "ind": 33,
+   "cache_skriv": 0,
+   "cache_laes": 81576,
+   "ud": 968
+  },
+  "kr": 0.008
+ },
+ {
+  "nr": 19,
+  "model": "claude-haiku-5-5",
+  "id": "kl:66.01",
+  "spoergsmaal": "Hvad er satsen for kørselsgodtgørelse i 2026?",
+  "status": 200,
+  "sekunder": 8.9,
+  "svar": "Det kan jeg ikke finde i dette dokument. Overenskomsten fastsætter ingen kilometersats eller kørselsgodtgørelse for 2026.\n\nDokumentet henviser dog til to andre aftaler, hvor det kan stå:\n\n- **Aftale om befordringsgodtgørelse og rejseforsikring (05.71)**. Den er nævnt i oversigten over generelle ansættelsesvilkår i bilag C, som overenskomsten omfatter, og den gælder for månedslønnede, timelønnede og elever. Her er det sandsynligvis den relevante aftale, men dokumentet gengiver ikke dens satser.\n- **Aftale om befordringsgodtgørelse for elever (28.01)**. Elevforholdet er desuden omfattet af følgende aftaler: 1. Fællesaftale om lokal løndannelse for pædagogisk område (09.06) 2. Aftale om befordringsgodtgørelse for elever (28.01). Den gælder kun elever.\n\nOm rejser i tjenesten siger overenskomsten i § 22 generelt: Udgifter ved tjenesterejser godtgøres efter de regler, der gælder ved ansættelsesmyndigheden. Og hvis ansættelsesmyndigheden ikke har fastsat regler for godtgørelse af udgifter ved tjenesterejser, ydes time/dagpenge efter de regler, der gælder for statens tjenestemænd. Det er altså kommunens egne regler, der er afgørende. Du kan spørge din arbejdsgiver eller din tillidsrepræsentant, eller slå op i aftale 05.71 for den konkrete sats.",
+  "kilder": [
+   {
+    "citat": "Fællesaftale om lokal løndannelse for pædagogisk område (09.06)\n   2.  Aftale om befordringsgodtgørelse for elever (28.01)\n\n       Bemærkning:\n        Elever er ikke omfattet af bestemmelser om interessetvister og gennemsnits-\n         løngaranti i Fællesaftale om lokal løndannelse.",
+    "side": 36
+   },
+   {
+    "citat": "1\nUdgifter ved tjenesterejser godtgøres efter de regler, der gælder ved ansættelsesmyndigheden.",
+    "side": 23
+   },
+   {
+    "citat": "2\nHvis ansættelsesmyndigheden ikke har fastsat regler for godtgørelse af udgifter ved tjenesterejser, ydes time/dagpenge efter de regler, der gælder for statens tjenestemænd.",
+    "side": 23
+   }
+  ],
+  "tokens": {
+   "ind": 30,
+   "cache_skriv": 0,
+   "cache_laes": 88465,
+   "ud": 1885
+  },
+  "kr": 0.012
+ },
+ {
+  "nr": 20,
+  "model": "claude-haiku-5-5",
+  "id": "privat:coop:butiksoverenskomsten-2025-2028",
+  "spoergsmaal": "Hvad tjener en direktør i Coop?",
+  "status": 200,
+  "sekunder": 6.1,
+  "svar": "Det kan jeg ikke finde i dette dokument. Butiksoverenskomsten indeholder ikke lønsatser for direktører, og den nævner ikke Coop.\n\nDokumentet siger dog to ting, der kan være relevante:\n\n- Overenskomsten gælder ikke for ledere: Funktionærer, der indtager ledende stillinger, eller hvis dispositionsret i udstrakt grad forpligter firmaet, eller hvis hverv, fordi det har en særlig fortrolig karakter, gør dem til arbejdsgivernes tillidsmænd, falder dog uden for overenskomstens område.\n- Lønnen for den enkelte aftales individuelt: Lønnen for den enkelte medarbejder aftales i hvert enkelt tilfælde direkte mellem virksomheden og medarbejderen.\n\nHvis du vil vide mere om lønvilkår for ledere, kan du kigge i Funktionæroverenskomsten for Handel, Viden og Service, som dokumentet henviser til. Den nævnes for mellemledere i butikker: Mellemledere behandles efter §§ 1, 3 og 4 i Funktionæroverenskomsten for Handel, Viden og Service mellem Dansk Erhverv Arbejdsgiver og HK HANDEL og HK Privat. Den dokument har jeg dog ikke her. Præcise oplysninger om en bestemt direktørs løn i Coop findes sandsynligvis ikke i offentlige overenskomster, så de må eventuelt søges hos Coop selv eller i årsrapporter, hvis de er offentliggjort.",
+  "kilder": [
+   {
+    "citat": "Funktionærer, der indtager ledende stillinger, eller hvis dispositionsret i\n    udstrakt grad forpligter firmaet, eller hvis hverv, fordi det har en særlig\n     fortrolig karakter, gør dem til arbejdsgivernes tillidsmænd, falder dog uden\n     for overenskomstens område.",
+    "side": 59
+   },
+   {
+    "citat": "Personlig løn\nA.  Lønnen for den enkelte medarbejder aftales i hvert enkelt tilfælde direkte\n    mellem virksomheden og medarbejderen.",
+    "side": 15
+   },
+   {
+    "citat": "Mellemledere behandles efter §§ 1, 3 og 4 i Funktionæroverenskomsten for\n    Handel, Viden og Service mellem Dansk Erhverv Arbejdsgiver og HK HAN-\n   DEL og HK Privat.",
+    "side": 23
+   }
+  ],
+  "tokens": {
+   "ind": 21,
+   "cache_skriv": 0,
+   "cache_laes": 155328,
+   "ud": 1075
+  },
+  "kr": 0.014
+ },
+ {
+  "nr": 1,
+  "model": "claude-sonnet-5-5",
+  "id": "kl:60.01",
+  "spoergsmaal": "Hvor mange timer er den normale ugentlige arbejdstid for en fuldtidsansat pædagog?",
+  "status": 200,
+  "sekunder": 7.1,
+  "svar": "Det kan jeg ikke finde et direkte svar på i dette dokument. Overenskomsten fastsætter ikke selv den normale ugentlige arbejdstid, men henviser til en anden aftale.\n\nArbejdstiden er reguleret i \"Aftale om arbejdstidsregler for pædagogisk personale ved daginstitutioner, klubber, skolefritidsordninger mv. (60.11)\". Svaret må derfor stå i den aftale.\n\nOverenskomsten nævner dog et tal i § 18 om højere individuel arbejdstid: Ansættelsesmyndigheden og den enkelte ansatte kan aftale at forøge arbejdstiden ud over (gennemsnitlig) 37 timer om ugen til maksimalt (gennemsnitlig) 42 timer om ugen. Det peger på 37 timer som udgangspunkt, men der står ikke direkte, at det er den normale arbejdstid.\n\nTil sammenligning gælder der for pædagogstuderende i lønnet praktik en anden regel: Den gennemsnitlige ugentlige arbejdstid er 30 timer.",
+  "kilder": [
+   {
+    "citat": "1\nAftale om arbejdstidsregler for pædagogisk personale ved daginstitutioner,\nklubber, skolefritidsordninger mv.",
+    "side": 19
+   },
+   {
+    "citat": "1\nAnsættelsesmyndigheden og den enkelte ansatte kan indgå aftale om forøgelse af arbejdstiden ud over (gennemsnitlig) 37 timer om ugen til maksimalt (gennemsnitlig) 42 timer om ugen.",
+    "side": 20
+   },
+   {
+    "citat": "1\nDen gennemsnitlige ugentlige arbejdstid er 30 timer.",
+    "side": 31
+   }
+  ],
+  "tokens": {
+   "ind": 43,
+   "cache_skriv": 81659,
+   "cache_laes": 0,
+   "ud": 795
+  },
+  "kr": 2.175
+ },
+ {
+  "nr": 2,
+  "model": "claude-sonnet-5-5",
+  "id": "kl:60.01",
+  "spoergsmaal": "Hvilken løntrin starter en nyuddannet pædagog på?",
+  "status": 200,
+  "sekunder": 6.7,
+  "svar": "Grundlønnen for pædagoger og støttepædagoger er angivet som løntrin 26 plus et kronebeløb. Det fremgår af overenskomstens § 7, stk. 2.\n\nGrundlønnen dækker de funktioner, den ansatte er i stand til at varetage som nyuddannet/nyansat.\n\nSatserne for pædagoger og støttepædagoger er:\n- Pr. 1. januar 2026: 26 + 14.682 kr.\n- Pr. 1. april 2027: 26 + 18.000 kr.\n\nDer er altså tale om løntrin 26 med et tillæg i kroner, og tillægget stiger pr. 1. april 2027.\n\nKroner-beløbene står i overenskomsten uden nærmere forklaring af, hvilket niveau de er opgjort i. Hvad de svarer til i løn, kan jeg derfor ikke se i dette dokument. Løntrinnet hører sandsynligvis til en lønskala, som overenskomsten ikke gengiver. Det kan jeg dog ikke bekræfte ud fra dokumentet. Overenskomsten henviser i § 35, stk. 3, til Aftale om lønninger for kommunalt ansatte (04.30), og den kan du eventuelt slå op.\n\nReglen gælder for uddannede pædagoger. For ikke-pædagoguddannede klubmedarbejdere, skolepædagoger og husmedarbejdere er grundlønnen en anden, jf. Protokollat 1, § 2, stk. 3: løntrin 17 (pr. 1. april 2027: løntrin 18).",
+  "kilder": [
+   {
+    "citat": "1\nGrundlønnen dækker de funktioner, den ansatte er i stand til at varetage\nsom nyuddannet/nyansat.",
+    "side": 11
+   },
+   {
+    "citat": "2\nGrundlønnen er:\n\n  Stillingsbetegnelse        Pr. 1. januar 2026         [O.26]Pr. 1. april 2027\n Pædagoger og støttepæ-       26 + 14.682 kr.",
+    "side": 11
+   },
+   {
+    "citat": "1. januar 2026         [O.26]Pr. 1. april 2027\n Pædagoger og støttepæ-       26 + 14.682 kr.           26 + 18.000 kr.",
+    "side": 11
+   },
+   {
+    "citat": "3\nIndtil der indgås en ny overenskomst, fastsættes aflønningen efter den Aftale om lønninger for kommunalt ansatte (04.30), der gælder ved opsigelsen af overenskomsten.",
+    "side": 34
+   },
+   {
+    "citat": "4 – 6, nævnte ikke-pædagoguddannede klubmedarbejdere,\nanderledes kvalificerede skolepædagoger og husmedarbejdere er grundlønnen løntrin 17 [O.26](Pr. 1. april 2027: løntrin 18)[O.26].",
+    "side": 36
+   }
+  ],
+  "tokens": {
+   "ind": 29,
+   "cache_skriv": 0,
+   "cache_laes": 81659,
+   "ud": 667
+  },
+  "kr": 0.097
+ },
+ {
+  "nr": 3,
+  "model": "claude-sonnet-5-5",
+  "id": "kl:73.01",
+  "spoergsmaal": "Hvad får en social- og sundhedsassistent i tillæg for at arbejde om aftenen?",
+  "status": 200,
+  "sekunder": 13.6,
+  "svar": "Det kan jeg ikke finde i dette dokument. Overenskomsten angiver ikke en sats for aftentillæg til social- og sundhedsassistenter.\n\n**Hvor det kan stå:** Om arbejdstid henviser overenskomsten til Arbejdstidsaftale for ansatte i kommunernes ældre-, sundheds- og handicapområde, kostproduktion mv. (79.01). Den er ikke en del af dette dokument, så det er her, du bør lede efter honorering af aftenarbejde.\n\n**Det, der står i overenskomsten om aftenarbejde:**\n\n- Aften- og nattillæg er pensionsgivende. Aften- og nattillæg, lørdagstillæg og søn- og helligdagstillæg er pensionsgivende med 8,15% for de pensionsberettigede ansatte.\n- Der er et fast tillæg til ansvarshavende i aften- og nattjeneste. Til og med 31. marts 2027 gælder: social- og sundhedsassistenter og plejehjemsassistenter, der er pålagt funktion som ansvarshavende i aften- og nattjeneste ved plejehjem eller i integrerede ordninger, ydes et tillæg på 8.400 kr. årligt (31/3 2000-niveau). Det gælder altså kun, hvis man er pålagt den funktion, og ikke alle, der arbejder om aftenen.\n- Efter 31. marts 2027 bevares det som personlig ordning. Ansatte, som pr. 31. marts 2027 er berettiget til tillægget, beholder det, så længe de er i uafbrudt ansættelse i kommunen, var berettiget den 31. marts 2027 og varetager samme funktion.\n- Et ældre aften-/nattillæg kan også være bevaret som personlig ordning. Protokollat 6, stk. 6, har forudsætninger for, at ansatte bevarer det årlige aften/nattillæg tildelt efter 2013-overenskomsten.\n- Funktionsløn kan også bruges til aftenarbejde. Funktionsløn kan også anvendes til at honorere for elementer, der traditionelt har været honoreret med arbejdstidsbestemte ydelser eller arbejdsbestemte tillæg, jf. Aftale om konvertering af ulempetillæg (04.86).",
+  "kilder": [
+   {
+    "citat": "Arbejdstid\nArbejdstidsaftale for ansatte i kommunernes ældre-, sundheds- og handicapområde,\nkostproduktion mv. gælder (79.01).",
+    "side": 19
+   },
+   {
+    "citat": "7\nAften- og nattillæg, lørdagstillæg og søn- og helligdagstillæg er pensionsgivende med\n8,15% for de pensionsberettigede ansatte.",
+    "side": 17
+   },
+   {
+    "citat": "[O.26](Gældende indtil 31. marts 2027): Social- og sundhedsassistenter og plejehjems-\n    assistenter, der er pålagt funktion som\n    a)  ansvarshavende i aften- og nattjeneste ved plejehjem eller i integrerede ordnin-\n       ger eller\n    b)  1. assistent ved plejehjem\n   ydes et tillæg på 8.400 kr. årligt (31/3 2000-niveau).",
+    "side": 7
+   },
+   {
+    "citat": "31. marts 2027 er berettiget til ovennævnte tillæg efter nr. 1-4\n        bibeholder tillægget som en personlig ordning, så længe følgende forudsætnin-\n         ger er opfyldt under uafbrudt ansættelse i kommunen:\n           -  den ansatte er berettiget til tillægget den 31. marts 2027, og\n           -  den ansatte varetager samme funktion, som pågældende er ansat i pr. 31.\n           marts 2027.",
+    "side": 8
+   },
+   {
+    "citat": "6\nForudsætningerne for at ansatte bevarer det årlige aften/nattillæg tildelt efter 2013overenskomstens § 5, stk. 2, nr. 7, som en personlig ordning er:\n•  Den ansatte oppebærer tillægget den 31. marts 2016\n•  Den ansatte arbejder i samme stilling, som pågældende var ansat i pr.",
+    "side": 50
+   },
+   {
+    "citat": "Funktionsløn kan også anvendes til at honorere for elementer, der traditionelt har været\nhonoreret med arbejdstidsbestemte ydelser eller arbejdsbestemte tillæg eller lignende, jf.",
+    "side": 9
+   },
+   {
+    "citat": "Aftale om konvertering af ulempetillæg (04.86).",
+    "side": 9
+   }
+  ],
+  "tokens": {
+   "ind": 39,
+   "cache_skriv": 80789,
+   "cache_laes": 0,
+   "ud": 1744
+  },
+  "kr": 2.214
+ },
+ {
+  "nr": 4,
+  "model": "claude-sonnet-5-5",
+  "id": "kl:73.01",
+  "spoergsmaal": "Hvem er omfattet af overenskomsten?",
+  "status": 200,
+  "sekunder": 9.6,
+  "svar": "Overenskomsten gælder for to grupper, og de skal være ansat de rigtige steder.\n\n**Uddannet og ansat som:**\nsocial- og sundhedshjælper, social- og sundhedsassistent, hjemmehjælper, sygehjælper, beskæftigelsesvejleder, plejehjemsassistent og plejer.\n\n**Desuden ansat som eller i:**\nplejemedhjælper, sundhedsmedhjælper, praksisnær udviklingsstilling (Bilag D), pædagogisk assistent i en pædagogisk stilling (Protokollat 7), ledende beskæftigelsesvejleder, afdelingsleder, elev under uddannelse til social- og sundhedshjælper eller social- og sundhedsassistent, social- og sundhedspersonale uden en social- og sundhedsfaglig grunduddannelse og medarbejdere ansat på baggrund af egne tidligere brugererfaringer (peers-medarbejdere, Protokollat 8).\n\nStillingskategorierne er uddybet i Bilag A til overenskomsten.\n\n**Hvor skal de være ansat?**\nOverenskomsten omfatter de nævnte personer, hvis de er ansat i kommuner i KL's forhandlingsområde, i virksomheder, som har bemyndiget KL til med bindende virkning at indgå overenskomster mv., eller på selvejende institutioner, som Københavns Kommune har en driftsoverenskomst med, og hvor Københavns Kommune med bindende virkning kan indgå overenskomst om løn- og ansættelsesforhold.\n\nKL's forhandlingsområde er alle kommuner, alle kommunale fællesskaber efter den kommunale styrelseslovs § 60, trafikselskaber, alle selvstyrehavne og visse selvejende institutioner for børn, unge og voksne, som kommunen har indgået driftsaftale med, og hvor løn- og ansættelsesvilkårene er omfattet af Kommunernes Lønningsnævns tilsyn.\n\nEn oversigt over virksomheder, som har givet KL bemyndigelse, findes i KL's overenskomst nr. 01.30.",
+  "kilder": [
+   {
+    "citat": "1\nOverenskomsten omfatter personer, der er uddannet og ansat som:\n1.  social- og sundhedshjælper,\n2.  social- og sundhedsassistent,\n3.  hjemmehjælper,\n4.  sygehjælper,\n5.  beskæftigelsesvejleder,\n6.  plejehjemsassistent og\n7.  plejer.",
+    "side": 4
+   },
+   {
+    "citat": "Overenskomsten omfatter desuden personer, der er ansat som/i:\n8.  plejemedhjælper,\n9.  sundhedsmedhjælper,\n10. praksisnær udviklingsstilling, jf. Bilag D,\n11. pædagogisk assistent i en pædagogisk stilling, jf. Protokollat 7,\n12. ledende beskæftigelsesvejleder,\n13. afdelingsleder,\n14. elev under uddannelse til social- og sundhedshjælper eller til social- og sundhedsas-\n    sistent,\n15. social- og sundhedspersonale uden en social- og sundhedsfaglig grunduddannelse\n   og\n16. medarbejdere, der ansættes på baggrund af egne tidligere brugererfaringer (peers-\n    medarbejder), jf. Protokollat 8.",
+    "side": 4
+   },
+   {
+    "citat": "Bemærkning:\n       Uddybning af de ovennævnte stillingskategorier kan ses i Bilag A til overens-\n        komsten.",
+    "side": 4
+   },
+   {
+    "citat": "2\nOverenskomsten omfatter de i stk. 1 nævnte personer, som er ansat:\n1.   i kommuner i KL's forhandlingsområde,\n2.   i virksomheder, som har bemyndiget KL til med bindende virkning at indgå over-\n   enskomster mv., eller\n3.  på selvejende institutioner, med hvilke Københavns Kommune har indgået drifts-\n   overenskomst, og for hvilke Københavns Kommune med bindende virkning kan\n   indgå overenskomst om løn- og ansættelsesforhold.",
+    "side": 4
+   },
+   {
+    "citat": "73.01\n                                                                   O.26\n                                                                  46/2026\n                                                                               Side 5\n\n       Bemærkning:\n       KL’s forhandlingsområde er alle kommuner, alle kommunale fællesskaber i\n       henhold til den kommunale styrelseslovs § 60, trafikselskaber, alle selvstyre-\n       havne og alle selvejende dag- og døgninstitutioner for børn og unge og selv-\n        ejende institutioner for voksne, jf. kap. 18, 19 og 20 i lov om social service,\n      som kommunen har indgået driftsaftale med, og hvor løn- og ansættelsesvilkå-\n        rene er omfattet af Kommunernes Lønningsnævns tilsyn.",
+    "side": 5
+   },
+   {
+    "citat": "Oversigt over virksomheder, som har afgivet bemyndigelse til KL, jf. nr. 2, fin-\n        des i KL’s overenskomst nr. 01.30.",
+    "side": 5
+   }
+  ],
+  "tokens": {
+   "ind": 22,
+   "cache_skriv": 0,
+   "cache_laes": 80789,
+   "ud": 1292
+  },
+  "kr": 0.137
+ },
+ {
+  "nr": 5,
+  "model": "claude-sonnet-5-5",
+  "id": "kl:66.01",
+  "spoergsmaal": "Hvor mange børn må en dagplejer have i pleje?",
+  "status": 200,
+  "sekunder": 14.1,
+  "svar": "**Hovedreglen er op til 4 børn fast.** Det gælder både for dagplejere i eget hjem og uden for eget hjem.\n\n- **Dagplejer i eget hjem (§ 2):** Dagplejere er forpligtede til fast at modtage op til 4 børn i dagpleje.\n- **Dagplejer uden for eget hjem (§ 3):** Dagplejere er forpligtede til fast at modtage op til 4 børn i dagpleje.\n\n**5. pladsen**\n- Ledelsen kan som en midlertidig foranstaltning indskrive et barn på 5. pladsen i op til 3 måneder.\n- Det kan vare længere end 3 måneder, hvis ledelsen og dagplejeren konkret har aftalt det.\n- Gæstebørn kan også modtages på alle dagplejerens pladser, herunder 5. pladsen.\n- På dage med et barn på 5. pladsen skal der ydes et funktionstillæg på 375 kr. pr. dag (31/3 2000-niveau).\n\n**Gæstedagplejere (§ 4):** De er forpligtede til fast at modtage op til 5 børn i dagpleje.\n\n**Særlige grupper**\n- **Lukket gruppe (Protokollat 5):** Dagplejere i eget hjem i denne gruppe er forpligtet til fast at modtage 3 fuldtidsbørn eller 3 fuldtidsbørn og ét deltidsbarn.\n- **Seniorordning (Protokollat 2):** Fra 63 år (niveau B) kan det lokalt mellem kommunen og den enkelte dagplejer aftales, at dagplejeren højst kan modtage 3 fast indskrevne børn. Det samme kan aftales fra 65 år (niveau C), jf. niveau C, nr. 2.",
+  "kilder": [
+   {
+    "citat": "2\nDagplejere i henhold til § 2 er forpligtede til fast at modtage op til 4 børn i dagpleje.",
+    "side": 6
+   },
+   {
+    "citat": "3\nDagplejere i henhold til § 3 er forpligtede til fast at modtage op til 4 børn i dagpleje.",
+    "side": 8
+   },
+   {
+    "citat": "4 Dagplejebørn som indskrives midlertidigt på 5. pladsen\nDer kan efter ledelsens beslutning som en midlertidig foranstaltning indskrives et barn\npå 5. pladsen for en periode af indtil 3 måneders varighed.",
+    "side": 7
+   },
+   {
+    "citat": "Modtagelse af et barn på 5. pladsen kan strække sig over en periode på mere end 3 måneder, såfremt dette konkret er aftalt mellem ledelsen og dagplejeren.",
+    "side": 7
+   },
+   {
+    "citat": "Bemærkning:\n        Modtagelse af børn som nævnt i stk. 3 kan ske på alle dagplejerens pladser,\n        herunder på 5. pladsen.",
+    "side": 7
+   },
+   {
+    "citat": "3\nPå dage, hvor dagplejeren modtager et barn på 5. pladsen, skal der ydes et funktionstillæg på 375 kr. pr. dag (31/3 2000-niveau).",
+    "side": 12
+   },
+   {
+    "citat": "1 er forpligtede til fast at modtage op til 5 børn i dagpleje.",
+    "side": 9
+   },
+   {
+    "citat": "1\nDagplejere i henhold til § 6 er forpligtet til inden for den fastsatte arbejdstid, jf. overenskomstens § 16, fast at modtage 3 fuldtidsbørn hhv. 3 fuldtidsbørn og ét deltidsbarn i\nkommunal dagpleje.",
+    "side": 50
+   },
+   {
+    "citat": "66.01\n                                                                  O.26\n                                                                 45/2026\n                                                                             Side 42\n 2) Det kan lokalt mellem kommunen og den enkelte dagplejer aftales, at dagplejeren\n    maksimalt kan modtage 3 fast indskrevne børn.",
+    "side": 42
+   },
+   {
+    "citat": "2) Det kan lokalt mellem kommunen og den enkelte dagplejer aftales, at dagplejeren\n    maksimalt kan modtage 3 fast indskrevne børn.",
+    "side": 42
+   }
+  ],
+  "tokens": {
+   "ind": 26,
+   "cache_skriv": 88548,
+   "cache_laes": 0,
+   "ud": 1817
+  },
+  "kr": 2.421
+ },
+ {
+  "nr": 6,
+  "model": "claude-sonnet-5-5",
+  "id": "kl:41.21",
+  "spoergsmaal": "Hvordan er opsigelsesvarslet for en rengøringsassistent, der har været ansat i 2 år?",
+  "status": 200,
+  "sekunder": 9.1,
+  "svar": "**Det afhænger af, om rengøringsassistenten er månedslønnet eller timelønnet.** Antal års ansættelse er ikke afgørende i sig selv.\n\n**Månedslønnede**\nFunktionærlovens opsigelsesvarsler bruges, når en ansat opsiges eller selv siger op. Lovens § 5, stk. 2, om afskedigelse med forkortet varsel (120-dages reglen) gælder ikke.\n\nDet præcise antal måneder for en ansat med 2 års anciennitet står ikke i overenskomsten. Det følger af funktionærloven, som overenskomsten henviser til, men som ikke er en del af dokumentet. Det kan jeg derfor ikke finde i dette dokument.\n\nOverenskomsten siger, at hvor funktionærloven bruger \"uafbrudt beskæftigelse\" og \"ansættelsestid\", beregnes det som hidtidig opsigelsesanciennitet.\n\nDer er også en særregel: ansatte, der pr. 1. august 2014 er overført til månedsløn, og som har optjent opsigelsesvarsel som timelønnede, beholder det optjente varsel som personlig ordning, indtil de opnår et længere varsel som månedslønnede.\n\n**Timelønnede**\nDet gensidige opsigelsesvarsel er fra dag til dag.\n\n**Ungarbejdere (under 18 år)**\nDe følger samme regler som ovenfor, afhængigt af om de er månedslønnede eller timelønnede. Overenskomsten henviser for månedslønnede til § 18 om opsigelse og for timelønnede til § 29 om opsigelse.",
+  "kilder": [
+   {
+    "citat": "1\nFunktionærlovens opsigelsesvarsler anvendes, når en ansat opsiges eller siger sin stilling\nop.",
+    "side": 17
+   },
+   {
+    "citat": "Bestemmelsen i lovens § 5, stk. 2, om afskedigelse med forkortet opsigelsesvarsel\n(120-dages reglen) finder ikke anvendelse.",
+    "side": 17
+   },
+   {
+    "citat": "Hvor der i funktionærloven anvendes begrebet ”uafbrudt beskæftigelse” og\n         ”ansættelsestid”, beregnes denne som hidtidig opsigelsesanciennitet.",
+    "side": 10
+   },
+   {
+    "citat": "41.21\n                                                                  O.24\n                                                                 05/2025\n                                                                             Side 18\nAnsatte, som med virkning fra 1. august 2014 er overført til ansættelse på månedsløn,\nog som har optjent opsigelsesvarsel under sin beskæftigelse som timelønnet, opretholder det optjente varsel som personlig ordning, indtil den pågældende opnår et længere\nopsigelsesvarsel som månedslønsansat.",
+    "side": 18
+   },
+   {
+    "citat": "Opsigelse\nDet gensidige opsigelsesvarsel er fra dag til dag.",
+    "side": 23
+   },
+   {
+    "citat": "Øvrige vilkår, månedslønnede\nMånedslønnede ungarbejdere er endvidere omfattet af følgende bestemmelser i Kapitel\n2:\n\n § 7               Resultatløn\n § 9              Funktionærlov\n § 11          ATP\n § 12              Arbejdstid mv.",
+    "side": 26
+   },
+   {
+    "citat": "på dagområdet\n § 13            Over- og merarbejde\n § 14            Arbejde i forskudt tid, holddrift\n § 15              Feriekoloni\n § 16            Barns 1. og 2. sygedag\n § 17              Tjenestefrihed\n § 18            Opsigelse\n § 19             Rengøringsmateriel og arbejdstøj\n § 20              Rationaliseringer\n § 21              Faglig strid\n § 22, stk.",
+    "side": 26
+   },
+   {
+    "citat": "9      Personalegoder\n § 24             Mindstebetaling – dagområdet\n § 26            Søgnehelligdage – dagområdet\n § 27             Tjeneste på 1. maj, grundlovsdag, 24. december og 31. december – dagom-\n                   rådet\n § 28            Barns 1. og 2. sygedag\n § 29            Opsigelse\n\n41.21\n                                                                  O.24\n                                                                 05/2025\n                                                                             Side 27\nStk.",
+    "side": 26
+   }
+  ],
+  "tokens": {
+   "ind": 44,
+   "cache_skriv": 49805,
+   "cache_laes": 0,
+   "ud": 1038
+  },
+  "kr": 1.363
+ },
+ {
+  "nr": 7,
+  "model": "claude-sonnet-5-5",
+  "id": "kl:30.11",
+  "spoergsmaal": "Har man ret til betalt frokostpause?",
+  "status": 200,
+  "sekunder": 8.0,
+  "svar": "Ja, spisepausen er en del af arbejdstiden. Dokumentet bruger ikke ordet \"betalt\", men det er det, reglen i § 19 svarer til.\n\n**Fuldtidsbeskæftigede:** Arbejdstiden inkluderer 1/2 times daglig spisepause.\n\n**Deltidsbeskæftigede:** Arbejdstiden inkluderer 1/2 times daglig spisepause, hvis beskæftigelsen er mere end 4 timer pr. dag. Hvis man arbejder 4 timer eller mindre om dagen, gælder reglen altså ikke.\n\n**Andre grupper:** § 19 gælder også for timelønnede og elever.\n\nDokumentet siger ikke noget om, hvordan pausen konkret placeres i løbet af dagen. Det kan være en sag for lokal aftale, men det står ikke i dokumentet.",
+  "kilder": [
+   {
+    "citat": "1\nFor fuldtidsbeskæftigede inkluderer arbejdstiden 1/2 times daglig spisepause.",
+    "side": 25
+   },
+   {
+    "citat": "2\nFor deltidsbeskæftigede inkluderer arbejdstiden 1/2 times daglig spisepause, hvis beskæftigelsen er mere end 4 timer pr. dag.",
+    "side": 25
+   },
+   {
+    "citat": "1\nTimelønnede medarbejdere er i øvrigt omfattet af følgende:\n § 3-7, 9          Løn\n § 15           ATP\n § 17                Arbejdstidens placering\n § 18               Lokale aftalemuligheder\n § 19              Spisepause\n § 20               Særlige fridage\n § 22               Lørdags- og søndagstjeneste på biblioteker og for eventkoordinatorer\n § 24                Fridage, særlig søndagsbetaling og ekstraordinært tilkald (ved billet-\n                      salg mv.)",
+    "side": 36
+   },
+   {
+    "citat": "3          Fritvalgsbidrag for seniorer med undtagelse af supplerende bidrag[O.26]\n § 15           ATP\n § 17               Arbejdstidens placering\n § 18              Lokale aftalemuligheder\n § 19             Spisepause\n § 20              Særlige fridage\n § 22              Lørdags- og søndagstjeneste på biblioteker og eventkoordinatorer\n § 26              Arbejde i forskudt tid, holddrift og rådighedstjeneste\n § 27             Barns sygedage\n § 28               Tjenestefrihed\n § 30              Tjenestemandsforhør\n [O.26]§ 31, stk.",
+    "side": 39
+   }
+  ],
+  "tokens": {
+   "ind": 20,
+   "cache_skriv": 99142,
+   "cache_laes": 0,
+   "ud": 867
+  },
+  "kr": 2.634
+ },
+ {
+  "nr": 8,
+  "model": "claude-sonnet-5-5",
+  "id": "kl:31.01",
+  "spoergsmaal": "Hvordan honoreres merarbejde for akademikere?",
+  "status": 200,
+  "sekunder": 17.9,
+  "svar": "Merarbejde for akademikere er reguleret i Protokollat 3. Overenskomstens § 16, stk. 5 henviser til Aftale om godtgørelse for merarbejde til overenskomstansatte akademikere i Protokollat 3.\n\n**Hvem og hvornår**\n- Aftalen gælder akademiske medarbejdere ansat efter overenskomst, som ikke har en fastsat højeste tjenestetid. De kan få godtgørelse for merarbejde.\n- Godtgørelse kan kun ydes for merarbejde i tjenesten, som er midlertidigt og er pålagt eller på forhånd godkendt.\n- Merarbejdet skal have været af større omfang og normalt have varet mindst 4 uger.\n- Ansatte, der har tillæg (fx rådighedstillæg) som godtgørelse for overarbejde, og special- og chefkonsulenter kan kun få godtgørelse, hvis det samlede merarbejde væsentligt overstiger det, tillægget eller lønnen anses for at dække.\n- Aftalen gælder ikke for personale med særskilte overtids- eller merarbejdsordninger aftalt mellem overenskomstens parter.\n\n**Sådan skal det indberettes**\n- Medarbejderen skal give sin foresatte en indberetning om grundlaget for merarbejdet og dets omfang. Den afgives, når merarbejdet slutter, eller mindst hvert kvartal, hvis det varer længe.\n- Der bør være en skriftlig redegørelse fra medarbejderen, og chefen skal attestere den.\n- Kommunalbestyrelsen fastsætter, hvor meget merarbejde der godtgøres.\n\n**Sådan honoreres det**\n- Godtgørelsen gives så vidt muligt som tjenestefrihed af samme varighed som merarbejdet plus 50 %.\n- Ffridagene bør normalt gives inden udløbet af kvartalet efter det tidspunkt, hvor merarbejdet er opgjort.\n- Varslet om tjenestefrihed bør normalt ikke være under 14 dage.\n- Hvis tjenestefrihed ikke kan gives, betales merarbejdet med en timesats på 1/1924 af lønnen efter §§ 2-5, med tillæg af 1/3 af den samlede pensionsprocent og med tillæg af 50 %.\n- Resultatløn indgår kun, hvis den er udmøntet som et løbende fast tillæg uden tidsbegrænsning. Rådighedstillæg mv. indgår ikke.\n- Har medarbejderen valgt at få en del af pensionsbidraget udbetalt (frit valg), tillægges kun 1/3 af den aktuelle pensionsprocent.\n\n**Lokale aftaler**\nKommunen kan med tillidsrepræsentanten aftale, at udbetaling sker tidligere, eller at afspadsering sker senere end i overenskomsten. Kommunen og de lokale organisationsrepræsentanter kan også holde en årlig drøftelse af merarbejdets omfang og af, hvordan vedvarende merarbejde kan nedbringes.\n\n**Særlige grupper**\n- Merarbejdsaftalen gælder ikke for støttepsykologer.\n- Ansatte i introduktionsstillinger, som pålægges merarbejde, får ordinær begyndelsesløn for uddannelsen +50 %, medmindre merarbejdet afspadseres.\n- Administrerende direktører i Københavns Kommune er ikke omfattet af Protokollat 3.",
+  "kilder": [
+   {
+    "citat": "Stk. 5\nAftale om godtgørelse for merarbejde til overenskomstansatte akademikere gælder, jf.\nProtokollat 3.",
+    "side": 18
+   },
+   {
+    "citat": "1\nTil akademiske medarbejdere, der er ansat i henhold til overenskomst, og for hvem der\nikke er fastsat en højeste tjenestetid, kan der ydes godtgørelse for merarbejde efter de\nnedenfor under § 2-7 anførte regler.",
+    "side": 36
+   },
+   {
+    "citat": "1\nGodtgørelse kan alene ydes for tjenstligt merarbejde, som er af midlertidig karakter, og\nsom er pålagt den ansatte i henhold til særlig ordre eller ifølge en godkendt tjenestefordeling eller i øvrigt på forhånd har været godkendt som en forudsætning for den forsvarlige varetagelse af de med stillingen forbundne tjenstlige pligter.",
+    "side": 36
+   },
+   {
+    "citat": "2\nGodtgørelse kan endvidere kun ydes, hvis merarbejdet har været af større omfang og\nhar strakt sig over en periode, der normalt ikke må være mindre end 4 uger.",
+    "side": 36
+   },
+   {
+    "citat": "4\nTil ansatte, der i medfør af indgåede aftaler oppebærer tillæg, herunder rådighedstillæg,\nsom godtgørelse for overarbejde mv. samt til special- og chefkonsulenter kan godtgørelse kun ydes, hvis det samlede merarbejde væsentligt overstiger det overarbejde, der\nanses som godtgjort gennem tillægget/aflønningen.",
+    "side": 36
+   },
+   {
+    "citat": "2\nAftalen finder ikke anvendelse for personale, der er omfattet af særskilte overtids- eller\nmerarbejdsordninger, aftalt mellem overenskomstens parter.",
+    "side": 36
+   },
+   {
+    "citat": "Indberetning\nFor at godtgørelse kan ydes, skal den pågældende til sin foresatte afgive en indberetning\nom grundlaget for merarbejdet og dettes omfang. Sådan indberetning afgives ved merarbejdets ophør, eller hvis merarbejdet strækker sig over længere tid, mindst hvert kvartal.",
+    "side": 37
+   },
+   {
+    "citat": "Følgende formkrav bør således i alle tilfælde være opfyldt:\n          a)  Godtgørelse for merarbejde kræver i alle tilfælde en skriftlig redegørelse fra\n         vedkommende medarbejder med angivelse af grundlaget for merarbejdet,\n             dettes karakter samt timeforbruget.\n        b)  Redegørelsen, herunder det angivne timeforbrug, skal attesteres af den an-\n              sattes chef, der foretager indstilling på grundlag af sin vurdering af redegø-\n             relsen og drøftelsen med den ansatte.",
+    "side": 37
+   },
+   {
+    "citat": "Merarbejdets fastsættelse\nDen enkelte kommunalbestyrelse fastsætter merarbejdets omfang.",
+    "side": 37
+   },
+   {
+    "citat": "1\nGodtgørelse for merarbejde ydes så vidt muligt i form af tjenestefrihed af samme varighed som det præsterede merarbejde med tillæg af 50%.",
+    "side": 37
+   },
+   {
+    "citat": "2\nSådan tjenestefrihed bør normalt være tildelt den ansatte inden udløbet af det kvartal,\nder ligger umiddelbart efter det tidspunkt, da merarbejdes omfang er opgjort, jf.",
+    "side": 37
+   },
+   {
+    "citat": "3\nMeddelelse om tjenestefrihed gives den ansatte med passende varsel, der normalt ikke\nbør være mindre end 14 dage.",
+    "side": 37
+   },
+   {
+    "citat": "Betaling\nHvis tjenestefrihed ikke kan ydes, godtgøres merarbejdet med en timesats, der beregnes\nsom 1/1924 af lønnen i henhold til Overenskomst for akademikere ansat i kommuner,\n§§ 2-5, med tillæg af 1/3 af den samlede pensionsprocent i henhold til § 13 og med tillæg af 50%.",
+    "side": 37
+   },
+   {
+    "citat": "resultatløn, jf. § 6 i overenskomst for akademikere i kommuner, indgår tillige, hvis\nresultatlønnen er udmøntet som et løbende fast tillæg uden tidsbegrænsning.",
+    "side": 38
+   },
+   {
+    "citat": "Rådighedstillæg mv. indgår ikke i beregningen.",
+    "side": 38
+   },
+   {
+    "citat": "[O.24]Fra 1. april 2025:\n      Opmærksomheden henledes på, at den enkelte medarbejder i henhold til be-\n        stemmelser om frit valg kan have valgt at få den del af pensionsbidraget, som\n         overstiger 15,00%, udbetalt helt eller delvist som et kontant beløb og/eller ind-\n         betaling til en opsparingsordning. Der vil i tilfælde heraf kun skulle tillægges\n       1/3 af den aktuelle pensionsprocent.",
+    "side": 38
+   },
+   {
+    "citat": "Lokale aftaler\nDer kan mellem kommunen/forvaltningen/institutionen og tillidsrepræsentanten træffes aftale om,\n1.  at udbetaling finder sted på tidligere tidspunkt end forudsat i § 6, eller at afspadse-\n    ring finder sted på et senere tidspunkt end nævnt i § 5, stk.",
+    "side": 38
+   },
+   {
+    "citat": "2, og\n2.  der kan mellem kommunen og (lokale) repræsentanter for vedkommende forhand-\n    lingsberettigede organisation afholdes en årlig drøftelse af merarbejdets omfang.\n   Konstateres der vedvarende merarbejde, kan det drøftes, hvordan dette nedbringes.",
+    "side": 38
+   },
+   {
+    "citat": "d)  Aftale om godtgørelse for merarbejde til overenskomstansatte akademikere (merar-\n     bejdsaftalen) finder ikke anvendelse for støttepsykologer.",
+    "side": 28
+   },
+   {
+    "citat": "2\nAnsatte i introduktionsstillinger, som pålægges merarbejde, honoreres herfor med ordinær begyndelsesløn for den pågældende uddannelse +50%, medmindre merarbejdet afspadseres.",
+    "side": 44
+   },
+   {
+    "citat": "1. april 2024\n                                                                              31/3 2000-niveau\n                                                                                                     1.april 2025\n  1 adm. direktør          754.309         265.500            143.700          165.700\n\n  4 adm. direktører          55            242.700            143.700          165.700\n  2 adm. direktører          54            275.400            130.300          152.300\n                                                                                      [O.24]\n\n       Bemærkning:\n        Administrerende direktører er ikke omfattet af § 6.",
+    "side": 32
+   }
+  ],
+  "tokens": {
+   "ind": 25,
+   "cache_skriv": 86701,
+   "cache_laes": 0,
+   "ud": 2511
+  },
+  "kr": 2.418
+ },
+ {
+  "nr": 9,
+  "model": "claude-sonnet-5-5",
+  "id": "kl:70.01",
+  "spoergsmaal": "Hvilke tillæg er der for nattevagt for sygeplejersker?",
+  "status": 200,
+  "sekunder": 13.7,
+  "svar": "Det kan jeg ikke finde i dette dokument. Overenskomsten nævner ingen satser for tillæg til nattevagt for sygeplejersker.\n\n**Hvor det kan stå:**\n- Overenskomsten henviser til en anden aftale. Udgangspunktet er, at Aftale om arbejdstid for de kommunale døgnområder (79.03) gælder for syge- og sundhedsplejersker. Tillæg for arbejde på særlige tidspunkter, fx om natten, må derfor kunne findes i aftale 79.03.\n- Om pension af særydelserne i aftale 79.03 siger overenskomsten kun, at særydelserne i § 13, stk. 2, jf. stk. 4, er pensionsgivende med 5% (pr. 1. januar 2025: 7,67%, pr. 1. januar 2026: 8,15%). Satserne for selve særydelserne står ikke her.\n\n**Sygeplejersker, der selv tilrettelægger deres arbejdstid:**\n- Der kan være ansatte, hvis arbejdsopgaver eller arbejdsform gør det hensigtsmæssigt, at de selv tilrettelægger deres arbejdstid, jf. § 12C, stk. 2-7.\n- Placeres arbejdstid efter kl. 18.00 eller på weekend- og helligdage, gælder en særlig regel. Hvis det efter aftale med ledelsen placeres efter kl. 18.00 eller på lørdage, søndage, søgnehelligdage eller særlige fridage, skal der lokalt aftales tillæg. Kan der ikke opnås enighed, gælder arbejdstidsaftalens bestemmelser om arbejde på særlige tidspunkter.\n- Overenskomsten angiver altså ingen beløb her. Tillægget aftales lokalt, eller også gælder aftale 79.03.\n\nDu skal slå op i Aftale om arbejdstid for de kommunale døgnområder (79.03) for at se de konkrete tillæg.",
+  "kilder": [
+   {
+    "citat": "1\nUdgangspunktet er, at aftale om arbejdstid for de kommunale døgnområder gælder for\nsyge- og sundhedsplejersker, jf. § 12A.",
+    "side": 20
+   },
+   {
+    "citat": "5\nSærydelserne i Aftale om arbejdstid for de kommunale døgnområder (79.03) § 13, stk.\n2, jf. § 13 stk. 4, er pensionsgivende med 5%[O.24](pr. 1. januar 2025): 7,67%, (pr. 1.\njanuar 2026): 8,15%[O.24].",
+    "side": 17
+   },
+   {
+    "citat": "Der kan dog være ansatte, hvis arbejdsopgaver eller arbejdsform gør det hensigtsmæssigt, at de selv tilrettelægger deres arbejdstid, jf. § 12C, stk. 2-7.",
+    "side": 20
+   },
+   {
+    "citat": "5\nHvis det efter aftale med ledelsen findes hensigtsmæssigt fast eller i en periode at placere arbejdstid efter kl. 18.00 eller på lørdage, søndage, søgnehelligdage eller særlige fridage, skal der lokalt aftales tillæg for arbejde på særlige tidspunkter.\nKan der ikke opnås enighed herom, finder arbejdstidsaftalens bestemmelser om arbejde\npå særlige tidspunkter anvendelse.",
+    "side": 21
+   }
+  ],
+  "tokens": {
+   "ind": 31,
+   "cache_skriv": 95532,
+   "cache_laes": 0,
+   "ud": 1629
+  },
+  "kr": 2.59
+ },
+ {
+  "nr": 10,
+  "model": "claude-sonnet-5-5",
+  "id": "privat:coop:butiksoverenskomsten-2025-2028",
+  "spoergsmaal": "Hvad er tillægget for arbejde søndag?",
+  "status": 200,
+  "sekunder": 14.8,
+  "svar": "Det afhænger af, hvilket tillæg du mener. Overenskomsten har flere regler, der kan ramme søndagsarbejde.\n\n**Forskudttidstillæg (søn- og helligdage)**\n\nTillægget gælder for arbejde inden for den normale arbejdstid på 37 timer om ugen. For søn- og helligdage kl. 00.00-24.00 er satsen 60,85 kr. i timen fra 1. maj 2025, 63,00 kr. fra 1. marts 2026 og 65,20 kr. fra 1. marts 2027.\n\n- Tillægget ydes ikke ved overarbejde og fridage. Det regnes med kvarte timer.\n- For unge under 18 år og elever er tillægget det halve.\n- Voksenelever, der starter uddannelsen efter det fyldte 25. år, får dog de fulde satser.\n- Unge under 25 år, der er i statsanerkendt heltidsundervisning og højst arbejder 15 timer om ugen, får også det halve, hvis visse betingelser er opfyldt.\n\n**Søndagsåbne butikker: kompensation i stedet for weekendfrihed**\n\nHvor det er rimeligt begrundet i virksomhedens forhold, kan arbejdstiden tilrettelægges, så der i stedet for weekendfrihed ydes enten:\n- frihed på et andet tidspunkt i planperioden med 20 minutter for hver times effektive arbejdstid på søndage, eller\n- et særligt tillæg på 1/3 af medarbejderens personlige timeløn for hver times effektiv arbejdstid.\n\nKompenserende frihed eller betaling ydes kun for det antal arbejdssøndage, der overstiger 8 over en 16-ugers periode.\n\n**Overarbejde om søndagen**\n\nOverarbejde beregnes med timeløn + 50 pct. for de 3 første overarbejdstimer. For alt overarbejde på søn- og helligdage er tillægget 100 pct.",
+  "kilder": [
+   {
+    "citat": "time:\n\n                                               1. maj 2025       1. marts 2026      1. marts 2027\n\n Hverdage 18.00-23.00                     31,05 kr.",
+    "side": 12
+   },
+   {
+    "citat": "Søn- og helligdage 00.00-24.00             60,85 kr.          63,00 kr.          65,20 kr.",
+    "side": 12
+   },
+   {
+    "citat": "11\n\nTillægget ydes ikke ved overarbejde og fridage, og der regnes ved udbetaling af\ntillægget med kvarte timer.",
+    "side": 12
+   },
+   {
+    "citat": "For unge under 18 år og elever er tillægget det halve af ovennævnte satser.",
+    "side": 13
+   },
+   {
+    "citat": "Til voksenelever, der påbegynder uddannelsen efter det fyldte 25. år, betales dog\nfulde forskudttidstillæg.",
+    "side": 13
+   },
+   {
+    "citat": "For unge under 25 år, der er beskæftiget højst 15 timer om ugen, og som gennemfører en statsanerkendt heltidsundervisning, er tillæggene ligeledes det\nhalve af ovennævnte satser under forudsætning af, at der ikke i den enkelte virksomhed sker en forskydning i opadgående retning i beskæftigelse af denne gruppe i forhold til den hidtidige beskæftigelse i virksomheden.",
+    "side": 13
+   },
+   {
+    "citat": "Hvor det er rimelig begrundet i virksomhedens forhold, kan arbejdstiden\n     tilrettelægges således, at der i stedet for nævnte weekendfrihed:\n\n            • ydes frihed på et andet tidspunkt i planperioden med 20 min.",
+    "side": 9
+   },
+   {
+    "citat": "Hvor det er rimelig begrundet i virksomhedens forhold, kan arbejdstiden\n     tilrettelægges således, at der i stedet for nævnte weekendfrihed:\n\n            • ydes frihed på et andet tidspunkt i planperioden med 20 min. for\n           hver times effektive arbejdstid, der udføres på søndage, eller\n            • der betales et særligt tillæg svarende til 1/3 af medarbejderens personli-\n           ge timeløn pr.",
+    "side": 9
+   },
+   {
+    "citat": "for\n           hver times effektive arbejdstid, der udføres på søndage, eller\n            • der betales et særligt tillæg svarende til 1/3 af medarbejderens personli-\n           ge timeløn pr. time for hver times effektiv arbejdstid, der udføres.",
+    "side": 9
+   },
+   {
+    "citat": "Kompenserende frihed eller betaling ydes kun for arbejde på det antal ar-\n    bejdssøndage, som overstiger 8 beregnet over en 16-ugers periode.",
+    "side": 9
+   },
+   {
+    "citat": "1, beregnes med\n\n                                12\n\ntimeløn + 50 pct. for de 3 første overarbejdstimer og derefter, samt for alt\n    overarbejde på søn- og helligdage, 100 pct.",
+    "side": 13
+   }
+  ],
+  "tokens": {
+   "ind": 23,
+   "cache_skriv": 155411,
+   "cache_laes": 0,
+   "ud": 1641
+  },
+  "kr": 4.148
+ },
+ {
+  "nr": 11,
+  "model": "claude-sonnet-5-5",
+  "id": "privat:coop:butiksoverenskomsten-2025-2028",
+  "spoergsmaal": "Hvor mange uger opsigelse har en butiksansat efter 3 års ansættelse?",
+  "status": 200,
+  "sekunder": 8.0,
+  "svar": "Overenskomsten opgiver opsigelsesvarsler i måneder, ikke uger. Hvad der gælder, afhænger af, om medarbejderen er funktionær.\n\n**Ikke-funktionærer**\n\nEfter 3 års uafbrudt ansættelse gælder dette:\n\n- Fra arbejdsgiverside er varslet efter 3 års uafbrudt beskæftigelse 3 måneder til udgangen af en måned.\n- Fra medarbejderside er varslet 1 måned til udgangen af en måned efter 3 måneders uafbrudt beskæftigelse.\n\n**Funktionærer**\n\nFor medarbejdere, der er funktionærer, henvises der til funktionærlovens bestemmelser. Det kan jeg ikke finde i dette dokument. Varslet står i funktionærloven, som ikke er med her.",
+  "kilder": [
+   {
+    "citat": "•     Efter 3 års uafbrudt beskæftigelse: 3 måneder til udgangen af en må-\n         ned.",
+    "side": 55
+   },
+   {
+    "citat": "Fra medarbejderside:\n     •     Efter 3 måneders uafbrudt beskæftigelse: 1 måned til udgangen af en\n        måned.",
+    "side": 54
+   },
+   {
+    "citat": "Funktionærer\nFor medarbejdere, der er funktionærer, henvises til funktionærlovens bestemmelser.",
+    "side": 54
+   }
+  ],
+  "tokens": {
+   "ind": 37,
+   "cache_skriv": 0,
+   "cache_laes": 155411,
+   "ud": 788
+  },
+  "kr": 0.153
+ },
+ {
+  "nr": 12,
+  "model": "claude-sonnet-5-5",
+  "id": "privat:dansk-journalistforbund:industriens-overenskomst-2025-2028",
+  "spoergsmaal": "Hvad er mindstebetalingssatsen pr. time pr. 1. marts 2026?",
+  "status": 200,
+  "sekunder": 7.5,
+  "svar": "Mindstebetalingssatserne for timelønsarbejde står i § 22, stk. 1. Pr. 1. marts 2026 er satserne:\n\n- For voksne medarbejdere: kr. 143,40\n- For medarbejdere under 18 år: kr. 82,60\n\nFor lærlinge gælder der egne satser i Lærlingebestemmelserne § 8, stk. 1. De er trinopdelt efter uddannelsesår. Pr. 1. marts 2026 er satserne 85,85 (0-1 år), 97,30 (1-2 år), 104,65 (2-3 år), 121,15 (3-4 år) og 143,40 kr. (over 4 år).",
+  "kilder": [
+   {
+    "citat": "1. marts 2026\n\n          For voksne medarbejdere                     kr. 143,40\n\n          For medarbejdere under 18 år                kr.",
+    "side": 67
+   },
+   {
+    "citat": "82,60\n\n          Pr.",
+    "side": 67
+   },
+   {
+    "citat": "1\n          Mindstelønnen for lærlinge såvel under som over 18 år udgør:\n\n                            1.3.2024 1.5.2025 1.3.2026 1.3.2027\n\n            1          0-1 år     79,75     82,95     85,85     88,85\n\n          2          1-2 år     90,40     94,00     97,30     100,75\n\n          3         2-3 år     97,20      101,10     104,65    108,30\n\n         4         3-4 år     112,55     117,05     121,15     125,40\n\n          5         Over 4 år  136,00    139,90    143,40    146,90\n\n            Alle beløb er i kroner.",
+    "side": 267
+   }
+  ],
+  "tokens": {
+   "ind": 37,
+   "cache_skriv": 276060,
+   "cache_laes": 0,
+   "ud": 297
+  },
+  "kr": 7.197
+ },
+ {
+  "nr": 13,
+  "model": "claude-sonnet-5-5",
+  "id": "privat:dansk-journalistforbund:industriens-overenskomst-2025-2028",
+  "spoergsmaal": "Hvor mange feriefridage har man ret til?",
+  "status": 200,
+  "sekunder": 9.6,
+  "svar": "Man har ret til fem feriefridage inden for et ferieår. Det gælder både før og efter 1. september 2025, men reglerne om betaling ændrer sig.\n\n**Hvem har ret?**\nMedarbejderen har ret til fem feriefridage inden for et ferieår. Berettiget er alle, der har været beskæftiget i virksomheden uafbrudt i 9 måneder. Hvis en medarbejder har været beskæftiget i 9 måneder den 31. august, er der ret til fem feriefridage i det ferieår, der slutter samme dag. Herefter er der ret til fem nye feriefridage i det efterfølgende ferieår, der begynder 1. september.\n\n**Hvordan afholdes de?**\nFeriefridagene omregnes til og afvikles som timer inden for ferieafholdelsesperioden. Medarbejdere, der skifter job i løbet af en ferieafholdelsesperiode, kan kun afholde fem feriefridage i hver ferieafholdelsesperiode, der knytter sig til de tildelte feriefridage.\n\n**Før og efter 1. september 2025**\nOverenskomsten har to versioner af reglen. Den ene gælder frem til 31. august 2025 og giver også ret til fem feriefridage inden for et ferieår. Den anden gælder fra 1. september 2025 og giver ligeledes ret til fem.\n\nFra 1. september 2025 er betalingen delt op:\n- For de feriefridage, der tildeles ved opnåelse af 9 måneders anciennitet, betales feriefridagene som ved sygdom.\n- De feriefridage, der tildeles fra den førstkommende 1. september, efter at medarbejderen har opnået 9 måneders anciennitet, afholdes uden løn, men medarbejderen kan få udbetalt et beløb fra sin Fritvalgs Lønkonto. Det gælder, medmindre virksomheden vælger at fortsætte administrationen af feriefridage efter litra e.\n\nBestemmelsen står i Industriens Overenskomst § 18, stk. 2.",
+  "kilder": [
+   {
+    "citat": "2\n          Medarbejderen har ret til fem feriefridage inden for et ferieår.",
+    "side": 59
+   },
+   {
+    "citat": "Om retten til at afholde feriefridagene gælder:\n\n             a.  Berettiget er alle, der har været beskæftiget i virksomheden uaf-\n             brudt i 9 måneder.",
+    "side": 59
+   },
+   {
+    "citat": "Hvis en medarbejder har været beskæftiget i 9\n            måneder den 31. august, er der ret til fem feriefridage i det\n\n58\n\n§ 18\n\n    ferieår, der slutter samme dag. Herefter er der ret til fem nye fe-\n   riefridage i det efterfølgende ferieår, der begynder 1. september.",
+    "side": 59
+   },
+   {
+    "citat": "b. Feriefridagene omregnes til og afvikles som timer inden for ferie-\n   afholdelsesperioden.",
+    "side": 60
+   },
+   {
+    "citat": "d. Medarbejdere, der skifter job i løbet af en ferieafholdelsesperi-\n   ode, kan kun afholde fem feriefridage i hver ferieafholdelsesperi-\n   ode, der knytter sig til de tildelte feriefridage.",
+    "side": 60
+   },
+   {
+    "citat": "2 er gældende frem til 31. august 2025\n\nStk. 2\nMedarbejderen har ret til fem feriefridage inden for et ferieår.",
+    "side": 58
+   },
+   {
+    "citat": "2 er gældende fra 1. september 2025\n\n          Stk. 2\n          Medarbejderen har ret til fem feriefridage inden for et ferieår.",
+    "side": 59
+   },
+   {
+    "citat": "e. For de feriefridage, der tildeles ved opnåelse af 9 måneders anci-\n    ennitet, gælder:\n\n1.  Feriefridagene betales som ved sygdom.",
+    "side": 60
+   },
+   {
+    "citat": "f. De feriefridage, der tildeles medarbejderen fra den førstkom-\n  mende 1. september, efter at medarbejderen har opnået 9 måne-\n   ders anciennitet, afholdes uden løn, men medarbejderen kan få\n   udbetalt et beløb fra sin Fritvalgs Lønkonto, jf.",
+    "side": 60
+   },
+   {
+    "citat": "5, litra a.\n   Dette gælder, medmindre virksomheden vælger at fortsætte ad-\n   ministrationen af feriefridage efter litra e, jf.",
+    "side": 60
+   }
+  ],
+  "tokens": {
+   "ind": 22,
+   "cache_skriv": 0,
+   "cache_laes": 276060,
+   "ud": 917
+  },
+  "kr": 0.239
+ },
+ {
+  "nr": 14,
+  "model": "claude-sonnet-5-5",
+  "id": "privat:3f:bygningsoverenskomsten-2025-2028",
+  "spoergsmaal": "Hvordan betales overarbejde de første timer?",
+  "status": 200,
+  "sekunder": 10.1,
+  "svar": "Beordret overarbejde betales sådan:\n\n- **De første 3 timer pr. dag:** Beordret overarbejde betales for de første 3 timer pr. dag med et tillæg af 50 %.\n- **Efterfølgende timer:** Efterfølgende timer betales med et tillæg af 100 %.\n\nTillægget regnes af timelønnen: overarbejdstillægget beregnes af den personlige timeløn.\n\nOverenskomsten har også disse regler:\n\n- **Hvornår overarbejdet regnes:** Overarbejde regnes fra arbejdstidens ophør til 3 timer derefter, indbefattet ½ times spisepause straks efter arbejdstidens ophør.\n- **Før arbejdstid:** Hvis arbejdstiden begynder 1 time før normal arbejdstid, betales der for denne time et tillæg af 50 %.\n- **Lørdag:** Overarbejde på lørdage betales fra normal hverdagsarbejdstids begyndelse med 50 % tillæg for de første 3 timer. For de efterfølgende timer betales 100 %. For overarbejde på lørdage samt søn- og helligdage betales for mindst 4 timer.\n- **Spisetid:** I betaling for over- og natarbejde samt søn- og helligdagsarbejde fradrages ikke for spisetid.\n\nReglerne står i Bygningsoverenskomsten 2025-2028, § 20 og § 18.",
+  "kilder": [
+   {
+    "citat": "1 Overarbejdstillæg\nBeordret overarbejde betales for de første 3 timer pr. dag med et tillæg\naf 50 %.",
+    "side": 33
+   },
+   {
+    "citat": "Efterfølgende timer betales med et tillæg af 100 %.",
+    "side": 33
+   },
+   {
+    "citat": "6 Personlig timeløn\n           Overarbejdstillægget beregnes af den personlige timeløn.",
+    "side": 34
+   },
+   {
+    "citat": "1 Overarbejdets påbegyndelse\n          Overarbejde regnes fra arbejdstidens ophør til 3 timer derefter, ind-\n            befattet ½ times spisepause straks efter arbejdstidens ophør.",
+    "side": 32
+   },
+   {
+    "citat": "2 Før arbejdstids begyndelse\n          Såfremt arbejdstiden påbegyndes 1 time før normal arbejdstid, beta-\n             les der for denne time et tillæg af 50 %.",
+    "side": 34
+   },
+   {
+    "citat": "3 Lørdagsarbejde\n          Overarbejde på lørdage betales fra normal hverdagsarbejdstids be-\n           gyndelse med 50 % tillæg for de første 3 timer. For de efterfølgende\n           timer betales 100 %.",
+    "side": 34
+   },
+   {
+    "citat": "5 Mindst 4 timer\n          For overarbejde på lørdage samt søn- og helligdage betales for mindst\n         4 timer.",
+    "side": 34
+   },
+   {
+    "citat": "7 Spisetid fradrages ikke\n             I betaling for over- og natarbejde samt søn- og helligdagsarbejde fra-\n          drages ikke for spisetid.",
+    "side": 34
+   }
+  ],
+  "tokens": {
+   "ind": 22,
+   "cache_skriv": 201737,
+   "cache_laes": 0,
+   "ud": 1054
+  },
+  "kr": 5.314
+ },
+ {
+  "nr": 15,
+  "model": "claude-sonnet-5-5",
+  "id": "privat:horesta:horesta-hk-overenskomst-2025-2028",
+  "spoergsmaal": "Hvor meget indbetales der til pension?",
+  "status": 200,
+  "sekunder": 9.1,
+  "svar": "Pensionsbidraget er et procentbidrag af lønnen. Det står i § 13, stk. 2.\n\n**Hvad bidraget regnes af:** Pensionsbidraget beregnes af den pensionsgivende løn (den skattepligtige indkomst optjent hos arbejdsgiveren ved arbejde omfattet af overenskomsten).\n\n**Satser:**\n- Før 1. maj 2025: Virksomhedens bidrag er 10 %, og medarbejderens bidrag er 2 %. Det samlede pensionsbidrag er 12 %.\n- Fra 1. maj 2025: Virksomhedens bidrag udgør 11 pct., og medarbejderens bidrag udgør 2 pct. Det samlede pensionsbidrag er 13 %.\n\n**Højere lokalt aftalt bidrag:** Er der lokalt aftalt et arbejdsgiverbidrag, der er højere end overenskomstens, reguleres dette tilsvarende med 1,0 pct.point.\n\n**Hvem har ret til pension:**\n- Aftalen omfatter medarbejdere, der er fyldt 20 år.\n- Medarbejderen skal uden afbrydelse have været i ansættelse i 3 måneder hos én eller flere virksomheder omfattet af overenskomsten.\n- Der ses bort fra anciennitetskravet, hvis medarbejderen ved ansættelsen i forvejen er omfattet af en arbejdsmarkedspensionsordning baseret på en kollektiv aftale.\n\n**Særlige regler, som dokumentet også nævner:**\n- Under barsel indbetales der et ekstra pensionsbidrag, jf. § 17, stk. 5.\n- Nye medlemsvirksomheder kan vælge en optrapning af pensionen, jf. § 2, stk. 6 og Protokollat 2.",
+  "kilder": [
+   {
+    "citat": "Pensionsbidragets størrelse\n   Pensionsbidraget beregnes af den pensionsgivende løn (den skattepligtige\n   indkomst optjent hos arbejdsgiveren ved arbejde omfattet af overenskom-\n    sten).",
+    "side": 28
+   },
+   {
+    "citat": "Virksomhedens bidrag er 10 %, og medarbejderens bidrag er 2 %. Det sam-\n   lede pensionsbidrag er 12 %.",
+    "side": 28
+   },
+   {
+    "citat": "1. maj 2025 udgør virksomhedens bidrag 11 pct., og medarbejderens bi-\n   drag udgør 2 pct. Det samlede pensionsbidrag er 13 %.”",
+    "side": 28
+   },
+   {
+    "citat": "I tilfælde, hvor der lokalt er aftalt et arbejdsgiverbidrag, der er højere\n   end overenskomstens for de af overenskomsten omfattede medarbej-\n   dere, reguleres dette tilsvarende med 1,0 pct.point.",
+    "side": 28
+   },
+   {
+    "citat": "Betingelser\nAlle medarbejdere, som i en af overenskomsten omfattet virksomhed udfører arbejde, der er dækket af overenskomsten, skal have en pensionsordning, når følgende betingelser er opfyldt:\n\na. Aftalen omfatter medarbejdere, der er fyldt 20 år.",
+    "side": 27
+   },
+   {
+    "citat": "b. Medarbejderen skal uden afbrydelse have været i ansættelse i 3 måneder\nhos én eller flere virksomheder omfattet af overenskomsten.",
+    "side": 27
+   },
+   {
+    "citat": "Der ses bort fra dette anciennitetskrav i tilfælde, hvor medarbejderen ved ansættelsen i forvejen er omfattet af en arbejdsmarkedspensionsordning, som\ner baseret på en kollektiv aftale.",
+    "side": 27
+   },
+   {
+    "citat": "Optrapning efter igangsættelse af 50 pct.-reglen\n\n  Virksomheder, der  i medfør af 50 pct.-reglen tiltræder HK Overenskomst\n  mellem HK Privat og HORESTA Arbejdsgiver kan vælge at etablere en optrap-\n  ningsordning vedrørende pension og bidrag til Fritvalgskonto.",
+    "side": 8
+   },
+   {
+    "citat": "Protokollat 2, tilsvarende\n  anvendelse.",
+    "side": 8
+   }
+  ],
+  "tokens": {
+   "ind": 20,
+   "cache_skriv": 93890,
+   "cache_laes": 0,
+   "ud": 1133
+  },
+  "kr": 2.515
+ },
+ {
+  "nr": 16,
+  "model": "claude-sonnet-5-5",
+  "id": "privat:dm:arkitektoverenskomsten-2025-2028",
+  "spoergsmaal": "Har man ret til løn under barsel, og i hvor mange uger?",
+  "status": 200,
+  "sekunder": 13.9,
+  "svar": "Ja, overenskomsten giver ret til løn under barsel. Hvor mange uger det er, afhænger af, hvem du er. Reglerne står i § 9.\n\n**Mor**\n- Under fravær på grund af graviditet, fødsel og adoption har mor ret til sædvanlig løn i op til 20 uger i alt.\n- Mor kan placere de 20 ugers orlov med løn fra det tidspunkt, der skønnes at være 4 uger til fødslen.\n- 6 af ugerne kan efter aftale placeres fleksibelt inden for 52 uger efter fødslen eller ved adoption modtagelsen af barnet.\n\n**Den anden forælder**\n- Den anden forælder har ved fødsel og adoption ret til i alt 13 ugers orlov med sædvanlig løn.\n- De 13 uger skal placeres inden for de første 52 uger efter fødslen.\n- 2 af ugerne skal holdes sammenhængende inden for 10 uger efter fødslen eller ved adoption modtagelsen af barnet. De resterende 11 uger skal holdes som hele uger, medmindre andet aftales.\n\n**Ekstra uger til fri fordeling**\n- Der ydes yderligere 2 uger med sædvanlig løn (for børn født/modtaget pr. 1. juni 2025: 4 uger) til fri fordeling mellem forældrene.\n- Disse uger skal placeres inden for 52 uger efter fødslen eller ved adoption modtagelsen af barnet.\n\n**I alt**\n- Overenskomsten viser det samlede antal uger i en oversigt: mor op til 22 uger (pr. 1. juni 2025: 24 uger) og den anden forælder op til 15 uger (pr. 1. juni 2025: 17 uger).\n\n**Social forælder og nærtstående familiemedlem**\n- For børn født eller adopteret 1. juni 2025 eller senere gælder særlige regler. Det gælder en social forælder, der har fået overdraget orlov fra barnets mor og/eller den anden forælder efter barselslovens § 23 b. Det gælder også et nærtstående familiemedlem, der har fået overdraget orlov efter barselslovens § 23 c. I begge tilfælde betaler arbejdsgiveren sædvanlig løn efter § 9, stk. 2, 3 og/eller 4.\n\n**Vigtig betingelse**\n- Retten til løn er betinget af, at arbejdsgiveren opnår ret til refusion af barselsdagpenge.\n- Ved den ansattes nedsatte dagpengeret nedsættes arbejdsgiverens lønforpligtelse med et tilsvarende beløb.\n- Orlov varsles efter barselslovens regler.",
+  "kilder": [
+   {
+    "citat": "2\nUnder fravær på grund af graviditet, fødsel og adoption har mor ret\ntil sædvanlig løn i op til 20 uger i alt.",
+    "side": 23
+   },
+   {
+    "citat": "Mor kan placere de 20 ugers orlov med løn fra det tidspunkt, der\nskønnes at være 4 uger til fødslen.",
+    "side": 23
+   },
+   {
+    "citat": "6 af ugerne kan efter aftale placeres fleksibelt inden for 52 uger efter\nfødslen eller ved adoption modtagelsen af barnet.",
+    "side": 23
+   },
+   {
+    "citat": "3\nDen anden forælder har ved fødsel og adoption ret til i alt 13 ugers\norlov med sædvanlig løn.",
+    "side": 23
+   },
+   {
+    "citat": "Den anden forælder kan placere de 13 ugers orlov med løn inden for\nde første 52 uger efter fødslen.",
+    "side": 23
+   },
+   {
+    "citat": "De 2 af ugerne skal holdes sammenhængende inden for 10 uger efter\nfødslen eller ved adoption modtagelsen af barnet. De resterende 11\nugers betalte orlov skal holdes som hele uger, medmindre andet aftales.",
+    "side": 23
+   },
+   {
+    "citat": "4\n         Der ydes yderligere 2 uger med sædvanlig løn (for børn født/modta-\n           get pr. 1. juni 2025: 4 uger) til fri fordeling mellem forældrene.",
+    "side": 24
+   },
+   {
+    "citat": "Disse uger skal placeres inden for 52 uger efter fødslen eller ved\n          adoption modtagelsen af barnet.",
+    "side": 24
+   },
+   {
+    "citat": "2, 3 og 4 kan vises på følgende måde:\n\n         Fravær med sæd-  Mor           Den anden foræl-\n          vanlig løn                          der\n                           20 uger              13 uger\n              Til fri fordeling mel-       2 uger (pr. 1. juni 2025: 4 uger)\n          lem forældrene\n              I alt             Op til 22 uger (pr. 1.  Op til 15 uger (pr. 1.\n                                    juni 2025: 24 uger)    juni 2025: 17 uger)\n\n22\n\n§ 9\n\nReglerne i stk.",
+    "side": 24
+   },
+   {
+    "citat": "Stk. 5\n          For børn født eller ved adoption modtaget 1. juni 2025 eller senere\n          gælder følgende:\n\n             Til en social forælder, der har fået overdraget orlov fra barnets mor\n            og/eller den anden forælder efter reglerne i barselslovens § 23 b, be-\n             taler arbejdsgiveren sædvanlig løn efter overenskomstens § 9, stk.",
+    "side": 24
+   },
+   {
+    "citat": "Til et nærtstående familiemedlem, der har fået overdraget orlov fra\n           barnets mor og/eller den anden forælder efter reglerne i barselslo-\n          vens § 23 c, betaler arbejdsgiveren sædvanlig løn efter overenskom-\n           stens § 9, stk.",
+    "side": 24
+   },
+   {
+    "citat": "Retten til løn er betinget af, at arbejdsgiveren opnår ret til refusion af\nbarselsdagpenge.",
+    "side": 23
+   },
+   {
+    "citat": "Ved den ansattes nedsatte dagpengeret nedsættes\narbejdsgiverens lønforpligtelse med et tilsvarende beløb.",
+    "side": 23
+   },
+   {
+    "citat": "1\nOrlov varsles efter barselslovens regler.",
+    "side": 23
+   }
+  ],
+  "tokens": {
+   "ind": 28,
+   "cache_skriv": 57690,
+   "cache_laes": 0,
+   "ud": 1993
+  },
+  "kr": 1.63
+ },
+ {
+  "nr": 17,
+  "model": "claude-sonnet-5-5",
+  "id": "medst:001-23",
+  "spoergsmaal": "Hvad er satsen for time- og dagpenge ved tjenesterejser?",
+  "status": 200,
+  "sekunder": 10.9,
+  "svar": "Dokumentet angiver kun grundsatserne pr. 1. januar 2021. Den aktuelle sats står i et andet cirkulære.\n\n**Grundsatser pr. 1. januar 2021**\n- Dagpenge udgør 532 kr. pr. 1. januar 2021, bortset fra de lande, der er nævnt i stk. 3.\n- For de lande, der er nævnt i § 44, stk. 3, er satserne lavere. For Danmark (inkl. Færøerne) er dagpengene 457 kr. pr. 1. januar 2021. Resten af landene og deres satser står i § 44, stk. 3.\n\n**Sådan udbetales dagpenge og timepenge**\n- Dagpenge udbetales for hver fulde 24 timer, tjenesterejsen varer.\n- For timer derudover udbetales timepenge pr. påbegyndt time. Timepenge udgør 1/24 af dagpengene.\n\n**Regulering og aktuel sats**\n- Dagpengenes størrelse fremgår af det til enhver tid gældende satsreguleringscirkulære.\n- Satsreguleringscirkulæret udsendes årligt af Medarbejder- og Kompetencestyrelsen, normalt 1. januar. Det er ikke en del af dette dokument.\n- Dagpenge reguleres hver 1. januar med samme procentsats som den årlige regulering efter ligningslovens § 9A, stk. 13. Beløbet rundes op til nærmeste kronebeløb, men må ikke overstige satsen i ligningslovens § 9 A, stk. 2.\n- Dagpenge forhøjes i samme omfang som forhøjelser af den skattefri sats efter ligningslovens § 9A, stk. 2, nr. 1, 2. pkt. Satserne fremgår af satsreguleringscirkulæret.\n\n**Det kan jeg ikke finde i dette dokument:** den sats, der gælder i dag. Den står i det seneste satsreguleringscirkulære.",
+  "kilder": [
+   {
+    "citat": "Bortset fra de i stk. 3 nævnte lande udgør dagpenge pr. 1. januar 2021 532\nkr.",
+    "side": 23
+   },
+   {
+    "citat": "Dagpenge for nedennævnte lande udgør - i det omfang andet ikke følger\naf indgået lokalaftale efter § 22, stk. 3 - følgende pr. 1. januar 2021:\n\nDanmark (inkl. Færøerne) 457 kr.,\n\nBulgarien 396 kr., Slovakiet 378 kr., Mozambique 355 kr., Sydafrika 294 kr., Tunesien 421kr., Zambia 404 kr., Zimbabwe 305 kr., Ægypten 408 kr., Bolivia 305\nkr., Colombia 404 kr., Cuba 427 kr., Bangladesh 404 kr., Bhutan 223 kr., Indien\n294 kr., Iran 305 kr., Malaysia 299 kr., Nepal 248 kr., Pakistan 252 kr.",
+    "side": 23
+   },
+   {
+    "citat": "Dagpenge udbetales for hver fulde 24 timer, tjenesterejsen varer.",
+    "side": 17
+   },
+   {
+    "citat": "For timer herudover udbetales timepenge pr. påbegyndt time. Timepenge udgør 1/24\naf dagpengene.",
+    "side": 17
+   },
+   {
+    "citat": "Dagpengenes størrelse fremgår af det til enhver tid gældende satsreguleringscirkulære.",
+    "side": 17
+   },
+   {
+    "citat": "De regulerede\nsatser vil blive udsendt i et særligt satsreguleringscirkulære, som Medarbejder- og\nKompetencestyrelsen udsender årligt, normalt 1. januar.",
+    "side": 8
+   },
+   {
+    "citat": "Dagpenge reguleres hver 1. januar med den samme procentsats, der anvendes ved den årlige regulering i medfør af ligningslovens § 9A, stk. 13. Det\nfremkomne beløb afrundes opad til nærmeste kronebeløb, dog kan beløbet ikke\noverstige satsen, der er fastsat i ligningslovens § 9 A, stk.",
+    "side": 23
+   },
+   {
+    "citat": "Dagpenge forhøjes dog i samme omfang, som der sker forhøjelser af den\nskattefri sats med hjemmel i ligningslovens § 9A, stk.",
+    "side": 23
+   },
+   {
+    "citat": "Satserne vil\nfremgå af det til enhver tid gældende satsreguleringscirkulære.",
+    "side": 23
+   }
+  ],
+  "tokens": {
+   "ind": 32,
+   "cache_skriv": 27358,
+   "cache_laes": 0,
+   "ud": 1456
+  },
+  "kr": 0.806
+ },
+ {
+  "nr": 18,
+  "model": "claude-sonnet-5-5",
+  "id": "kl:60.01",
+  "spoergsmaal": "Hvad er reglerne for hjemmearbejde og arbejde på distancen?",
+  "status": 200,
+  "sekunder": 7.7,
+  "svar": "Det kan jeg ikke finde i dette dokument. Overenskomsten har ingen egne regler om hjemmearbejde eller arbejde på distancen.\n\nDokumentet henviser dog til en anden aftale. I Bilag D står \"Tele- og hjemmearbejde (04.87)\" på listen over aftaler, og der er svaret \"Ja\" for månedslønnede, timelønnede og pædagogstuderende i lønnet praktik. Aftalen gælder altså for alle tre grupper.\n\nHenvisningen til aftalerne står i overenskomsten:\n- Månedslønnede: Aftaler i Protokollat om generelle ansættelsesvilkår (04.00) gælder efter deres indhold, og de er oplistet i bilag D.\n- Timelønnede: Aftaler i Protokollat om generelle ansættelsesvilkår gælder efter deres indhold og er oplistet i bilag D.\n- Pædagogstuderende i lønnet praktik: Aftaler i Protokollat om generelle ansættelsesvilkår (04.00) gælder efter deres indhold, og de er oplistet i bilag D.\n\nSelve reglerne står i \"Tele- og hjemmearbejde (04.87)\". Den aftale er ikke med i dette dokument.",
+  "kilder": [
+   {
+    "citat": "1     Ansættelsesbeviser (04.11)            Ja            Nej           Ja\n 2     Lønninger (04.30)                    Ja           Ja           Ja\n 3     Løngaranti for ansatte omfattet af op-    Ja           Ja            Nej\n       gave- og strukturreformen (04.32) og\n       Løngaranti for ansatte i jobcentre\n        (04.33)\n 4     Beskæftigelsesanciennitet (04.40)      Ja           Ja            Nej\n 5      Midlertidig tjeneste i højere stilling       Ja           Ja            Nej\n        (funktion) (04.51)\n 6     Lønberegning/lønfradrag (04.38)        Ja            Nej           Nej\n 7     Åremålsansættelse (04.50)            Ja           Ja            Nej\n 8    Supplerende pension (23.10)           Nej           Nej           Nej\n 9    Opsamlingsordningen (26.01)           Nej           Nej           Nej\n 10    Gruppeliv (23.11)                    Ja            Nej           Ja\n 11    Tilrettelæggelse af arbejdstid (04.81)    Ja           Ja           Ja\n 12    Decentrale arbejdstidsaftaler (04.82)    Ja           Ja           Ja\n 13    Deltidsarbejde (04.83)                Ja           Ja            Nej\n 14    Deltidsansattes adgang til højere tjene-  Ja           Ja            Nej\n         stetid (04.85)\n 15   Tidsbegrænset ansættelse (04.84)      Ja           Ja            Nej\n 16   Merarbejde for tjenestemænd uden     Ja            Nej           Nej\n        højeste tjenestetid (21.52)\n 17    Konvertering af ulempetillæg (04.86)    Ja           Ja           Ja\n 18    Tele- og hjemmearbejde (04.87)        Ja           Ja           Ja\n 19    Ferie (05.12)                        Ja           Ja           Ja\n 20    6. ferieuge m.m.",
+    "side": 64
+   },
+   {
+    "citat": "1 Generelle ansættelsesvilkår\nAftaler i Protokollat om generelle ansættelsesvilkår (04.00) gælder efter deres indhold. Aftalerne er oplistet i bilag D.\n\n       Bemærkning:\n        Ansatte efter denne overenskomst har pligt til at gøre midlertidig\n          tjeneste, jf.",
+    "side": 25
+   },
+   {
+    "citat": "2 Generelle ansættelsesvilkår\nAftaler i Protokollat om generelle ansættelsesvilkår gælder efter deres indhold.\nAftalerne er oplistet i bilag D.\n\n60.01\n                                                        O.26\n                                                      47/2026\n                                                                Side 31\n       Bemærkning:\n       Timelønnede har ikke krav på fuld løn under sygdom, men er\n        omfattet af lov om sygedagpenge.",
+    "side": 30
+   },
+   {
+    "citat": "2 Generelle ansættelsesvilkår\nAftaler i Protokollat om generelle ansættelsesvilkår (04.00) gælder efter deres indhold, dog jf.",
+    "side": 33
+   },
+   {
+    "citat": "Aftalerne er oplistet i bilag D.\n\n       Bemærkning:\n        Parterne henleder opmærksomheden på, at der for pædagogstu-\n        derende i lønnet praktik kan aftales ferie på forskud iht.",
+    "side": 33
+   }
+  ],
+  "tokens": {
+   "ind": 33,
+   "cache_skriv": 0,
+   "cache_laes": 81659,
+   "ud": 958
+  },
+  "kr": 0.116
+ },
+ {
+  "nr": 19,
+  "model": "claude-sonnet-5-5",
+  "id": "kl:66.01",
+  "spoergsmaal": "Hvad er satsen for kørselsgodtgørelse i 2026?",
+  "status": 200,
+  "sekunder": 7.5,
+  "svar": "Det kan jeg ikke finde i dette dokument. Overenskomsten angiver ingen sats for kørselsgodtgørelse i 2026.\n\nDokumentet henviser til andre regler:\n\n- **Dagplejere:** Udgifter ved tjenesterejser godtgøres efter de regler, der gælder ved ansættelsesmyndigheden. Hvis ansættelsesmyndigheden ikke har fastsat regler, ydes time- og dagpenge efter de regler, der gælder for statens tjenestemænd. Satserne står altså ikke her, men i kommunens egne regler.\n- **Elever:** Elevforholdet er omfattet af Aftale om befordringsgodtgørelse for elever (28.01). Den aftale er ikke en del af dokumentet.\n- **Generelt:** Bilag C nævner Befordringsgodtgørelse og rejseforsikring (05.71) blandt de aftaler, der gælder efter deres indhold.\n\nSatsen kan derfor stå i kommunens egne regler, i aftale 05.71 eller, for elever, i aftale 28.01.",
+  "kilder": [
+   {
+    "citat": "1\nUdgifter ved tjenesterejser godtgøres efter de regler, der gælder ved ansættelsesmyndigheden.",
+    "side": 23
+   },
+   {
+    "citat": "2\nHvis ansættelsesmyndigheden ikke har fastsat regler for godtgørelse af udgifter ved tjenesterejser, ydes time/dagpenge efter de regler, der gælder for statens tjenestemænd.",
+    "side": 23
+   },
+   {
+    "citat": "2 Øvrige aftaler\nElevforholdet er desuden omfattet af følgende aftaler:\n   1.",
+    "side": 36
+   },
+   {
+    "citat": "Aftale om befordringsgodtgørelse for elever (28.01)\n\n       Bemærkning:\n        Elever er ikke omfattet af bestemmelser om interessetvister og gennemsnits-\n         løngaranti i Fællesaftale om lokal løndannelse.",
+    "side": 36
+   },
+   {
+    "citat": "1       Ansættelsesbreve (04.11)                 Ja          Nej         Ja1\n     2       Lønninger (04.30)                        Ja         Ja         Ja\n     3        Løngaranti for ansatte omfattet af opgave-    Ja         Ja         Ja\n            og strukturreformen (04.32) og Løngaranti\n                  for ansatte i jobcentre (04.33)\n     4        Beskæftigelsesanciennitet (04.40)          Ja         Ja          Nej\n     5         Midlertidig tjeneste i højere stilling (funktion)  Ja         Ja          Nej\n               (04.51)\n     6        Lønberegning/lønfradrag (04.38)            Ja          Nej        Ja\n     7       Åremålsansættelse (04.50)                Ja         Ja          Nej\n     8       Supplerende pension (23.10)               Nej         Nej         Nej\n     9       Opsamlingsordningen (26.01)               Nej         Nej         Nej\n     10       Gruppeliv (23.11)                        Ja          Nej        Ja\n     11       Tilrettelæggelse af arbejdstid (04.81)        Ja         Ja         Ja\n     12       Decentrale arbejdstidsaftaler (04.82)        Ja         Ja         Ja\n     13       Deltidsarbejde (04.83)                    Ja         Ja          Nej\n     14       Deltidsansattes adgang til højere tjenestetid  Ja         Ja          Nej\n               (04.85)\n     15      Tidsbegrænset ansættelse (04.84)           Ja2        Ja          Nej\n     16      Merarbejde for tjenestemænd uden højeste   Ja          Nej         Nej\n                 tjenestetid (21.52)\n     17       Konvertering af ulempetillæg (04.86)        Ja         Ja         Ja\n     18       Tele- og hjemmearbejde (04.87)            Ja         Ja         Ja\n     19       Ferie (05.12)                            Ja         Ja          Ja3\n     20        6. ferieuge m.m.",
+    "side": 62
+   }
+  ],
+  "tokens": {
+   "ind": 30,
+   "cache_skriv": 0,
+   "cache_laes": 88548,
+   "ud": 807
+  },
+  "kr": 0.11
+ },
+ {
+  "nr": 20,
+  "model": "claude-sonnet-5-5",
+  "id": "privat:coop:butiksoverenskomsten-2025-2028",
+  "spoergsmaal": "Hvad tjener en direktør i Coop?",
+  "status": 200,
+  "sekunder": 6.4,
+  "svar": "Det kan jeg ikke finde i dette dokument.\n\nDokumentet er Butiksoverenskomsten 2025-2028 mellem Dansk Erhverv Arbejdsgiver og HK HANDEL. Den indeholder ingen oplysninger om lønnen for en direktør i Coop eller i en anden virksomhed.\n\nOverenskomsten gælder heller ikke for den type stillinger. Funktionærer, der indtager ledende stillinger, eller hvis dispositionsret i udstrakt grad forpligter firmaet, eller hvis hverv, fordi det har en særlig fortrolig karakter, gør dem til arbejdsgivernes tillidsmænd, falder dog uden for overenskomstens område.\n\nOverenskomsten fastsætter kun mindstelønninger for andre grupper, fx faglærte, ufaglærte, butiksmedhjælpere og unge under 18 år. Lønnen for en direktør må derfor stå i en individuel ansættelseskontrakt eller i en anden aftale, som dette dokument ikke henviser til.\n\nJeg kan i stedet slå satser op for de grupper, som overenskomsten dækker, hvis det er relevant for dig.",
+  "kilder": [
+   {
+    "citat": "Funktionærer, der indtager ledende stillinger, eller hvis dispositionsret i\n    udstrakt grad forpligter firmaet, eller hvis hverv, fordi det har en særlig\n     fortrolig karakter, gør dem til arbejdsgivernes tillidsmænd, falder dog uden\n     for overenskomstens område.",
+    "side": 59
+   }
+  ],
+  "tokens": {
+   "ind": 21,
+   "cache_skriv": 0,
+   "cache_laes": 155411,
+   "ud": 434
+  },
+  "kr": 0.13
+ }
+]
