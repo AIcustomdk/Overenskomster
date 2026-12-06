@@ -384,6 +384,7 @@ class Lager:
     def læs(self, sti: str) -> bytes | None: ...
     def skriv(self, sti: str, data: bytes, indholdstype: str = "application/octet-stream") -> None: ...
     def beskrivelse(self) -> str: ...
+    def liste(self, præfiks: str) -> set[str]: ...
 
 
 class LokaltLager(Lager):
@@ -404,6 +405,12 @@ class LokaltLager(Lager):
 
     def beskrivelse(self) -> str:
         return str(self.rod)
+
+    def liste(self, præfiks: str) -> set[str]:
+        mappe = self.rod / præfiks
+        if not mappe.exists():
+            return set()
+        return {f.relative_to(self.rod).as_posix() for f in mappe.rglob("*") if f.is_file()}
 
 
 class AzureLager(Lager):
@@ -428,6 +435,9 @@ class AzureLager(Lager):
 
     def beskrivelse(self) -> str:
         return self.navn
+
+    def liste(self, præfiks: str) -> set[str]:
+        return {b.name for b in self.c.list_blobs(name_starts_with=præfiks)}
 
 
 # ---------------------------------------------------------------- arkiv

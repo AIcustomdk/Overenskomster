@@ -1,0 +1,5 @@
+azure-functions>=1.21
+anthropic>=2.17
+azure-identity>=1.17
+azure-storage-blob>=12.20
+azure-data-tables>=12.6

@@ -2,3 +2,4 @@ requests>=2.31
 beautifulsoup4>=4.12
 azure-storage-blob>=12.20
 azure-identity>=1.17
+pymupdf>=1.24
