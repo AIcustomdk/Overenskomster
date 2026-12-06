@@ -34,3 +34,8 @@ jobs:
           package: api
           sku: flexconsumption
           remote-build: true
+      - name: Tillad kald fra hjemmesidens domæner (CORS)
+        run: |
+          for o in https://overenskomstai.dk https://www.overenskomstai.dk https://overenskomster.aicustom.dk; do
+            az functionapp cors add -g rg-overenskomster -n func-overenskomster --allowed-origins "$o" --only-show-errors > /dev/null || true
+          done
