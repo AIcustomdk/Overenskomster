@@ -87,6 +87,9 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 .tab.mine b{color:#b8860b}
 .minebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 12px}
 .kdok{font-weight:600;color:var(--ink)}
+.forkl{display:flex;gap:10px;align-items:flex-start;background:#fff4e6;border:1px solid #f5c08a;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px;line-height:1.45;color:#5c2d0a}
+.forkl .tag{flex:none;margin:0}
+.tag.forlig{background:#fff4e6;color:#8a3b06;border:1px solid #f5c08a}
 .chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
 .find{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:20px;background:var(--tint)}
 .find h2{font-size:20px;margin:0 0 4px}
@@ -246,6 +249,13 @@ function nrSort(a, b){
   if (a.omraade === "Stat") return (b.runde+b.nummer).localeCompare(a.runde+a.nummer, "da");
   return (a.gruppe||"").localeCompare(b.gruppe||"", "da") || (a.nummer||"").localeCompare(b.nummer||"", "da", {numeric:true}) || a.titel.localeCompare(b.titel, "da");
 }
+const FORKL = "Du behøver ikke selv vælge forliget. Når du spørger AI i en overenskomst med det orange mærke, læser AI'en automatisk forliget med og fortæller, hvad der gælder nu, og hvad der stod før.";
+let forligIds = null;
+function erForlig(id){ if (!forligIds) forligIds = new Set(docs.flatMap(d => d.nyere || [])); return forligIds.has(id); }
+function forklaring(liste){
+  const r = liste.flatMap(d => (d.nyere || []).map(id => docs.find(x => x.id === id))).filter(Boolean).map(x => x.runde).filter(Boolean).sort().pop();
+  return r ? `<p class="forkl"><span class="tag ny">Ændret ved ${esc(r)}-forlig</span><span>${esc(FORKL)}</span></p>` : "";
+}
 function række(d){
   const privat = d.omraade === "Privat";
   const nr = privat ? esc(d.gruppe) : d.nummer ? esc(d.nummer) : "";
@@ -257,12 +267,13 @@ function række(d){
   const nyeDocs = (d.nyere || []).map(id => docs.find(x => x.id === id)).filter(Boolean);
   const nyRunde = nyeDocs.map(x => x.runde).filter(Boolean).sort().pop() || "nyere";
   const nyere = nyeDocs.length ? ` · <button type="button" class="tag ny" data-ask="${esc(d.id)}" title="${esc("Ændret ved: " + nyeDocs.map(x => x.titel).join("; ") + ". AI'en læser automatisk forliget med, når du spørger.")}">Ændret ved ${esc(nyRunde)}-forlig</button>` : "";
+  const flg = erForlig(d.id) ? ` · <span class="tag forlig" title="Dette forlig læses automatisk med, når du spørger AI i de overenskomster, det ændrer.">Forlig: læses automatisk med</span>` : "";
   const erst = d.erstatter && d.erstatter.length ? ` · erstatter ${d.erstatter.map(esc).join(", ")}` : "";
   const side = d.side ? `<a href="${esc(d.side)}" rel="noopener">Kildeside</a>` : "";
   const afl = d.afloest_af && d.afloest_af.length ? ` · <span class="fejl">afløst af ${d.afloest_af.map(esc).join(", ")}</span>` : "";
   const spørg = (aiOk && d.tekst ? `<button class="ask" type="button" data-ask="${esc(d.id)}">Spørg AI</button>` : "")
     + `<button class="stj" type="button" data-mine="${esc(d.id)}" aria-pressed="${mine.includes(d.id)}" title="${mine.includes(d.id) ? "Fjern fra Mine overenskomster" : "Læg i Mine overenskomster"}" aria-label="Mine overenskomster">${mine.includes(d.id) ? "★" : "☆"}</button>`;
-  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}${afl}${nyere}</div></div><div class="lnk">${spørg}${d.pdf ? `<a href="${esc(d.pdf)}" rel="noopener">PDF</a>` : ""}${side}</div></li>`;
+  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}${afl}${nyere}${flg}</div></div><div class="lnk">${spørg}${d.pdf ? `<a href="${esc(d.pdf)}" rel="noopener">PDF</a>` : ""}${side}</div></li>`;
 }
 function filtrer(){
   const q = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -279,7 +290,8 @@ function tegn(){
   if (valgt === "Mine") { tegnMine(); try { localStorage.setItem("ok-filter", JSON.stringify({omr: valgt})); } catch(e) {} return; }
   $("n").textContent = `${fmt(hits.length)} af ${fmt(docs.length)} dokumenter`;
   const vis = OMR.filter(o => !valgt || o.k === valgt);
-  $("res").innerHTML = vis.map(o => {
+  const synlige = vis.flatMap(o => pr[o.k]);
+  $("res").innerHTML = forklaring(synlige) + vis.map(o => {
     const liste = pr[o.k].sort(nrSort);
     const alle = åbne.has(o.k) || liste.length <= VIS + 5;
     const del = alle ? liste : liste.slice(0, VIS);
@@ -307,7 +319,8 @@ function tegnMineKnap(){ const h = $("hintmine"); if (h) h.innerHTML = spørgMin
 function tegnMine(){
   const liste = mineDocs();
   $("res").innerHTML = `<section class="omr"><h2>Mine overenskomster<small>${fmt(liste.length)} valgt</small></h2>
-    <p class="note">Dine valg gemmes kun i denne browser. Tryk på ★ for at fjerne en. Du kan spørge AI i op til ${MAKS_MINE} på én gang.</p>
+    <p class="note">Dine valg gemmes kun i denne browser. Tryk på ★ for at fjerne en. Du kan spørge AI i op til ${MAKS_MINE} på én gang. Nyere forlig læses automatisk med og tæller ikke med i de ${MAKS_MINE}, så du skal ikke selv lægge dem her.</p>
+    ${forklaring(liste)}
     <div class="minebar">${spørgMineKnap()}</div>
     ${liste.length ? `<ul class="list">${liste.map(række).join("")}</ul>` : `<p class="empty">Du har ikke valgt nogen endnu. Tryk på ☆ ved en overenskomst for at lægge den her.</p>`}</section>`;
 }
