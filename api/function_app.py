@@ -13,6 +13,8 @@ Indstillinger (Application settings):
   GRATIS_PR_DAG           standard 2
   LOFT_PR_DAG             standard 500 (alle brugere tilsammen)
   HASH_SALT               tilfældig tekst; bruges til at gøre IP-adresser uigenkendelige
+  TEST_NOEGLE             sættes kun midlertidigt af test-workflowet: kald med headeren
+                          X-Test-Noegle springer brugerloftet over og må vælge model
 """
 from __future__ import annotations
 
@@ -41,6 +43,7 @@ FIND_MODEL = os.environ.get("FIND_MODEL", "claude-haiku-5-5")
 GRATIS_PR_DAG = int(os.environ.get("GRATIS_PR_DAG", "2"))
 FIND_PR_DAG = int(os.environ.get("FIND_PR_DAG", "10"))
 LOFT_PR_DAG = int(os.environ.get("LOFT_PR_DAG", "500"))
+TEST_MODELLER = {"claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"}
 MAKS_SPØRGSMÅL = 1000          # tegn
 MAKS_TIDLIGERE = 3              # opfølgende spørgsmål i samme samtale
 MAKS_DOKUMENT = 800_000         # tegn (ca. 200.000 tokens)
@@ -182,6 +185,12 @@ def _giv_tilbage(række: str, felt: str) -> None:
         log.exception("Kunne ikke give optælling tilbage")
 
 
+def _er_test(req: func.HttpRequest) -> bool:
+    import hmac
+    nøgle = os.environ.get("TEST_NOEGLE", "")
+    return len(nøgle) >= 32 and hmac.compare_digest(req.headers.get("X-Test-Noegle", ""), nøgle)
+
+
 def _json_ind(req: func.HttpRequest) -> dict:
     try:
         d = req.get_json()
@@ -236,10 +245,12 @@ def spoerg(req: func.HttpRequest) -> func.HttpResponse:
     if tekst.get("tegn", 0) > MAKS_DOKUMENT:
         return _fejl("Dokumentet er for stort til at spørge i endnu.", 422)
 
-    bruger = _bruger(req)
+    test = _er_test(req)
+    model = ind.get("model") if test and ind.get("model") in TEST_MODELLER else MODEL
+    bruger = "_test" if test else _bruger(req)
     if _tæl("_i_alt", "spoerg", LOFT_PR_DAG) is None:
         return _fejl("Der er stillet mange spørgsmål i dag. Prøv igen i morgen.", 429)
-    tilbage = _tæl(bruger, "spoerg", GRATIS_PR_DAG)
+    tilbage = _tæl(bruger, "spoerg", 10_000 if test else GRATIS_PR_DAG)
     if tilbage is None:
         _giv_tilbage("_i_alt", "spoerg")
         return _fejl(f"Du har brugt dine {GRATIS_PR_DAG} gratis spørgsmål i dag. Prøv igen i morgen.", 429)
@@ -254,7 +265,7 @@ def spoerg(req: func.HttpRequest) -> func.HttpResponse:
     beskeder.append({"role": "user", "content": ([] if tidligere else [blok]) + [{"type": "text", "text": spm}]})
 
     try:
-        r = _claude.messages.create(model=MODEL, max_tokens=4000, system=SYSTEM, messages=beskeder)
+        r = _claude.messages.create(model=model, max_tokens=4000, system=SYSTEM, messages=beskeder)
     except anthropic.APIError:
         log.exception("Claude-kald fejlede")
         _giv_tilbage(bruger, "spoerg")
@@ -284,8 +295,12 @@ def spoerg(req: func.HttpRequest) -> func.HttpResponse:
     except Exception:
         log.exception("Kunne ikke gemme spørgsmål")
 
+    if test:
+        tilbage = GRATIS_PR_DAG
     return _svar({
-        "svar_id": svar_id, "dele": dele, "tilbage": tilbage,
+        "svar_id": svar_id, "dele": dele, "tilbage": tilbage, "model": r.model,
+        "tokens": {"ind": r.usage.input_tokens, "cache_skriv": r.usage.cache_creation_input_tokens or 0,
+                   "cache_laes": r.usage.cache_read_input_tokens or 0, "ud": r.usage.output_tokens},
         "dokument": {"id": nøgle, "titel": meta.get("titel"), "pdf": meta.get("pdf"),
                      "gaeldende": meta.get("gaeldende", True), "afloest_af": meta.get("afloest_af", [])},
     })

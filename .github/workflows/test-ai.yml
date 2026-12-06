@@ -1,0 +1,58 @@
+name: Test AI-svar
+
+on:
+  workflow_dispatch:
+    inputs:
+      modeller:
+        description: "Modeller adskilt af mellemrum"
+        default: "claude-haiku-5-5 claude-sonnet-5-5"
+
+permissions:
+  id-token: write
+  contents: write   # gemmer resultaterne på grenen 'testresultater'
+
+concurrency:
+  group: test-ai
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - uses: azure/login@v2
+        with:
+          client-id: e0f1fc76-43a0-41ce-a008-64bb0ecd758b
+          tenant-id: db6a2304-951f-4fb8-84fc-5279cf6ba822
+          subscription-id: eaee7af3-303b-49dd-aeef-ed870cf5ec99
+      - name: Midlertidig testnøgle i API'et
+        id: noegle
+        run: |
+          N=$(openssl rand -hex 24)
+          echo "::add-mask::$N"
+          echo "n=$N" >> "$GITHUB_OUTPUT"
+          az functionapp config appsettings set -g rg-overenskomster -n func-overenskomster --settings "TEST_NOEGLE=$N" --only-show-errors > /dev/null
+          sleep 60   # appen genstarter med den nye indstilling
+      - name: Kør testspørgsmål
+        env:
+          TEST_NOEGLE: ${{ steps.noegle.outputs.n }}
+        run: python tests/koer_test.py --modeller ${{ inputs.modeller }} --ud /tmp/res
+      - name: Fjern testnøglen igen
+        if: always()
+        run: az functionapp config appsettings delete -g rg-overenskomster -n func-overenskomster --setting-names TEST_NOEGLE --only-show-errors > /dev/null
+      - name: Gem resultater på grenen 'testresultater'
+        if: always()
+        run: |
+          cd /tmp/res
+          cat oversigt.md >> "$GITHUB_STEP_SUMMARY" || true
+          git init -q -b testresultater
+          git config user.name "test-ai"
+          git config user.email "actions@users.noreply.github.com"
+          git add .
+          git commit -q -m "Testresultater $(date -u +%F)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" testresultater
