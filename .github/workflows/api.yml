@@ -41,3 +41,7 @@ jobs:
           for o in https://overenskomstai.dk https://www.overenskomstai.dk https://overenskomster.aicustom.dk https://witty-island-09a9b9c0f.6.azurestaticapps.net; do
             az functionapp cors add -g rg-overenskomster -n func-overenskomster --allowed-origins "$o" --only-show-errors > /dev/null || true
           done
+      - name: Loft pr. bruger (testperiode, sæt GRATIS til 2 og FIND til 10 ved lancering)
+        run: |
+          az functionapp config appsettings set -g rg-overenskomster -n func-overenskomster --only-show-errors \
+            --settings GRATIS_PR_DAG=1000 FIND_PR_DAG=1000 LOFT_PR_DAG=500 > /dev/null
