@@ -71,6 +71,12 @@ aside h2{font-size:22px;margin-top:28px}
 .ch li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .ch .when{color:var(--mute);font-size:13px;white-space:nowrap}
 .empty{padding:24px 0;color:var(--mute)}
+.ansvar{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.ansvar summary{cursor:pointer;list-style:none}
+.ansvar summary::-webkit-details-marker{display:none}
+.ansvar .mere{color:var(--blue);text-decoration:underline;white-space:nowrap}
+.ansvar[open] .mere{display:none}
+.ansvar p{max-width:80ch;margin:8px 0 0}
 footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--mute)}
 #status{padding:40px 0;color:var(--mute)}
 .ask{font:inherit;font-size:14px;min-height:32px;padding:2px 10px;border:1px solid var(--blue);border-radius:99px;background:transparent;color:var(--blue);cursor:pointer}
@@ -208,6 +214,12 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
 
 <footer><div class="wrap">
   Kilder: <a href="https://www.kl.dk/arbejdsgiver/overenskomster-og-aftaler">KL</a>, <a href="https://cirkulaere.medst.dk/">Medarbejder- og Kompetencestyrelsen</a> og arbejdsmarkedets parter. Dokumenterne tilhører kilderne; siden viser en oversigt og linker til deres PDF'er. Tjek altid den gældende tekst hos kilden. <span id="opd"></span><br>Spørgsmål eller rettelser: <a href="mailto:kontakt@aicustom.dk">kontakt@aicustom.dk</a>. Siden er lavet af <a href="https://aicustom.dk">AIcustom</a>.
+  <details class="ansvar" id="ansvar">
+    <summary><b>Ansvarsfraskrivelse.</b> Overenskomstai.dk er et opslagsværktøj, ikke juridisk rådgivning. Tjek altid svaret i den gældende overenskomst hos kilden, før du handler på det. AIcustom hæfter ikke for tab som følge af brug af siden. <span class="mere">Læs hele ansvarsfraskrivelsen</span></summary>
+    <p>Overenskomstai.dk samler offentligt tilgængelige overenskomster, aftaler og cirkulærer og giver mulighed for at stille spørgsmål til dem med kunstig intelligens (AI). Indholdet er alene til orientering og er ikke juridisk, faglig eller lønmæssig rådgivning. Dokumenterne tilhører de oprindelige udgivere, og den gældende tekst er altid den, der findes hos kilden.</p>
+    <p>Vi kan ikke garantere, at oversigten er fuldstændig eller opdateret, at et dokument er det, der gælder for en bestemt ansættelse, eller at AI'ens svar er korrekte og fuldstændige. Lokalaftaler, virksomhedsoverenskomster og den enkelte ansættelseskontrakt kan give andre regler. Brugeren er selv ansvarlig for at kontrollere oplysningerne, før de anvendes.</p>
+    <p>AIcustom er ikke ansvarlig for direkte eller indirekte tab, der opstår ved brug af siden eller ved at handle på dens indhold, medmindre andet følger af ufravigelig lovgivning. Har du brug for rådgivning, så kontakt din arbejdsgiverforening, dit fagforbund eller en advokat.</p>
+  </details>
 </div></footer>
 <script>
 {
