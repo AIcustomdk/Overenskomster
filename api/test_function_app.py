@@ -64,7 +64,7 @@ class FalskClaude:
         start = data.index("Der ydes")
         cit = NS(type="char_location", cited_text="Der ydes et tillæg på 1.234 kr. pr. måned.", start_char_index=start)
         return NS(stop_reason="end_turn", model=kw["model"],
-                  usage=NS(input_tokens=100, cache_read_input_tokens=0, output_tokens=20),
+                  usage=NS(input_tokens=100, cache_read_input_tokens=0, cache_creation_input_tokens=0, output_tokens=20),
                   content=[NS(type="thinking"), NS(type="text", text="Tillægget er 1.234 kr. om måneden.", citations=[cit])])
 
 
@@ -119,3 +119,18 @@ def test_sidetal():
     assert fa._side([0, 50, 120], 0) == 1
     assert fa._side([0, 50, 120], 50) == 2
     assert fa._side([0, 50, 120], 500) == 3
+
+
+def test_testnoegle_springer_loft_over_og_vaelger_model(monkeypatch):
+    monkeypatch.setenv("TEST_NOEGLE", "x" * 40)
+    req = lambda: func.HttpRequest("POST", "/api/x", headers={"X-Test-Noegle": "x" * 40},
+                                   body=json.dumps({"id": "kl:66.01", "spoergsmaal": "Hej?", "model": "claude-sonnet-5-5"}).encode())
+    for _ in range(4):
+        assert fa.spoerg.build().get_user_function()(req()).status_code == 200
+    assert fa._claude.kald[-1]["model"] == "claude-sonnet-5-5"
+
+
+def test_forkert_testnoegle_giver_ingen_fordele(monkeypatch):
+    monkeypatch.setenv("TEST_NOEGLE", "x" * 40)
+    s, _ = kald(fa.spoerg, {"id": "kl:66.01", "spoergsmaal": "Hej?", "model": "claude-opus-5-5"})
+    assert s == 200 and fa._claude.kald[-1]["model"] == fa.MODEL

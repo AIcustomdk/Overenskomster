@@ -1,13 +1,14 @@
-# Opretter spørge-API'et i Azure (køres én gang på Hannes pc i PowerShell).
-# Kræver: Azure CLI 2.60+ og 'az login' med abonnementet AIcustom.
-# Kør fra mappen med repoet:  powershell -ExecutionPolicy Bypass -File infra\opret_api.ps1
+# Kun ASCII-tegn: Windows PowerShell 5.1 laeser filer uden BOM forkert.
+# Opretter spoerge-API'et i Azure (koeres en gang paa Hannes pc i PowerShell).
+# Kraever: Azure CLI 2.60+ og 'az login' med abonnementet AIcustom.
+# Koer fra mappen med repoet:  powershell -ExecutionPolicy Bypass -File infra\opret_api.ps1
 #
-# Hvad scriptet gør:
+# Hvad scriptet goer:
 #  1. Opretter function-appen func-overenskomster (Flex Consumption, Sweden Central) i rg-overenskomster.
-#  2. Giver appen lov til at læse PDF-tekster og føre tællere i lageret stoverenskomster (uden nøgler).
+#  2. Giver appen lov til at laese PDF-tekster og foere taellere i lageret stoverenskomster (uden noegler).
 #  3. Giver GitHub (app-identiteten overenskomster-github) lov til at udrulle ny kode til appen.
-#  4. Beder om Claude-API-nøglen (vises ikke på skærmen) og gemmer den som indstilling i appen.
-#  5. Tillader kald fra overenskomster.aicustom.dk og forhåndsvisningen på claude.ai.
+#  4. Beder om Claude-API-noeglen (vises ikke paa skaermen) og gemmer den som indstilling i appen.
+#  5. Tillader kald fra overenskomster.aicustom.dk og forhaandsvisningen paa claude.ai.
 
 $ErrorActionPreference = "Stop"
 $rg       = "rg-overenskomster"
@@ -42,8 +43,8 @@ $appId = az functionapp show --resource-group $rg --name $app --query id -o tsv
 az role assignment create --assignee $github --role "Website Contributor" --scope $appId --only-show-errors | Out-Null
 
 Write-Host "4/5 Indstillinger ..."
-$nøgle = Read-Host "Indsæt Claude-API-nøglen (starter med sk-ant-)" -AsSecureString
-$klar  = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($nøgle))
+$noegle = Read-Host "Indsaet Claude-API-noeglen (starter med sk-ant-)" -AsSecureString
+$klar  = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($noegle))
 $salt  = [Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Maximum 256 }) -as [byte[]])
 az functionapp config appsettings set --resource-group $rg --name $app --only-show-errors --settings `
   "ANTHROPIC_API_KEY=$klar" "LAGER_URL=https://$lager.blob.core.windows.net" `
@@ -56,4 +57,4 @@ foreach ($o in @("https://overenskomster.aicustom.dk", "https://www.claudeuserco
 }
 
 Write-Host ""
-Write-Host "Færdig. API'et svarer på https://$app.azurewebsites.net/api/status, når GitHub har udrullet koden."
+Write-Host "Faerdig. API'et svarer paa https://$app.azurewebsites.net/api/status, naar GitHub har udrullet koden."
