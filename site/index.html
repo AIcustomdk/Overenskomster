@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overenskomster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: an opslagsværk for HR, tillidsfolk og rådgivere, roligt og præcist
+   IDEA et trykt register over gældende overenskomster: faneblade pr. område, nummer i margenen
+   PICTURE selve registret: søgefelt og liste lige under titlen, tal pr. område som faneblade
+   COLOUR hvid, blæk #14110f, ultramarin #1d2bd8 til links og valgt, kølig grå til hjælpetekst; nat #0d0e18
+   TYPE Spectral 600 til titler + Inter til tekst
+   LAYOUT titel og tal øverst, søgning og filtre i én række, så registret i fuld bredde; på mobil stablet */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d6170,#a3a6b8);--line:light-dark(#e3e4ea,#262838);--blue:light-dark(#1d2bd8,#8f99ff);--tint:light-dark(#eef0ff,#171a33);--warn:light-dark(#9a3b00,#ffb37a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;font-size:14px;color:var(--mute)}
+.top a{color:var(--ink);font-weight:600;text-decoration:none}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;padding-block:clamp(20px,3vw,40px)}
+h1{font:600 clamp(34px,5vw,52px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lead{margin:0;color:var(--mute);max-width:60ch}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tab{appearance:none;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);padding:12px 10px;text-align:left;cursor:pointer;font:inherit;min-height:44px}
+.tab:last-child{border-right:0}
+.tab b{display:block;font:600 clamp(22px,3vw,30px)/1.1 Spectral,Georgia,serif;font-variant-numeric:tabular-nums}
+.tab span{font-size:13px;color:var(--mute)}
+.tab[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 -3px 0 var(--blue)}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;padding-block:12px;align-items:center}
+.ctl input,.ctl select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;background:var(--bg);color:var(--ink)}
+#q{flex:1 1 280px}
+.ctl .n{font-size:14px;color:var(--mute);margin-left:auto;white-space:nowrap}
+main{padding-block:8px 48px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:start}
+section.omr{margin-top:28px}
+h2{font:600 28px/1.1 Spectral,Georgia,serif;margin:0 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font:400 14px Inter,sans-serif;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin:0 0 10px;max-width:70ch}
+h3{font-size:14px;font-weight:600;margin:18px 0 4px;color:var(--mute)}
+ul.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.nr{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.nr span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.ti{overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;padding:0 7px;border-radius:99px;background:var(--tint);color:var(--ink);margin-right:6px}
+.tag.gone{background:transparent;color:var(--warn);border:1px solid currentColor}
+.lnk{display:flex;gap:12px;font-size:14px;white-space:nowrap}
+.more{margin-top:10px;font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--blue);cursor:pointer}
+aside{position:sticky;top:84px;border-left:1px solid var(--line);padding-left:24px}
+aside h2{font-size:22px;margin-top:28px}
+.ch{list-style:none;margin:0;padding:0}
+.ch li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ch .when{color:var(--mute);font-size:13px;white-space:nowrap}
+.empty{padding:24px 0;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--mute)}
+#status{padding:40px 0;color:var(--mute)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}aside{position:static;border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:24px}}
+@media(max-width:700px){.head{grid-template-columns:minmax(0,1fr);gap:18px}.row{grid-template-columns:minmax(0,1fr)}.nr span{display:inline;margin-left:8px}.bar{position:static}}
+@media(max-width:420px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tab:nth-child(2){border-right:0}.tab:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top"><a href="https://aicustom.dk">AIcustom</a><span>Prøveversion</span></div>
+  <div class="wrap head">
+    <div>
+      <h1>Overenskomster samlet ét sted</h1>
+      <p class="lead" id="lead">Private og offentlige overenskomster, aftaler og cirkulærer med link til den officielle PDF. Opdateres hver nat.</p>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Område"></div>
+  </div>
+</header>
+<div class="bar"><div class="wrap ctl">
+  <input id="q" type="search" placeholder="Søg på titel, nummer eller fagområde" aria-label="Søg">
+  <select id="type" aria-label="Type"><option value="">Alle typer</option></select>
+  <select id="runde" aria-label="Overenskomstrunde"><option value="">Alle år og runder</option></select>
+  <span class="n" id="n"></span>
+</div></div>
+<main class="wrap">
+  <div id="status">Henter oversigten …</div>
+  <div class="grid" id="grid" hidden>
+    <div id="res"></div>
+    <aside>
+      <h2>Seneste ændringer</h2>
+      <p class="note">Nye og ændrede dokumenter, efter at arkivet blev oprettet.</p>
+      <ul class="ch" id="ch"></ul>
+    </aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  Kilder: <a href="https://www.kl.dk/arbejdsgiver/overenskomster-og-aftaler">KL</a>, <a href="https://cirkulaere.medst.dk/">Medarbejder- og Kompetencestyrelsen</a> og arbejdsmarkedets parter. Dokumenterne tilhører kilderne; siden viser en oversigt og linker til deres PDF'er. Tjek altid den gældende tekst hos kilden. <span id="opd"></span>
+</div></footer>
+<script>
+{
+const OMR = [
+  {k:"Privat", note:"Overenskomster fra arbejdsmarkedets parter. Flere kommer til, efterhånden som organisationerne giver lov."},
+  {k:"Kommune", note:"Overenskomster og aftaler fra KL, ordnet efter fagområde."},
+  {k:"Region", note:"Regionernes overenskomster ligger på OK-portalen og bliver tilføjet her snart.", link:"https://www.okportal.dk"},
+  {k:"Stat", note:"Cirkulærer fra Medarbejder- og Kompetencestyrelsen fra 2009 og frem, nyeste først."}
+];
+const VIS = 25;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => n.toLocaleString("da-DK");
+const dato = s => { if(!s) return ""; const [y,m,d] = s.slice(0,10).split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("da-DK",{day:"numeric",month:"short",year:"numeric"}); };
+const $ = id => document.getElementById(id);
+let docs = [], valgt = "", åbne = new Set();
+try { const g = JSON.parse(localStorage.getItem("ok-filter")||"{}"); valgt = g.omr||""; } catch(e) {}
+
+function nrSort(a, b){
+  if (a.omraade === "Stat") return (b.runde+b.nummer).localeCompare(a.runde+a.nummer, "da");
+  return (a.gruppe||"").localeCompare(b.gruppe||"", "da") || (a.nummer||"").localeCompare(b.nummer||"", "da", {numeric:true}) || a.titel.localeCompare(b.titel, "da");
+}
+function række(d){
+  const nr = d.nummer ? esc(d.nummer) : "";
+  const runde = d.runde ? (d.nummer ? `<span>${esc(d.runde)}</span>` : `<span style="display:inline;margin:0">${esc(d.runde)}</span>`) : "";
+  const tags = `<span class="tag">${esc(d.type)}</span>` + (d.forsvundet ? `<span class="tag gone">Fjernet hos kilden ${esc(dato(d.forsvundet))}</span>` : "");
+  const erst = d.erstatter && d.erstatter.length ? ` · erstatter ${d.erstatter.map(esc).join(", ")}` : "";
+  const side = d.side ? `<a href="${esc(d.side)}" rel="noopener">Kildeside</a>` : "";
+  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${esc(d.kilde)}${erst}</div></div><div class="lnk"><a href="${esc(d.pdf)}" rel="noopener">PDF</a>${side}</div></li>`;
+}
+function filtrer(){
+  const q = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const t = $("type").value, r = $("runde").value;
+  return docs.filter(d => (!t || d.type === t) && (!r || d.runde === r) &&
+    q.every(w => (d.titel+" "+d.nummer+" "+d.gruppe+" "+d.kilde).toLowerCase().includes(w)));
+}
+function tegn(){
+  const hits = filtrer();
+  const pr = Object.fromEntries(OMR.map(o => [o.k, hits.filter(d => d.omraade === o.k)]));
+  $("tabs").innerHTML = OMR.map(o => `<button class="tab" type="button" data-k="${o.k}" aria-pressed="${valgt===o.k}"><b>${fmt(pr[o.k].length)}</b><span>${o.k}</span></button>`).join("");
+  $("n").textContent = `${fmt(hits.length)} af ${fmt(docs.length)} dokumenter`;
+  const vis = OMR.filter(o => !valgt || o.k === valgt);
+  $("res").innerHTML = vis.map(o => {
+    const liste = pr[o.k].sort(nrSort);
+    const alle = åbne.has(o.k) || liste.length <= VIS + 5;
+    const del = alle ? liste : liste.slice(0, VIS);
+    let html = "", gr = null;
+    for (const d of del) {
+      if (o.k === "Kommune" && d.gruppe !== gr) { if (gr !== null) html += "</ul>"; gr = d.gruppe; html += `<h3>${esc(gr || "Øvrige")}</h3><ul class="list">`; }
+      else if (gr === null && o.k !== "Kommune" && !html) html += `<ul class="list">`;
+      html += række(d);
+    }
+    if (html) html += "</ul>";
+    const link = o.link ? ` <a href="${o.link}" rel="noopener">Gå til OK-portalen</a>` : "";
+    const tom = liste.length ? "" : `<p class="empty">${docs.some(d=>d.omraade===o.k) ? "Ingen dokumenter passer til søgningen." : "Ingen dokumenter endnu."}</p>`;
+    const mere = alle ? "" : `<button class="more" type="button" data-more="${o.k}">Vis alle ${fmt(liste.length)}</button>`;
+    return `<section class="omr" id="${o.k.toLowerCase()}"><h2>${o.k}<small>${fmt(liste.length)} dokumenter</small></h2><p class="note">${esc(o.note)}${link}</p>${html}${tom}${mere}</section>`;
+  }).join("");
+  try { localStorage.setItem("ok-filter", JSON.stringify({omr: valgt})); } catch(e) {}
+}
+function ændringer(ch){
+  const første = ch.length ? ch.map(c => c.tid.slice(0,10)).sort()[0] : "";
+  const vis = ch.filter(c => !(c.haendelse === "Ny" && c.tid.slice(0,10) === første)).slice(0, 40);
+  $("ch").innerHTML = vis.length ? vis.map(c => `<li><span class="when">${esc(dato(c.tid))} · ${esc(c.haendelse)} · ${esc(c.omraade)}</span><br>${c.pdf ? `<a href="${esc(c.pdf)}" rel="noopener">${esc(c.titel)}</a>` : esc(c.titel)}</li>`).join("")
+    : `<li class="empty">Ingen ændringer endnu. Når en kilde lægger en ny eller ændret version ud, står den her dagen efter.</li>`;
+}
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; valgt = valgt === b.dataset.k ? "" : b.dataset.k; tegn(); });
+$("res").addEventListener("click", e => { const b = e.target.closest("[data-more]"); if (!b) return; åbne.add(b.dataset.more); tegn(); });
+let timer; $("q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(tegn, 120); });
+$("type").addEventListener("change", tegn); $("runde").addEventListener("change", tegn);
+
+fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  docs = data.dokumenter;
+  const typer = [...new Set(docs.map(d => d.type))].sort((a,b)=>a.localeCompare(b,"da"));
+  $("type").insertAdjacentHTML("beforeend", typer.map(t => `<option>${esc(t)}</option>`).join(""));
+  const runder = [...new Set(docs.map(d => d.runde).filter(Boolean))].sort().reverse();
+  $("runde").insertAdjacentHTML("beforeend", runder.map(t => `<option>${esc(t)}</option>`).join(""));
+  $("opd").textContent = `Senest opdateret ${dato(data.opdateret)}.`;
+  $("status").hidden = true; $("grid").hidden = false;
+  tegn(); ændringer(data.aendringer || []);
+}).catch(() => { $("status").textContent = "Oversigten kunne ikke hentes. Prøv igen om lidt."; });
+}
+</script>
+</body>
+</html>
