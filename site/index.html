@@ -116,7 +116,9 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
 .vurd{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
 .vurd button{font:inherit;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);min-height:36px;min-width:44px;cursor:pointer}
 .vurd button[aria-pressed=true]{background:var(--tint);border-color:var(--blue)}
-#askf textarea{width:100%;font:inherit;min-height:84px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.aimaerke{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--blue)}
+.aib{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:4px 7px;border-radius:6px;background:var(--blue);color:light-dark(#fff,#0d0e18)}
+#askf textarea{width:100%;font:inherit;min-height:220px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
 .af{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .ai{font-size:13px;color:var(--mute);margin:12px 0 0}
 .fejl{color:var(--warn)}
@@ -160,6 +162,7 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
 </div>
 <aside class="hoejre" id="hoejre" aria-label="Spørg AI" hidden>
   <section class="find" id="find">
+    <p class="aimaerke"><span class="aib">AI</span> Spørg AI</p>
     <h2>Find din overenskomst</h2>
     <p class="note">Skriv stilling og arbejdsplads, fx "SOSU-assistent i en kommune" eller "tømrer i et privat firma". AI'en foreslår op til tre overenskomster.</p>
     <form id="findf"><input id="findq" maxlength="500" placeholder="Stilling og arbejdsplads" aria-label="Stilling og arbejdsplads" required><button class="mik" type="button" data-mik="findq" aria-pressed="false" aria-label="Tal i stedet for at skrive" title="Tal i stedet for at skrive" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn" id="findb">Find</button></form>
@@ -167,11 +170,12 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
     <p class="ai">Svaret er lavet af AI og kan være forkert. Hvilken overenskomst der gælder, afhænger af arbejdsgiveren og dens medlemskab af en arbejdsgiverforening. Skriv ikke navne eller CPR-numre.</p>
   </section>
   <section class="hint" id="hint">
+    <p class="aimaerke"><span class="aib">AI</span> Spørg AI</p>
     <h2>Spørg i en overenskomst</h2>
     <p class="note">Tryk på <b>Spørg AI</b> ved en overenskomst i listen til venstre. Så kan du stille spørgsmål til den her, med citater og sidetal fra dokumentet.</p>
   </section>
     <section class="aip" id="aip" hidden aria-labelledby="dlgt">
-      <div class="dh"><div><h2 id="dlgt"></h2><div class="meta" id="dlgm"></div></div><button class="luk" type="button" id="luk" aria-label="Luk">×</button></div>
+      <div class="dh"><div><p class="aimaerke"><span class="aib">AI</span> Spørg AI i denne overenskomst</p><h2 id="dlgt"></h2><div class="meta" id="dlgm"></div></div><button class="luk" type="button" id="luk" aria-label="Luk">×</button></div>
       <div class="db">
         <div id="dlgadv"></div>
         <div id="samtale" aria-live="polite"></div>
