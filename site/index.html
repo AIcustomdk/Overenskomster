@@ -21,8 +21,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 a{color:var(--blue)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 header{border-bottom:1px solid var(--line)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;font-size:14px;color:var(--mute)}
-.top a{color:var(--ink);font-weight:600;text-decoration:none}
+.brand{background:#101013;color:#e9e4d8}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;padding-block:10px;font-size:14px}
+.top img{display:block;height:36px;width:auto}
+.top a{color:#e2c28a}
+.top .pv{color:#a9a393;margin-right:12px}
 .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;padding-block:clamp(20px,3vw,40px)}
 h1{font:600 clamp(34px,5vw,52px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
 .lead{margin:0;color:var(--mute);max-width:60ch}
@@ -40,6 +43,8 @@ h1{font:600 clamp(34px,5vw,52px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02
 .ctl .n{font-size:14px;color:var(--mute);margin-left:auto;white-space:nowrap}
 main{padding-block:8px 48px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:start}
+.split:not(.uden-ai) .grid{grid-template-columns:minmax(0,1fr)}
+.split:not(.uden-ai) #aendr{position:static;border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:32px}
 section.omr{margin-top:28px}
 h2{font:600 28px/1.1 Spectral,Georgia,serif;margin:0 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 h2 small{font:400 14px Inter,sans-serif;color:var(--mute)}
@@ -56,7 +61,7 @@ ul.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .opd{white-space:nowrap}
 .lnk{display:flex;gap:12px;font-size:14px;white-space:nowrap}
 .more{margin-top:10px;font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--blue);cursor:pointer}
-aside{position:sticky;top:84px;border-left:1px solid var(--line);padding-left:24px}
+#aendr{position:sticky;top:84px;border-left:1px solid var(--line);padding-left:24px}
 aside h2{font-size:22px;margin-top:28px}
 .ch{list-style:none;margin:0;padding:0}
 .ch li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -64,14 +69,71 @@ aside h2{font-size:22px;margin-top:28px}
 .empty{padding:24px 0;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--mute)}
 #status{padding:40px 0;color:var(--mute)}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}aside{position:static;border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:24px}}
+.ask{font:inherit;font-size:14px;min-height:32px;padding:2px 10px;border:1px solid var(--blue);border-radius:99px;background:transparent;color:var(--blue);cursor:pointer}
+.ask:hover{background:var(--tint)}
+.chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
+.find{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:20px;background:var(--tint)}
+.find h2{font-size:20px;margin:0 0 4px}
+.find form{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.find input{flex:1 1 280px;font:inherit;min-height:44px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;background:var(--bg);color:var(--ink)}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:var(--blue);color:light-dark(#fff,#0d0e18);cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:wait}
+.forslag{list-style:none;margin:10px 0 0;padding:0}
+.forslag li{padding:10px 0;border-top:1px solid var(--line)}
+body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3vw,16px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.split.uden-ai{grid-template-columns:minmax(0,1fr)}
+.split .wrap{max-width:none;margin:0;padding-inline:max(3vw,16px) 28px}
+.split.uden-ai .wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.split .head{grid-template-columns:minmax(0,1fr);gap:18px}
+.hoejre{position:sticky;top:0;height:100vh;overflow-y:auto;border-left:1px solid var(--line);background:color-mix(in srgb,var(--tint) 55%,var(--bg));padding:20px max(2vw,16px) 24px;display:flex;flex-direction:column;gap:16px}
+.hoejre[hidden]{display:none}
+.hoejre .find{margin:0;background:var(--bg)}
+.hint{border:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:10px;padding:14px 16px}
+.hint h2{font-size:20px;margin:0 0 4px}.hint .note{margin:0}
+.aip{display:flex;flex-direction:column;flex:1 0 auto;min-height:420px;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.aip[hidden]{display:none}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:start;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--tint)}
+.aip .db{overflow-y:auto;flex:1}
+.taenker{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:15px;padding:6px 0}
+.taenker i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:prik 1.2s infinite ease-in-out}
+.taenker i:nth-child(2){animation-delay:.15s}.taenker i:nth-child(3){animation-delay:.3s}
+@keyframes prik{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.taenker i{animation:none;opacity:.7}}
+.mik{font:inherit;min-height:44px;min-width:44px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+.mik svg{width:18px;height:18px}
+.mik[aria-pressed=true]{background:#c62828;border-color:#c62828;color:#fff}
+.knapper{display:flex;gap:8px;align-items:center}
+.dh h2{font-size:22px;margin:0}
+.luk{font:inherit;font-size:22px;line-height:1;border:0;background:transparent;color:var(--mute);cursor:pointer;min-width:44px;min-height:44px}
+.db{padding:16px 20px}
+.advar{border-left:3px solid var(--warn);padding:6px 10px;color:var(--warn);font-size:14px;margin:0 0 12px}
+.qa{margin:0 0 18px}
+.qa .q{font-weight:600;margin:0 0 6px}
+.qa .a p{margin:0 0 8px;white-space:pre-wrap}
+.kilde{font-size:14px;border-left:3px solid var(--line);padding:4px 10px;margin:4px 0 10px;color:var(--mute)}
+.kilde a{white-space:nowrap}
+.vurd{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.vurd button{font:inherit;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);min-height:36px;min-width:44px;cursor:pointer}
+.vurd button[aria-pressed=true]{background:var(--tint);border-color:var(--blue)}
+.aimaerke{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--blue)}
+.aib{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:4px 7px;border-radius:6px;background:var(--blue);color:light-dark(#fff,#0d0e18)}
+#askf textarea{width:100%;font:inherit;min-height:220px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.af{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.ai{font-size:13px;color:var(--mute);margin:12px 0 0}
+.fejl{color:var(--warn)}
+@media(max-width:1000px){.split,.split:not(.uden-ai){display:flex;flex-direction:column}.venstre{display:contents}.split .wrap{padding-inline:max(4vw,16px)}.split .head{order:1}.hoejre{order:2;position:static;height:auto;overflow:visible;border-left:0;border-block:1px solid var(--line);padding:16px max(4vw,16px)}.split .bar{order:3}.split main{order:4}.hint{display:none}.aip{position:fixed;inset:0;z-index:30;min-height:0;border-radius:0;border:0}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}#aendr{position:static;border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:24px}}
 @media(max-width:700px){.head{grid-template-columns:minmax(0,1fr);gap:18px}.row{grid-template-columns:minmax(0,1fr)}.nr span{display:inline;margin-left:8px}.bar{position:static}}
 @media(max-width:420px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tab:nth-child(2){border-right:0}.tab:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap top"><a href="https://aicustom.dk">AIcustom</a><span>Prøveversion</span></div>
+  <div class="brand"><div class="wrap top"><a href="https://aicustom.dk" aria-label="AIcustom, til forsiden"><img src="aicustom-logo.png" alt="AIcustom" width="143" height="36"></a><span><span class="pv">Prøveversion</span>Kontakt: <a href="mailto:kontakt@aicustom.dk">kontakt@aicustom.dk</a></span></div></div>
+</header>
+<div class="split uden-ai" id="split">
+<div class="venstre">
   <div class="wrap head">
     <div>
       <h1>Overenskomster samlet ét sted</h1>
@@ -79,26 +141,57 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
     </div>
     <div class="tabs" id="tabs" role="group" aria-label="Område"></div>
   </div>
-</header>
 <div class="bar"><div class="wrap ctl">
   <input id="q" type="search" placeholder="Søg på titel, nummer eller fagområde" aria-label="Søg">
   <select id="type" aria-label="Type"><option value="">Alle typer</option></select>
   <select id="runde" aria-label="Overenskomstrunde"><option value="">Alle år og runder</option></select>
+  <label class="chk"><input type="checkbox" id="kungld" checked> Kun gældende</label>
   <span class="n" id="n"></span>
 </div></div>
 <main class="wrap">
   <div id="status">Henter oversigten …</div>
   <div class="grid" id="grid" hidden>
     <div id="res"></div>
-    <aside>
+    <aside id="aendr">
       <h2>Seneste ændringer</h2>
       <p class="note">Nye og ændrede dokumenter, efter at arkivet blev oprettet.</p>
       <ul class="ch" id="ch"></ul>
     </aside>
   </div>
 </main>
+</div>
+<aside class="hoejre" id="hoejre" aria-label="Spørg AI" hidden>
+  <section class="find" id="find">
+    <p class="aimaerke"><span class="aib">AI</span> Spørg AI</p>
+    <h2>Find din overenskomst</h2>
+    <p class="note">Skriv stilling og arbejdsplads, fx "SOSU-assistent i en kommune" eller "tømrer i et privat firma". AI'en foreslår op til tre overenskomster.</p>
+    <form id="findf"><input id="findq" maxlength="500" placeholder="Stilling og arbejdsplads" aria-label="Stilling og arbejdsplads" required><button class="mik" type="button" data-mik="findq" aria-pressed="false" aria-label="Tal i stedet for at skrive" title="Tal i stedet for at skrive" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn" id="findb">Find</button></form>
+    <div id="findres" aria-live="polite"></div>
+    <p class="ai">Forslagene er lavet med AI og er en hjælp til at komme i gang. Hvilken overenskomst der gælder, afhænger af arbejdsgiveren og dens medlemskab af en arbejdsgiverforening, så bekræft det hos arbejdsgiveren eller din faglige organisation. Skriv ikke navne eller CPR-numre.</p>
+  </section>
+  <section class="hint" id="hint">
+    <p class="aimaerke"><span class="aib">AI</span> Spørg AI</p>
+    <h2>Spørg i en overenskomst</h2>
+    <p class="note">Tryk på <b>Spørg AI</b> ved en overenskomst i listen til venstre. Så kan du stille spørgsmål til den her, med citater og sidetal fra dokumentet.</p>
+  </section>
+    <section class="aip" id="aip" hidden aria-labelledby="dlgt">
+      <div class="dh"><div><p class="aimaerke"><span class="aib">AI</span> Spørg AI i denne overenskomst</p><h2 id="dlgt"></h2><div class="meta" id="dlgm"></div></div><button class="luk" type="button" id="luk" aria-label="Luk">×</button></div>
+      <div class="db">
+        <div id="dlgadv"></div>
+        <div id="samtale" aria-live="polite"></div>
+        <form id="askf">
+          <label for="askq" class="meta">Dit spørgsmål til dokumentet (Enter sender, Shift+Enter giver ny linje)</label>
+          <textarea id="askq" maxlength="1000" required placeholder="Fx: Hvor meget er weekendtillægget?"></textarea>
+          <div class="af"><span class="meta" id="tilb"></span><span class="knapper"><button class="mik" type="button" data-mik="askq" aria-pressed="false" aria-label="Tal i stedet for at skrive" title="Tal i stedet for at skrive" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn" id="askb">Spørg</button></span></div>
+        </form>
+        <p class="ai">Svaret er lavet med AI ud fra dokumentet og er en hjælp til at finde rundt i det. Du har selv ansvaret for at tjekke, at det passer på din situation: se citaterne og sidetallene, og læs den gældende tekst hos kilden. Lokalaftaler og din kontrakt kan give andre regler, og svaret er ikke juridisk rådgivning. Skriv ikke navne eller CPR-numre.</p>
+      </div>
+    </section>
+</aside>
+</div>
+
 <footer><div class="wrap">
-  Kilder: <a href="https://www.kl.dk/arbejdsgiver/overenskomster-og-aftaler">KL</a>, <a href="https://cirkulaere.medst.dk/">Medarbejder- og Kompetencestyrelsen</a> og arbejdsmarkedets parter. Dokumenterne tilhører kilderne; siden viser en oversigt og linker til deres PDF'er. Tjek altid den gældende tekst hos kilden. <span id="opd"></span>
+  Kilder: <a href="https://www.kl.dk/arbejdsgiver/overenskomster-og-aftaler">KL</a>, <a href="https://cirkulaere.medst.dk/">Medarbejder- og Kompetencestyrelsen</a> og arbejdsmarkedets parter. Dokumenterne tilhører kilderne; siden viser en oversigt og linker til deres PDF'er. Tjek altid den gældende tekst hos kilden. <span id="opd"></span><br>Spørgsmål eller rettelser: <a href="mailto:kontakt@aicustom.dk">kontakt@aicustom.dk</a>. Siden er lavet af <a href="https://aicustom.dk">AIcustom</a>.
 </div></footer>
 <script>
 {
@@ -129,14 +222,17 @@ function række(d){
   const opd = [d.udstedt ? `Udstedt ${esc(d.udstedt)}` : "",
     d.versioner > 1 ? `Ny version ${esc(dato(d.aendret))}`
     : d.kildedato ? `${d.kildedato_usikker ? "Uændret siden" : "Opdateret"} ${esc(dato(d.kildedato))}` : ""].filter(Boolean).join(" · ");
+  const nyere = d.nyere && d.nyere.length ? ` · <span class="tag">Har nyere forlig</span>` : "";
   const erst = d.erstatter && d.erstatter.length ? ` · erstatter ${d.erstatter.map(esc).join(", ")}` : "";
   const side = d.side ? `<a href="${esc(d.side)}" rel="noopener">Kildeside</a>` : "";
-  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}</div></div><div class="lnk">${d.pdf ? `<a href="${esc(d.pdf)}" rel="noopener">PDF</a>` : ""}${side}</div></li>`;
+  const afl = d.afloest_af && d.afloest_af.length ? ` · <span class="fejl">afløst af ${d.afloest_af.map(esc).join(", ")}</span>` : "";
+  const spørg = aiOk && d.tekst ? `<button class="ask" type="button" data-ask="${esc(d.id)}">Spørg AI</button>` : "";
+  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}${afl}${nyere}</div></div><div class="lnk">${spørg}${d.pdf ? `<a href="${esc(d.pdf)}" rel="noopener">PDF</a>` : ""}${side}</div></li>`;
 }
 function filtrer(){
   const q = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const t = $("type").value, r = $("runde").value;
-  return docs.filter(d => (!t || d.type === t) && (!r || d.runde === r) &&
+  const t = $("type").value, r = $("runde").value, g = $("kungld").checked;
+  return docs.filter(d => (!t || d.type === t) && (!r || d.runde === r) && (!g || d.gaeldende !== false) &&
     q.every(w => (d.titel+" "+d.nummer+" "+d.gruppe+" "+d.kilde+" "+d.omraade).toLowerCase().includes(w)));
 }
 function tegn(){
@@ -169,10 +265,92 @@ function ændringer(ch){
   $("ch").innerHTML = vis.length ? vis.map(c => `<li><span class="when">${esc(dato(c.tid))} · ${esc(c.haendelse)} · ${esc(c.omraade)}</span><br>${c.pdf ? `<a href="${esc(c.pdf)}" rel="noopener">${esc(c.titel)}</a>` : esc(c.titel)}</li>`).join("")
     : `<li class="empty">Ingen ændringer endnu. Når en kilde lægger en ny eller ændret version ud, står den her dagen efter.</li>`;
 }
-$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; valgt = valgt === b.dataset.k ? "" : b.dataset.k; tegn(); });
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; valgt = valgt === b.dataset.k ? "" : b.dataset.k; $("findres").innerHTML = ""; tegn(); });
 $("res").addEventListener("click", e => { const b = e.target.closest("[data-more]"); if (!b) return; åbne.add(b.dataset.more); tegn(); });
 let timer; $("q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(tegn, 120); });
-$("type").addEventListener("change", tegn); $("runde").addEventListener("change", tegn);
+$("type").addEventListener("change", tegn); $("runde").addEventListener("change", tegn); $("kungld").addEventListener("change", tegn);
+
+/* ---------- AI: spørg i et dokument og find din overenskomst ---------- */
+const API = window.OK_API || "https://func-overenskomster.azurewebsites.net/api";
+let aiOk = false, aktiv = null, historik = [];
+const post = (sti, krop) => fetch(`${API}/${sti}`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(krop)})
+  .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.fejl || "Noget gik galt. Prøv igen om lidt."); return d; });
+const sidelink = (pdf, side) => `${esc(pdf)}#page=${side}`;
+function visTilbage(n){ $("tilb").textContent = n == null || n > 100 ? "" : n > 0 ? `${n} gratis spørgsmål tilbage i dag` : "Ingen gratis spørgsmål tilbage i dag"; }
+function åbn(id){
+  const d = docs.find(x => x.id === id); if (!d) return;
+  aktiv = d; historik = [];
+  $("dlgt").textContent = d.titel;
+  $("dlgm").innerHTML = [d.kilde, d.nummer, d.runde].filter(Boolean).map(esc).join(" · ") + ` · <a href="${esc(d.pdf)}" rel="noopener">PDF</a>`;
+  $("dlgadv").innerHTML = d.gaeldende === false ? `<p class="advar">${d.afloest_af && d.afloest_af.length ? `Dokumentet er afløst af ${d.afloest_af.map(esc).join(", ")}.` : "Dokumentet er fjernet hos kilden."} Svaret gælder måske ikke længere.</p>` : "";
+  $("samtale").innerHTML = ""; $("askq").value = "";
+  $("aip").hidden = false; $("hint").hidden = true; $("askq").focus();
+}
+function svarHtml(r){
+  const dele = r.dele.map(p => `<p>${esc(p.tekst.trim())}</p>` + p.kilder.map(k => `<div class="kilde">${k.forlig ? `<span class="tag">${esc(k.runde || "Nyere")}-forlig</span> ` : ""}"${esc(k.citat)}" <a href="${sidelink(k.pdf || r.dokument.pdf, k.side)}" target="_blank" rel="noopener">side ${esc(k.side)}</a></div>`).join("")).join("");
+  const tjek = (r.nyere_forlig || []).length ? `<p class="meta">Tjekket mod nyere forlig: ${r.nyere_forlig.map(f => `<a href="${esc(f.pdf)}" target="_blank" rel="noopener">${esc(f.titel)}</a>${f.runde ? ` (${esc(f.runde)})` : ""}`).join(", ")}</p>` : "";
+  return `<div class="a">${dele}${tjek}</div><div class="vurd" data-id="${esc(r.svar_id)}">Var svaret rigtigt? <button type="button" data-v="op" aria-label="Ja" aria-pressed="false">👍</button><button type="button" data-v="ned" aria-label="Nej" aria-pressed="false">👎</button></div>`;
+}
+$("askf").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = $("askq").value.trim(); if (!q || !aktiv) return;
+  const boks = document.createElement("div"); boks.className = "qa";
+  stopMik();
+  boks.innerHTML = `<p class="q">${esc(q)}</p><div class="a">${TÆNK("AI'en læser dokumentet og skriver et svar. Det tager typisk 5-15 sekunder.")}</div>`;
+  $("samtale").append(boks); $("askb").disabled = true; $("askq").value = "";
+  boks.scrollIntoView({block: "nearest"});
+  post("spoerg", {id: aktiv.id, spoergsmaal: q, tidligere: historik}).then(r => {
+    boks.innerHTML = `<p class="q">${esc(q)}</p>` + svarHtml(r);
+    historik.push({spoergsmaal: q, svar: r.dele.map(p => p.tekst).join("")});
+    visTilbage(r.tilbage);
+  }).catch(err => { boks.querySelector(".a").innerHTML = `<span class="fejl">${esc(err.message)}</span>`; if (!$("askq").value) $("askq").value = q; })
+    .finally(() => { $("askb").disabled = false; $("askq").focus(); });
+});
+$("samtale").addEventListener("click", e => {
+  const b = e.target.closest("[data-v]"); if (!b) return;
+  const box = b.closest(".vurd");
+  box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  post("feedback", {svar_id: box.dataset.id, vurdering: b.dataset.v}).catch(() => {});
+});
+function lukAi(){ stopMik(); $("aip").hidden = true; $("hint").hidden = false; }
+$("luk").addEventListener("click", lukAi);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("aip").hidden) lukAi(); });
+$("askq").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!$("askb").disabled) $("askf").requestSubmit(); } });
+const TÆNK = t => `<div class="taenker" role="status"><i></i><i></i><i></i><span>${t}</span></div>`;
+/* Tale til tekst i browseren (Chrome, Edge, Safari). Knappen vises kun, hvor browseren kan. */
+const Tale = window.SpeechRecognition || window.webkitSpeechRecognition;
+let genk = null, mikKnap = null;
+function stopMik(){ if (genk) { genk.stop(); } }
+if (Tale) {
+  document.querySelectorAll(".mik").forEach(b => b.hidden = false);
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".mik"); if (!b) return;
+    if (genk) { const samme = mikKnap === b; stopMik(); if (samme) return; }
+    const felt = $(b.dataset.mik), start = felt.value ? felt.value.trim() + " " : "";
+    genk = new Tale(); genk.lang = "da-DK"; genk.interimResults = true; genk.continuous = true;
+    mikKnap = b; b.setAttribute("aria-pressed", "true");
+    genk.onresult = ev => { let t = ""; for (const r of ev.results) t += r[0].transcript; felt.value = start + t; };
+    genk.onerror = ev => { if (ev.error === "not-allowed") alertFejl(felt, "Giv browseren lov til at bruge mikrofonen for at tale."); };
+    genk.onend = () => { b.setAttribute("aria-pressed", "false"); genk = null; mikKnap = null; felt.focus(); };
+    try { genk.start(); } catch (err) { genk = null; b.setAttribute("aria-pressed", "false"); }
+  });
+}
+function alertFejl(felt, t){ const p = document.createElement("p"); p.className = "fejl"; p.textContent = t; felt.closest("form").after(p); setTimeout(() => p.remove(), 6000); }
+$("res").addEventListener("click", e => { const b = e.target.closest("[data-ask]"); if (b) åbn(b.dataset.ask); });
+$("findf").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = $("findq").value.trim(); if (!q) return;
+  stopMik(); $("findb").disabled = true; $("findres").innerHTML = TÆNK("AI'en leder efter de overenskomster, der passer bedst …");
+  post("find", {beskrivelse: q}).then(r => {
+    const li = r.forslag.map(f => `<li><div class="ti">${esc(f.titel)}</div><div class="meta">${[f.omraade, f.nummer, f.runde].filter(Boolean).map(esc).join(" · ")}</div><p class="note" style="margin:4px 0">${esc(f.begrundelse)}</p><div class="lnk">${f.tekst ? `<button class="ask" type="button" data-ask="${esc(f.id)}">Spørg AI</button>` : ""}<a href="${esc(f.pdf)}" rel="noopener">PDF</a></div></li>`).join("");
+    $("findres").innerHTML = (li ? `<ul class="forslag">${li}</ul>` : "") + (r.bemaerkning ? `<p class="note">${esc(r.bemaerkning)}</p>` : "");
+  }).catch(err => { $("findres").innerHTML = `<p class="fejl">${esc(err.message)}</p>`; })
+    .finally(() => { $("findb").disabled = false; });
+});
+$("findres").addEventListener("click", e => { const b = e.target.closest("[data-ask]"); if (b) åbn(b.dataset.ask); });
+fetch(`${API}/status`).then(r => r.ok ? r.json() : Promise.reject()).then(s => {
+  aiOk = true; $("hoejre").hidden = false; $("split").classList.remove("uden-ai"); visTilbage(s.tilbage); if (docs.length) tegn();
+}).catch(() => {});
 
 fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   docs = data.dokumenter;

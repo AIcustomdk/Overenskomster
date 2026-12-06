@@ -2,3 +2,5 @@ arkiv/
 .venv/
 __pycache__/
 *.pyc
+api/side.html
+site/data.json

@@ -1,0 +1,47 @@
+name: Udrul spørge-API
+
+on:
+  push:
+    branches: [main]
+    paths: ["api/**", "site/index.html", ".github/workflows/api.yml"]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  test-og-udrul:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test
+        working-directory: api
+        run: |
+          pip install -r requirements.txt pytest
+          python -m pytest -q
+      - name: Læg hjemmesiden med som forhåndsvisning (/api/side)
+        run: cp site/index.html api/side.html
+      - uses: azure/login@v2
+        with:
+          client-id: e0f1fc76-43a0-41ce-a008-64bb0ecd758b
+          tenant-id: db6a2304-951f-4fb8-84fc-5279cf6ba822
+          subscription-id: eaee7af3-303b-49dd-aeef-ed870cf5ec99
+      - uses: Azure/functions-action@v1
+        with:
+          app-name: func-overenskomster
+          package: api
+          sku: flexconsumption
+          remote-build: true
+      - name: Tillad kald fra hjemmesidens domæner (CORS)
+        run: |
+          for o in https://overenskomstai.dk https://www.overenskomstai.dk https://overenskomster.aicustom.dk https://witty-island-09a9b9c0f.6.azurestaticapps.net; do
+            az functionapp cors add -g rg-overenskomster -n func-overenskomster --allowed-origins "$o" --only-show-errors > /dev/null || true
+          done
+      - name: Loft pr. bruger (testperiode, sæt GRATIS til 2 og FIND til 10 ved lancering)
+        run: |
+          az functionapp config appsettings set -g rg-overenskomster -n func-overenskomster --only-show-errors \
+            --settings GRATIS_PR_DAG=1000 FIND_PR_DAG=1000 LOFT_PR_DAG=500 > /dev/null
