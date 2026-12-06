@@ -134,3 +134,20 @@ def test_forkert_testnoegle_giver_ingen_fordele(monkeypatch):
     monkeypatch.setenv("TEST_NOEGLE", "x" * 40)
     s, _ = kald(fa.spoerg, {"id": "kl:66.01", "spoergsmaal": "Hej?", "model": "claude-opus-5-5"})
     assert s == 200 and fa._claude.kald[-1]["model"] == fa.MODEL
+
+
+def hent(f):
+    r = f.build().get_user_function()(func.HttpRequest("GET", "/api/x", body=b""))
+    return r.status_code, r.get_body()
+
+
+def test_forhaandsvisning_og_data(monkeypatch, tmp_path):
+    html = tmp_path / "side.html"
+    html.write_text("<!DOCTYPE html><p>hej</p>", encoding="utf-8")
+    monkeypatch.setattr(fa, "_SIDE", str(html))
+    s, b = hent(fa.side)
+    assert s == 200 and b"hej" in b
+    s, b = hent(fa.sitedata)
+    assert s == 200 and json.loads(b) == KATALOG
+    monkeypatch.setattr(fa, "_SIDE", str(tmp_path / "mangler.html"))
+    assert hent(fa.side)[0] == 404
