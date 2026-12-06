@@ -52,7 +52,7 @@ az functionapp config appsettings set --resource-group $rg --name $app --only-sh
 $klar = $null
 
 Write-Host "5/5 Tillader kald fra hjemmesiden ..."
-foreach ($o in @("https://overenskomster.aicustom.dk", "https://www.claudeusercontent.com", "https://claude.ai")) {
+foreach ($o in @("https://overenskomstai.dk", "https://www.overenskomstai.dk", "https://overenskomster.aicustom.dk", "https://www.claudeusercontent.com", "https://claude.ai")) {
   az functionapp cors add --resource-group $rg --name $app --allowed-origins $o --only-show-errors | Out-Null
 }
 
