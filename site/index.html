@@ -64,6 +64,36 @@ aside h2{font-size:22px;margin-top:28px}
 .empty{padding:24px 0;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--mute)}
 #status{padding:40px 0;color:var(--mute)}
+.ask{font:inherit;font-size:14px;min-height:32px;padding:2px 10px;border:1px solid var(--blue);border-radius:99px;background:transparent;color:var(--blue);cursor:pointer}
+.ask:hover{background:var(--tint)}
+.chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
+.find{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:20px;background:var(--tint)}
+.find h2{font-size:20px;margin:0 0 4px}
+.find form{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.find input{flex:1 1 280px;font:inherit;min-height:44px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;background:var(--bg);color:var(--ink)}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:var(--blue);color:light-dark(#fff,#0d0e18);cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:wait}
+.forslag{list-style:none;margin:10px 0 0;padding:0}
+.forslag li{padding:10px 0;border-top:1px solid var(--line)}
+dialog{width:min(760px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:12px;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:start;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+.dh h2{font-size:22px;margin:0}
+.luk{font:inherit;font-size:22px;line-height:1;border:0;background:transparent;color:var(--mute);cursor:pointer;min-width:44px;min-height:44px}
+.db{padding:16px 20px}
+.advar{border-left:3px solid var(--warn);padding:6px 10px;color:var(--warn);font-size:14px;margin:0 0 12px}
+.qa{margin:0 0 18px}
+.qa .q{font-weight:600;margin:0 0 6px}
+.qa .a p{margin:0 0 8px;white-space:pre-wrap}
+.kilde{font-size:14px;border-left:3px solid var(--line);padding:4px 10px;margin:4px 0 10px;color:var(--mute)}
+.kilde a{white-space:nowrap}
+.vurd{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.vurd button{font:inherit;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);min-height:36px;min-width:44px;cursor:pointer}
+.vurd button[aria-pressed=true]{background:var(--tint);border-color:var(--blue)}
+#askf textarea{width:100%;font:inherit;min-height:84px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.af{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.ai{font-size:13px;color:var(--mute);margin:12px 0 0}
+.fejl{color:var(--warn)}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}aside{position:static;border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:24px}}
 @media(max-width:700px){.head{grid-template-columns:minmax(0,1fr);gap:18px}.row{grid-template-columns:minmax(0,1fr)}.nr span{display:inline;margin-left:8px}.bar{position:static}}
 @media(max-width:420px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tab:nth-child(2){border-right:0}.tab:nth-child(-n+2){border-bottom:1px solid var(--line)}}
@@ -84,9 +114,17 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
   <input id="q" type="search" placeholder="Søg på titel, nummer eller fagområde" aria-label="Søg">
   <select id="type" aria-label="Type"><option value="">Alle typer</option></select>
   <select id="runde" aria-label="Overenskomstrunde"><option value="">Alle år og runder</option></select>
+  <label class="chk"><input type="checkbox" id="kungld" checked> Kun gældende</label>
   <span class="n" id="n"></span>
 </div></div>
 <main class="wrap">
+  <section class="find" id="find" hidden>
+    <h2>Find din overenskomst</h2>
+    <p class="note">Skriv stilling og arbejdsplads, fx "SOSU-assistent i en kommune" eller "tømrer i et privat firma". AI'en foreslår op til tre overenskomster.</p>
+    <form id="findf"><input id="findq" maxlength="500" placeholder="Stilling og arbejdsplads" aria-label="Stilling og arbejdsplads" required><button class="btn" id="findb">Find</button></form>
+    <div id="findres" aria-live="polite"></div>
+    <p class="ai">Svaret er lavet af AI og kan være forkert. Hvilken overenskomst der gælder, afhænger af arbejdsgiveren og dens medlemskab af en arbejdsgiverforening. Skriv ikke navne eller CPR-numre.</p>
+  </section>
   <div id="status">Henter oversigten …</div>
   <div class="grid" id="grid" hidden>
     <div id="res"></div>
@@ -97,6 +135,19 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
     </aside>
   </div>
 </main>
+<dialog id="dlg" aria-labelledby="dlgt">
+  <div class="dh"><div><h2 id="dlgt"></h2><div class="meta" id="dlgm"></div></div><button class="luk" type="button" id="luk" aria-label="Luk">×</button></div>
+  <div class="db">
+    <div id="dlgadv"></div>
+    <div id="samtale" aria-live="polite"></div>
+    <form id="askf">
+      <label for="askq" class="meta">Dit spørgsmål til dokumentet</label>
+      <textarea id="askq" maxlength="1000" required placeholder="Fx: Hvor meget er weekendtillægget?"></textarea>
+      <div class="af"><span class="meta" id="tilb"></span><button class="btn" id="askb">Spørg</button></div>
+    </form>
+    <p class="ai">Svaret er lavet af AI ud fra dokumentet og kan være forkert. Tjek altid citaterne og kilden. Lokalaftaler og din kontrakt kan give andre regler. Det er ikke juridisk rådgivning. Skriv ikke navne eller CPR-numre.</p>
+  </div>
+</dialog>
 <footer><div class="wrap">
   Kilder: <a href="https://www.kl.dk/arbejdsgiver/overenskomster-og-aftaler">KL</a>, <a href="https://cirkulaere.medst.dk/">Medarbejder- og Kompetencestyrelsen</a> og arbejdsmarkedets parter. Dokumenterne tilhører kilderne; siden viser en oversigt og linker til deres PDF'er. Tjek altid den gældende tekst hos kilden. <span id="opd"></span>
 </div></footer>
@@ -131,12 +182,14 @@ function række(d){
     : d.kildedato ? `${d.kildedato_usikker ? "Uændret siden" : "Opdateret"} ${esc(dato(d.kildedato))}` : ""].filter(Boolean).join(" · ");
   const erst = d.erstatter && d.erstatter.length ? ` · erstatter ${d.erstatter.map(esc).join(", ")}` : "";
   const side = d.side ? `<a href="${esc(d.side)}" rel="noopener">Kildeside</a>` : "";
-  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}</div></div><div class="lnk"><a href="${esc(d.pdf)}" rel="noopener">PDF</a>${side}</div></li>`;
+  const afl = d.afloest_af && d.afloest_af.length ? ` · <span class="fejl">afløst af ${d.afloest_af.map(esc).join(", ")}</span>` : "";
+  const spørg = aiOk && d.tekst ? `<button class="ask" type="button" data-ask="${esc(d.id)}">Spørg AI</button>` : "";
+  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}${afl}</div></div><div class="lnk">${spørg}<a href="${esc(d.pdf)}" rel="noopener">PDF</a>${side}</div></li>`;
 }
 function filtrer(){
   const q = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const t = $("type").value, r = $("runde").value;
-  return docs.filter(d => (!t || d.type === t) && (!r || d.runde === r) &&
+  const t = $("type").value, r = $("runde").value, g = $("kungld").checked;
+  return docs.filter(d => (!t || d.type === t) && (!r || d.runde === r) && (!g || d.gaeldende !== false) &&
     q.every(w => (d.titel+" "+d.nummer+" "+d.gruppe+" "+d.kilde+" "+d.omraade).toLowerCase().includes(w)));
 }
 function tegn(){
@@ -172,7 +225,63 @@ function ændringer(ch){
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; valgt = valgt === b.dataset.k ? "" : b.dataset.k; tegn(); });
 $("res").addEventListener("click", e => { const b = e.target.closest("[data-more]"); if (!b) return; åbne.add(b.dataset.more); tegn(); });
 let timer; $("q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(tegn, 120); });
-$("type").addEventListener("change", tegn); $("runde").addEventListener("change", tegn);
+$("type").addEventListener("change", tegn); $("runde").addEventListener("change", tegn); $("kungld").addEventListener("change", tegn);
+
+/* ---------- AI: spørg i et dokument og find din overenskomst ---------- */
+const API = window.OK_API || "https://func-overenskomster.azurewebsites.net/api";
+let aiOk = false, aktiv = null, historik = [];
+const post = (sti, krop) => fetch(`${API}/${sti}`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(krop)})
+  .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.fejl || "Noget gik galt. Prøv igen om lidt."); return d; });
+const sidelink = (pdf, side) => `${esc(pdf)}#page=${side}`;
+function visTilbage(n){ $("tilb").textContent = n == null ? "" : n > 0 ? `${n} gratis spørgsmål tilbage i dag` : "Ingen gratis spørgsmål tilbage i dag"; }
+function åbn(id){
+  const d = docs.find(x => x.id === id); if (!d) return;
+  aktiv = d; historik = [];
+  $("dlgt").textContent = d.titel;
+  $("dlgm").innerHTML = [d.kilde, d.nummer, d.runde].filter(Boolean).map(esc).join(" · ") + ` · <a href="${esc(d.pdf)}" rel="noopener">PDF</a>`;
+  $("dlgadv").innerHTML = d.gaeldende === false ? `<p class="advar">${d.afloest_af && d.afloest_af.length ? `Dokumentet er afløst af ${d.afloest_af.map(esc).join(", ")}.` : "Dokumentet er fjernet hos kilden."} Svaret gælder måske ikke længere.</p>` : "";
+  $("samtale").innerHTML = ""; $("askq").value = "";
+  $("dlg").showModal(); $("askq").focus();
+}
+function svarHtml(r){
+  const dele = r.dele.map(p => `<p>${esc(p.tekst.trim())}</p>` + p.kilder.map(k => `<div class="kilde">"${esc(k.citat)}" <a href="${sidelink(r.dokument.pdf, k.side)}" target="_blank" rel="noopener">side ${k.side}</a></div>`).join("")).join("");
+  return `<div class="a">${dele}</div><div class="vurd" data-id="${esc(r.svar_id)}">Var svaret rigtigt? <button type="button" data-v="op" aria-label="Ja" aria-pressed="false">👍</button><button type="button" data-v="ned" aria-label="Nej" aria-pressed="false">👎</button></div>`;
+}
+$("askf").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = $("askq").value.trim(); if (!q || !aktiv) return;
+  const boks = document.createElement("div"); boks.className = "qa";
+  boks.innerHTML = `<p class="q">${esc(q)}</p><div class="a meta">Læser dokumentet …</div>`;
+  $("samtale").append(boks); $("askb").disabled = true;
+  post("spoerg", {id: aktiv.id, spoergsmaal: q, tidligere: historik}).then(r => {
+    boks.innerHTML = `<p class="q">${esc(q)}</p>` + svarHtml(r);
+    historik.push({spoergsmaal: q, svar: r.dele.map(p => p.tekst).join("")});
+    visTilbage(r.tilbage); $("askq").value = "";
+  }).catch(err => { boks.querySelector(".a").innerHTML = `<span class="fejl">${esc(err.message)}</span>`; })
+    .finally(() => { $("askb").disabled = false; });
+});
+$("samtale").addEventListener("click", e => {
+  const b = e.target.closest("[data-v]"); if (!b) return;
+  const box = b.closest(".vurd");
+  box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  post("feedback", {svar_id: box.dataset.id, vurdering: b.dataset.v}).catch(() => {});
+});
+$("luk").addEventListener("click", () => $("dlg").close());
+$("res").addEventListener("click", e => { const b = e.target.closest("[data-ask]"); if (b) åbn(b.dataset.ask); });
+$("findf").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = $("findq").value.trim(); if (!q) return;
+  $("findb").disabled = true; $("findres").innerHTML = `<p class="meta">Leder …</p>`;
+  post("find", {beskrivelse: q}).then(r => {
+    const li = r.forslag.map(f => `<li><div class="ti">${esc(f.titel)}</div><div class="meta">${[f.omraade, f.nummer, f.runde].filter(Boolean).map(esc).join(" · ")}</div><p class="note" style="margin:4px 0">${esc(f.begrundelse)}</p><div class="lnk">${f.tekst ? `<button class="ask" type="button" data-ask="${esc(f.id)}">Spørg AI</button>` : ""}<a href="${esc(f.pdf)}" rel="noopener">PDF</a></div></li>`).join("");
+    $("findres").innerHTML = (li ? `<ul class="forslag">${li}</ul>` : "") + (r.bemaerkning ? `<p class="note">${esc(r.bemaerkning)}</p>` : "");
+  }).catch(err => { $("findres").innerHTML = `<p class="fejl">${esc(err.message)}</p>`; })
+    .finally(() => { $("findb").disabled = false; });
+});
+$("findres").addEventListener("click", e => { const b = e.target.closest("[data-ask]"); if (b) åbn(b.dataset.ask); });
+fetch(`${API}/status`).then(r => r.ok ? r.json() : Promise.reject()).then(s => {
+  aiOk = true; $("find").hidden = false; visTilbage(s.tilbage); if (docs.length) tegn();
+}).catch(() => {});
 
 fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   docs = data.dokumenter;

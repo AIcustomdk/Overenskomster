@@ -36,8 +36,13 @@ jobs:
           subscription-id: eaee7af3-303b-49dd-aeef-ed870cf5ec99   # abonnement AIcustom
       - if: ${{ !inputs.kun_data }}
         run: python hent_overenskomster.py --azure https://stoverenskomster.blob.core.windows.net
+      - name: Lav tekst af nye PDF'er (til AI-spørgefunktionen)
+        if: ${{ !inputs.kun_data }}
+        run: python lav_tekst.py --azure https://stoverenskomster.blob.core.windows.net
       - name: Lav data til hjemmesiden
         run: python lav_sitedata.py --azure https://stoverenskomster.blob.core.windows.net --ud /tmp/data/data.json
+      - name: Læg data i lageret, så spørge-API'et kan læse det
+        run: az storage blob upload --auth-mode login --account-name stoverenskomster --container-name arkiv --name site/data.json --file /tmp/data/data.json --overwrite --content-type application/json --only-show-errors
       - name: Gem data på grenen 'data'
         run: |
           cd /tmp/data

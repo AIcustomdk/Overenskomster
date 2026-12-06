@@ -63,6 +63,21 @@ def dokumenter(indeks: dict) -> list[dict]:
     return ud
 
 
+def marker_gældende(ud: list[dict], tindeks: dict) -> None:
+    """Et dokument er gældende, hvis det ikke er fjernet hos kilden og intet nyere cirkulære
+    siger, at det erstatter det. 'tekst' er antal sider, AI'en kan svare ud fra (0 = ingen tekst)."""
+    pr_nummer = {(d["kilde"], d["nummer"]): d for d in ud if d["nummer"]}
+    for d in ud:
+        for nr in d["erstatter"]:
+            gammel = pr_nummer.get((d["kilde"], nr))
+            if gammel and gammel is not d:
+                gammel.setdefault("afloest_af", []).append(d["nummer"])
+    for d in ud:
+        d["gaeldende"] = not d["forsvundet"] and not d.get("afloest_af")
+        t = tindeks.get(d["id"]) or {}
+        d["tekst"] = 0 if t.get("scannet") else t.get("sider", 0)
+
+
 def ændringer(rå: bytes | None) -> list[dict]:
     if not rå:
         return []
@@ -80,7 +95,10 @@ def main() -> int:
     ap.add_argument("--ud", default="site/data.json")
     a = ap.parse_args()
     lager = AzureLager(a.azure, a.container) if a.azure else LokaltLager(ARKIV)
-    data = {"opdateret": nu(), "dokumenter": dokumenter(læs_indeks(lager)), "aendringer": ændringer(lager.læs("aendringer.csv"))}
+    docs = dokumenter(læs_indeks(lager))
+    rå = lager.læs("tekst/indeks.json")
+    marker_gældende(docs, json.loads(rå) if rå else {})
+    data = {"opdateret": nu(), "dokumenter": docs, "aendringer": ændringer(lager.læs("aendringer.csv"))}
     ud = Path(a.ud)
     ud.parent.mkdir(parents=True, exist_ok=True)
     ud.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

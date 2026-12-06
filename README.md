@@ -69,3 +69,11 @@ Scriptet spørger kilderne, om filen er ændret, før det henter den. Kørslerne
 - **OK-portalen (regioner):** Kræver en browser (Playwright). Det kommer i næste version, eller når Danske Regioner har svaret på mailen.
 - **Medst' organisationsaftaler under OAO, CO10, AC og LC:** De fleste er dækket af cirkulærerne.
 - **Tekstudtræk og sammenligning mellem versioner:** Det er trin 2 i planen.
+
+## AI-spørgefunktion (første version)
+
+- `lav_tekst.py` laver tekst side for side af nyeste PDF for hvert dokument (`tekst/<nøgle>.json` i lageret). Kører i den natlige hentning; kun nye eller ændrede PDF'er behandles.
+- `lav_sitedata.py` markerer nu `gaeldende` (ikke afløst af et nyere cirkulære og ikke fjernet hos kilden), `afloest_af` og `tekst` (antal sider med tekst). Data lægges også i lageret som `site/data.json`, så API'et kan læse det.
+- `api/` er spørge-API'et (Azure Functions, Python): `/api/spoerg`, `/api/find`, `/api/feedback`, `/api/status`. Svar bygger kun på det valgte dokument og kommer med citater og sidetal (Claudes citations). Model sættes med indstillingen `MODEL` (standard `claude-haiku-5-5`). 2 gratis spørgsmål pr. dag pr. bruger og et samlet dagligt loft. IP-adresser gemmes ikke, kun et hash pr. dag. Spørgsmål slettes efter 90 dage.
+- `infra/opret_api.ps1` opretter function-appen i Azure én gang. Derefter udrulles ny kode automatisk af `.github/workflows/api.yml`, når `api/` ændres på main.
+- Test: `cd api && python -m pytest -q` (kører uden Azure og uden Claude).
