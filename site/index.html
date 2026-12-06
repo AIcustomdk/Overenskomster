@@ -29,7 +29,7 @@ header{border-bottom:1px solid var(--line)}
 .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;padding-block:clamp(20px,3vw,40px)}
 h1{font:600 clamp(34px,5vw,52px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
 .lead{margin:0;color:var(--mute);max-width:60ch}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .tab{appearance:none;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);padding:12px 10px;text-align:left;cursor:pointer;font:inherit;min-height:44px}
 .tab:last-child{border-right:0}
 .tab b{display:block;font:600 clamp(22px,3vw,30px)/1.1 Spectral,Georgia,serif;font-variant-numeric:tabular-nums}
@@ -71,6 +71,12 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 #status{padding:40px 0;color:var(--mute)}
 .ask{font:inherit;font-size:14px;min-height:32px;padding:2px 10px;border:1px solid var(--blue);border-radius:99px;background:transparent;color:var(--blue);cursor:pointer}
 .ask:hover{background:var(--tint)}
+.stj{font:inherit;font-size:20px;line-height:1;min-width:36px;min-height:32px;border:0;background:transparent;color:var(--mute);cursor:pointer;border-radius:8px}
+.stj[aria-pressed=true]{color:#d4a017}
+.stj:hover{background:var(--tint)}
+.tab.mine b{color:#b8860b}
+.minebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 12px}
+.kdok{font-weight:600;color:var(--ink)}
 .chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
 .find{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:20px;background:var(--tint)}
 .find h2{font-size:20px;margin:0 0 4px}
@@ -131,7 +137,7 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
 @media(max-width:1000px){.split,.split:not(.uden-ai){display:flex;flex-direction:column}.venstre{display:contents}.split .wrap{padding-inline:max(4vw,16px)}.split .head{order:1}.hoejre{order:2;position:static;height:auto;overflow:visible;border-left:0;border-block:1px solid var(--line);padding:16px max(4vw,16px)}.split .bar{order:3}.split main{order:4}.hint{display:none}.aip{position:fixed;inset:0;z-index:30;min-height:0;border-radius:0;border:0}}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}#aendr{position:static;border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:24px}}
 @media(max-width:700px){.head{grid-template-columns:minmax(0,1fr);gap:18px}.row{grid-template-columns:minmax(0,1fr)}.nr span{display:inline;margin-left:8px}.bar{position:static}}
-@media(max-width:420px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tab:nth-child(2){border-right:0}.tab:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:520px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tab:nth-child(3){border-right:0}.tab:nth-child(-n+3){border-bottom:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -178,10 +184,11 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
   <section class="hint" id="hint">
     <p class="aimaerke"><span class="aib">AI</span> Spørg AI</p>
     <h2>Spørg i en overenskomst</h2>
-    <p class="note">Tryk på <b>Spørg AI</b> ved en overenskomst i listen til venstre. Så kan du stille spørgsmål til den her, med citater og sidetal fra dokumentet.</p>
+    <p class="note">Tryk på <b>Spørg AI</b> ved en overenskomst i listen til venstre. Så kan du stille spørgsmål til den her, med citater og sidetal fra dokumentet. Tryk på ☆ for at lægge overenskomster i <b>Mine overenskomster</b> og spørge i op til 5 på én gang.</p>
+    <div class="minebar" id="hintmine"></div>
   </section>
     <section class="aip" id="aip" hidden aria-labelledby="dlgt">
-      <div class="dh"><div><p class="aimaerke"><span class="aib">AI</span> Spørg AI i denne overenskomst</p><h2 id="dlgt"></h2><div class="meta" id="dlgm"></div></div><button class="luk" type="button" id="luk" aria-label="Luk">×</button></div>
+      <div class="dh"><div><p class="aimaerke"><span class="aib">AI</span> <span id="aimrk">Spørg AI i denne overenskomst</span></p><h2 id="dlgt"></h2><div class="meta" id="dlgm"></div></div><button class="luk" type="button" id="luk" aria-label="Luk">×</button></div>
       <div class="db">
         <div class="rul" id="rul"><div id="dlgadv"></div><div id="samtale" aria-live="polite"></div></div>
         <form id="askf">
@@ -211,7 +218,11 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const fmt = n => n.toLocaleString("da-DK");
 const dato = s => { if(!s) return ""; const [y,m,d] = s.slice(0,10).split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("da-DK",{day:"numeric",month:"short",year:"numeric"}); };
 const $ = id => document.getElementById(id);
-let docs = [], valgt = "", åbne = new Set();
+let docs = [], valgt = "", åbne = new Set(), mine = [];
+try { mine = JSON.parse(localStorage.getItem("ok-mine") || "[]").filter(x => typeof x === "string"); } catch(e) {}
+const MAKS_MINE = 5;
+const spor = (navn, data) => { try { window.umami && window.umami.track(navn, data); } catch(e) {} };
+function gemMine(){ try { localStorage.setItem("ok-mine", JSON.stringify(mine)); } catch(e) {} }
 try { const g = JSON.parse(localStorage.getItem("ok-filter")||"{}"); valgt = g.omr||""; } catch(e) {}
 
 function nrSort(a, b){
@@ -231,7 +242,8 @@ function række(d){
   const erst = d.erstatter && d.erstatter.length ? ` · erstatter ${d.erstatter.map(esc).join(", ")}` : "";
   const side = d.side ? `<a href="${esc(d.side)}" rel="noopener">Kildeside</a>` : "";
   const afl = d.afloest_af && d.afloest_af.length ? ` · <span class="fejl">afløst af ${d.afloest_af.map(esc).join(", ")}</span>` : "";
-  const spørg = aiOk && d.tekst ? `<button class="ask" type="button" data-ask="${esc(d.id)}">Spørg AI</button>` : "";
+  const spørg = (aiOk && d.tekst ? `<button class="ask" type="button" data-ask="${esc(d.id)}">Spørg AI</button>` : "")
+    + `<button class="stj" type="button" data-mine="${esc(d.id)}" aria-pressed="${mine.includes(d.id)}" title="${mine.includes(d.id) ? "Fjern fra Mine overenskomster" : "Læg i Mine overenskomster"}" aria-label="Mine overenskomster">${mine.includes(d.id) ? "★" : "☆"}</button>`;
   return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}${afl}${nyere}</div></div><div class="lnk">${spørg}${d.pdf ? `<a href="${esc(d.pdf)}" rel="noopener">PDF</a>` : ""}${side}</div></li>`;
 }
 function filtrer(){
@@ -243,7 +255,10 @@ function filtrer(){
 function tegn(){
   const hits = filtrer();
   const pr = Object.fromEntries(OMR.map(o => [o.k, hits.filter(d => d.omraade === o.k)]));
-  $("tabs").innerHTML = OMR.map(o => `<button class="tab" type="button" data-k="${o.k}" aria-pressed="${valgt===o.k}"><b>${fmt(pr[o.k].length)}</b><span>${o.k}</span></button>`).join("");
+  $("tabs").innerHTML = OMR.map(o => `<button class="tab" type="button" data-k="${o.k}" aria-pressed="${valgt===o.k}"><b>${fmt(pr[o.k].length)}</b><span>${o.k}</span></button>`).join("")
+    + `<button class="tab mine" type="button" data-k="Mine" aria-pressed="${valgt==="Mine"}"><b>★ ${fmt(mine.length)}</b><span>Mine</span></button>`;
+  tegnMineKnap();
+  if (valgt === "Mine") { tegnMine(); try { localStorage.setItem("ok-filter", JSON.stringify({omr: valgt})); } catch(e) {} return; }
   $("n").textContent = `${fmt(hits.length)} af ${fmt(docs.length)} dokumenter`;
   const vis = OMR.filter(o => !valgt || o.k === valgt);
   $("res").innerHTML = vis.map(o => {
@@ -264,6 +279,20 @@ function tegn(){
   }).join("");
   try { localStorage.setItem("ok-filter", JSON.stringify({omr: valgt})); } catch(e) {}
 }
+function mineDocs(){ return mine.map(id => docs.find(d => d.id === id)).filter(Boolean); }
+function spørgMineKnap(){
+  const n = mineDocs().filter(d => d.tekst).length;
+  if (!aiOk || !n) return "";
+  return `<button class="btn" type="button" data-spoergmine="1">Spørg AI i mine${n > MAKS_MINE ? ` (de første ${MAKS_MINE})` : ` (${n})`}</button>`;
+}
+function tegnMineKnap(){ const h = $("hintmine"); if (h) h.innerHTML = spørgMineKnap(); }
+function tegnMine(){
+  const liste = mineDocs();
+  $("res").innerHTML = `<section class="omr"><h2>Mine overenskomster<small>${fmt(liste.length)} valgt</small></h2>
+    <p class="note">Dine valg gemmes kun i denne browser. Tryk på ★ for at fjerne en. Du kan spørge AI i op til ${MAKS_MINE} på én gang.</p>
+    <div class="minebar">${spørgMineKnap()}</div>
+    ${liste.length ? `<ul class="list">${liste.map(række).join("")}</ul>` : `<p class="empty">Du har ikke valgt nogen endnu. Tryk på ☆ ved en overenskomst for at lægge den her.</p>`}</section>`;
+}
 function ændringer(ch){
   const første = ch.length ? ch.map(c => c.tid.slice(0,10)).sort()[0] : "";
   const vis = ch.filter(c => !(c.haendelse === "Ny" && c.tid.slice(0,10) === første)).slice(0, 40);
@@ -282,9 +311,19 @@ const post = (sti, krop) => fetch(`${API}/${sti}`, {method:"POST", headers:{"Con
   .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.fejl || "Noget gik galt. Prøv igen om lidt."); return d; });
 const sidelink = (pdf, side) => `${esc(pdf)}#page=${side}`;
 function visTilbage(n){ $("tilb").textContent = n == null || n > 100 ? "" : n > 0 ? `${n} gratis spørgsmål tilbage i dag` : "Ingen gratis spørgsmål tilbage i dag"; }
+function åbnMine(){
+  const valgte = mineDocs().filter(d => d.tekst).slice(0, MAKS_MINE); if (!valgte.length) return;
+  aktiv = {ids: valgte.map(d => d.id)}; historik = [];
+  $("dlgt").textContent = "Mine overenskomster"; $("aimrk").textContent = "Spørg AI i dine valgte overenskomster";
+  $("dlgm").innerHTML = valgte.map(d => `<a href="${esc(d.pdf)}" rel="noopener">${esc(d.titel)}</a>`).join(" · ");
+  $("dlgadv").innerHTML = "";
+  $("samtale").innerHTML = ""; $("askq").value = "";
+  $("aip").hidden = false; $("hint").hidden = true; $("hoejre").classList.add("chat"); $("askq").focus();
+  spor("spoerg-mine-aabn", {antal: valgte.length});
+}
 function åbn(id){
   const d = docs.find(x => x.id === id); if (!d) return;
-  aktiv = d; historik = [];
+  aktiv = d; historik = []; $("aimrk").textContent = "Spørg AI i denne overenskomst";
   $("dlgt").textContent = d.titel;
   $("dlgm").innerHTML = [d.kilde, d.nummer, d.runde].filter(Boolean).map(esc).join(" · ") + ` · <a href="${esc(d.pdf)}" rel="noopener">PDF</a>`;
   $("dlgadv").innerHTML = d.gaeldende === false ? `<p class="advar">${d.afloest_af && d.afloest_af.length ? `Dokumentet er afløst af ${d.afloest_af.map(esc).join(", ")}.` : "Dokumentet er fjernet hos kilden."} Svaret gælder måske ikke længere.</p>` : "";
@@ -293,7 +332,7 @@ function åbn(id){
 }
 function svarHtml(r){
   const md = t => esc(t.trim()).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
-  const dele = r.dele.map(p => `<p>${md(p.tekst)}</p>` + p.kilder.map(k => `<div class="kilde">${k.forlig ? `<span class="tag">${esc(k.runde || "Nyere")}-forlig</span> ` : ""}"${esc(k.citat)}" <a href="${sidelink(k.pdf || r.dokument.pdf, k.side)}" target="_blank" rel="noopener">side ${esc(k.side)}</a></div>`).join("")).join("");
+  const dele = r.dele.map(p => `<p>${md(p.tekst)}</p>` + p.kilder.map(k => `<div class="kilde">${r.dokumenter && r.dokumenter.length > 1 && k.id ? `<span class="kdok">${esc((r.dokumenter.find(x => x.id === k.id) || {}).titel || "")}:</span> ` : ""}${k.forlig ? `<span class="tag">${esc(k.runde || "Nyere")}-forlig</span> ` : ""}"${esc(k.citat)}" <a href="${sidelink(k.pdf || (r.dokument || {}).pdf || "", k.side)}" target="_blank" rel="noopener">side ${esc(k.side)}</a></div>`).join("")).join("");
   const tjek = (r.nyere_forlig || []).length ? `<p class="meta">Tjekket mod nyere forlig: ${r.nyere_forlig.map(f => `<a href="${esc(f.pdf)}" target="_blank" rel="noopener">${esc(f.titel)}</a>${f.runde ? ` (${esc(f.runde)})` : ""}`).join(", ")}</p>` : "";
   return `<div class="a">${dele}${tjek}</div><div class="vurd" data-id="${esc(r.svar_id)}">Var svaret rigtigt? <button type="button" data-v="op" aria-label="Ja" aria-pressed="false">👍</button><button type="button" data-v="ned" aria-label="Nej" aria-pressed="false">👎</button></div>`;
 }
@@ -305,7 +344,8 @@ $("askf").addEventListener("submit", e => {
   boks.innerHTML = `<p class="q">${esc(q)}</p><div class="a">${TÆNK("AI'en læser dokumentet og skriver et svar. Det tager typisk 5-15 sekunder.")}</div>`;
   $("samtale").append(boks); $("askb").disabled = true; $("askq").value = "";
   $("rul").scrollTop = boks.offsetTop - $("rul").offsetTop - 8;
-  post("spoerg", {id: aktiv.id, spoergsmaal: q, tidligere: historik}).then(r => {
+  spor("spoergsmaal", {flere: !!aktiv.ids});
+  post("spoerg", Object.assign(aktiv.ids ? {ids: aktiv.ids} : {id: aktiv.id}, {spoergsmaal: q, tidligere: historik})).then(r => {
     boks.innerHTML = `<p class="q">${esc(q)}</p>` + svarHtml(r);
     $("rul").scrollTop = boks.offsetTop - $("rul").offsetTop - 8;
     historik.push({spoergsmaal: q, svar: r.dele.map(p => p.tekst).join("")});
@@ -344,6 +384,15 @@ if (Tale) {
 }
 function alertFejl(felt, t){ const p = document.createElement("p"); p.className = "fejl"; p.textContent = t; felt.closest("form").after(p); setTimeout(() => p.remove(), 6000); }
 $("res").addEventListener("click", e => { const b = e.target.closest("[data-ask]"); if (b) åbn(b.dataset.ask); });
+document.addEventListener("click", e => {
+  const m = e.target.closest("[data-mine]");
+  if (m) {
+    const id = m.dataset.mine, i = mine.indexOf(id);
+    if (i >= 0) mine.splice(i, 1); else { mine.push(id); spor("mine-tilvalg", {id}); }
+    gemMine(); tegn(); return;
+  }
+  if (e.target.closest("[data-spoergmine]")) åbnMine();
+});
 $("findf").addEventListener("submit", e => {
   e.preventDefault();
   const q = $("findq").value.trim(); if (!q) return;
