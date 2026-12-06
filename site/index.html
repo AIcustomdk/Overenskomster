@@ -222,11 +222,12 @@ function række(d){
   const opd = [d.udstedt ? `Udstedt ${esc(d.udstedt)}` : "",
     d.versioner > 1 ? `Ny version ${esc(dato(d.aendret))}`
     : d.kildedato ? `${d.kildedato_usikker ? "Uændret siden" : "Opdateret"} ${esc(dato(d.kildedato))}` : ""].filter(Boolean).join(" · ");
+  const nyere = d.nyere && d.nyere.length ? ` · <span class="tag">Har nyere forlig</span>` : "";
   const erst = d.erstatter && d.erstatter.length ? ` · erstatter ${d.erstatter.map(esc).join(", ")}` : "";
   const side = d.side ? `<a href="${esc(d.side)}" rel="noopener">Kildeside</a>` : "";
   const afl = d.afloest_af && d.afloest_af.length ? ` · <span class="fejl">afløst af ${d.afloest_af.map(esc).join(", ")}</span>` : "";
   const spørg = aiOk && d.tekst ? `<button class="ask" type="button" data-ask="${esc(d.id)}">Spørg AI</button>` : "";
-  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}${afl}</div></div><div class="lnk">${spørg}<a href="${esc(d.pdf)}" rel="noopener">PDF</a>${side}</div></li>`;
+  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}${afl}${nyere}</div></div><div class="lnk">${spørg}<a href="${esc(d.pdf)}" rel="noopener">PDF</a>${side}</div></li>`;
 }
 function filtrer(){
   const q = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -286,8 +287,9 @@ function åbn(id){
   $("aip").hidden = false; $("hint").hidden = true; $("askq").focus();
 }
 function svarHtml(r){
-  const dele = r.dele.map(p => `<p>${esc(p.tekst.trim())}</p>` + p.kilder.map(k => `<div class="kilde">"${esc(k.citat)}" <a href="${sidelink(r.dokument.pdf, k.side)}" target="_blank" rel="noopener">side ${k.side}</a></div>`).join("")).join("");
-  return `<div class="a">${dele}</div><div class="vurd" data-id="${esc(r.svar_id)}">Var svaret rigtigt? <button type="button" data-v="op" aria-label="Ja" aria-pressed="false">👍</button><button type="button" data-v="ned" aria-label="Nej" aria-pressed="false">👎</button></div>`;
+  const dele = r.dele.map(p => `<p>${esc(p.tekst.trim())}</p>` + p.kilder.map(k => `<div class="kilde">${k.forlig ? `<span class="tag">${esc(k.runde || "Nyere")}-forlig</span> ` : ""}"${esc(k.citat)}" <a href="${sidelink(k.pdf || r.dokument.pdf, k.side)}" target="_blank" rel="noopener">side ${esc(k.side)}</a></div>`).join("")).join("");
+  const tjek = (r.nyere_forlig || []).length ? `<p class="meta">Tjekket mod nyere forlig: ${r.nyere_forlig.map(f => `<a href="${esc(f.pdf)}" target="_blank" rel="noopener">${esc(f.titel)}</a>${f.runde ? ` (${esc(f.runde)})` : ""}`).join(", ")}</p>` : "";
+  return `<div class="a">${dele}${tjek}</div><div class="vurd" data-id="${esc(r.svar_id)}">Var svaret rigtigt? <button type="button" data-v="op" aria-label="Ja" aria-pressed="false">👍</button><button type="button" data-v="ned" aria-label="Nej" aria-pressed="false">👎</button></div>`;
 }
 $("askf").addEventListener("submit", e => {
   e.preventDefault();
