@@ -16,7 +16,8 @@ from pathlib import Path
 from hent_overenskomster import ARKIV, AzureLager, LokaltLager, dokumenttype, læs_indeks, nu
 from lav_tekst import tekststi
 
-KILDENAVNE = {"kl": "KL", "medst": "Medarbejder- og Kompetencestyrelsen", "privat": "Arbejdsmarkedets parter"}
+KILDENAVNE = {"kl": "KL", "medst": "Medarbejder- og Kompetencestyrelsen", "privat": "Arbejdsmarkedets parter",
+              "manuel": "Arbejdsmarkedets parter"}
 MAKS_ÆNDRINGER = 300
 
 
@@ -37,9 +38,9 @@ MEDST_UDSTEDT = re.compile(r"/cirkulaerer/(\d{4})/([a-zæøå]+)/", re.I)
 def dokumenter(indeks: dict) -> list[dict]:
     ud = []
     for nøgle, p in sorted(indeks.items()):
-        if not p.get("versioner"):
+        if not p.get("versioner") and not p.get("kun_link"):
             continue
-        v = p["versioner"][-1]
+        v = p["versioner"][-1] if p.get("versioner") else {}
         ud.append({
             "id": nøgle,
             "omraade": p.get("område", ""),

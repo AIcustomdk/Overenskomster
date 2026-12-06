@@ -227,7 +227,7 @@ function række(d){
   const side = d.side ? `<a href="${esc(d.side)}" rel="noopener">Kildeside</a>` : "";
   const afl = d.afloest_af && d.afloest_af.length ? ` · <span class="fejl">afløst af ${d.afloest_af.map(esc).join(", ")}</span>` : "";
   const spørg = aiOk && d.tekst ? `<button class="ask" type="button" data-ask="${esc(d.id)}">Spørg AI</button>` : "";
-  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}${afl}${nyere}</div></div><div class="lnk">${spørg}<a href="${esc(d.pdf)}" rel="noopener">PDF</a>${side}</div></li>`;
+  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}${afl}${nyere}</div></div><div class="lnk">${spørg}${d.pdf ? `<a href="${esc(d.pdf)}" rel="noopener">PDF</a>` : ""}${side}</div></li>`;
 }
 function filtrer(){
   const q = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
