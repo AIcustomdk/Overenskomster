@@ -53,6 +53,7 @@ ul.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .meta{font-size:13px;color:var(--mute)}
 .tag{display:inline-block;font-size:13px;padding:0 7px;border-radius:99px;background:var(--tint);color:var(--ink);margin-right:6px}
 .tag.gone{background:transparent;color:var(--warn);border:1px solid currentColor}
+.opd{white-space:nowrap}
 .lnk{display:flex;gap:12px;font-size:14px;white-space:nowrap}
 .more{margin-top:10px;font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--blue);cursor:pointer}
 aside{position:sticky;top:84px;border-left:1px solid var(--line);padding-left:24px}
@@ -124,10 +125,11 @@ function række(d){
   const privat = d.omraade === "Privat";
   const nr = privat ? esc(d.gruppe) : d.nummer ? esc(d.nummer) : "";
   const runde = d.runde ? (d.nummer ? `<span>${esc(d.runde)}</span>` : `<span style="display:inline;margin:0">${esc(d.runde)}</span>`) : "";
-  const tags = `<span class="tag">${esc(d.type)}</span>` + (d.forsvundet ? `<span class="tag gone">Fjernet hos kilden ${esc(dato(d.forsvundet))}</span>` : "") + (privat ? "" : esc(d.kilde));
+  const tags = `<span class="tag">${esc(d.type)}</span>` + (d.forsvundet ? `<span class="tag gone">Fjernet hos kilden ${esc(dato(d.forsvundet))}</span>` : "") + (privat ? "" : esc(d.kilde) + " · ");
+  const opd = d.kildedato ? `Opdateret ${esc(dato(d.kildedato))}` : d.aendret ? `Hentet ${esc(dato(d.aendret))}` : "";
   const erst = d.erstatter && d.erstatter.length ? ` · erstatter ${d.erstatter.map(esc).join(", ")}` : "";
   const side = d.side ? `<a href="${esc(d.side)}" rel="noopener">Kildeside</a>` : "";
-  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${erst}</div></div><div class="lnk"><a href="${esc(d.pdf)}" rel="noopener">PDF</a>${side}</div></li>`;
+  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}</div></div><div class="lnk"><a href="${esc(d.pdf)}" rel="noopener">PDF</a>${side}</div></li>`;
 }
 function filtrer(){
   const q = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);

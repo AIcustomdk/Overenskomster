@@ -8,12 +8,21 @@ import csv
 import io
 import json
 import os
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from hent_overenskomster import ARKIV, AzureLager, LokaltLager, dokumenttype, læs_indeks, nu
 
 KILDENAVNE = {"kl": "KL", "medst": "Medarbejder- og Kompetencestyrelsen", "privat": "Arbejdsmarkedets parter"}
 MAKS_ÆNDRINGER = 300
+
+
+def kildedato(v: dict) -> str:
+    """Hvornår kilden sidst ændrede filen (Last-Modified), som ÅÅÅÅ-MM-DD, ellers tom."""
+    try:
+        return parsedate_to_datetime(v.get("last_modified") or "").date().isoformat()
+    except (TypeError, ValueError, IndexError):
+        return ""
 
 
 def dokumenter(indeks: dict) -> list[dict]:
@@ -34,7 +43,8 @@ def dokumenter(indeks: dict) -> list[dict]:
             "pdf": v.get("url") or p.get("url", ""),
             "side": p.get("side", ""),
             "versioner": len(p["versioner"]),
-            "aendret": (v.get("hentet") or "")[:10],
+            "aendret": (v.get("hentet") or "")[:10],   # hvornår vi fik denne version
+            "kildedato": kildedato(v),                 # hvornår kilden sidst ændrede filen
             "erstatter": (p.get("ekstra") or {}).get("erstatter", []),
             "forsvundet": (p.get("forsvundet") or "")[:10],
         })
