@@ -90,6 +90,8 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 .forkl{display:flex;gap:10px;align-items:flex-start;background:#fff4e6;border:1px solid #f5c08a;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px;line-height:1.45;color:#5c2d0a}
 .forkl .tag{flex:none;margin:0}
 .tag.forlig{background:#fff4e6;color:#8a3b06;border:1px solid #f5c08a}
+.soeginfo{background:#eef1ff;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
+.lnkbtn{font:inherit;background:none;border:0;padding:0;color:#2b3bd9;text-decoration:underline;cursor:pointer;font-weight:600}
 .chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
 .find{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:20px;background:var(--tint)}
 .find h2{font-size:20px;margin:0 0 4px}
@@ -275,11 +277,24 @@ function række(d){
     + `<button class="stj" type="button" data-mine="${esc(d.id)}" aria-pressed="${mine.includes(d.id)}" title="${mine.includes(d.id) ? "Fjern fra Mine overenskomster" : "Læg i Mine overenskomster"}" aria-label="Mine overenskomster">${mine.includes(d.id) ? "★" : "☆"}</button>`;
   return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}${afl}${nyere}${flg}</div></div><div class="lnk">${spørg}${d.pdf ? `<a href="${esc(d.pdf)}" rel="noopener">PDF</a>` : ""}${side}</div></li>`;
 }
+const SMÅORD = new Set("for om til i og af på med ved en et den det de der som fra eller paa".split(" "));
+const norm = x => String(x || "").toLowerCase().replace(/æ/g, "ae").replace(/ø/g, "oe").replace(/å/g, "aa").replace(/aa/g, "a").replace(/[-–_.,;:/()"']/g, " ");
+let nærmeste = false;
 function filtrer(){
-  const q = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const alle = norm($("q").value).split(/\s+/).filter(Boolean);
+  const q = alle.filter(w => !SMÅORD.has(w));
+  const ord = q.length ? q : alle;
   const t = $("type").value, r = $("runde").value, g = $("kungld").checked;
-  return docs.filter(d => (!t || d.type === t) && (!r || d.runde === r) && (!g || d.gaeldende !== false) &&
-    q.every(w => (d.titel+" "+d.nummer+" "+d.gruppe+" "+d.kilde+" "+d.omraade).toLowerCase().includes(w)));
+  const basis = docs.filter(d => (!t || d.type === t) && (!r || d.runde === r) && (!g || d.gaeldende !== false));
+  nærmeste = false;
+  if (!ord.length) return basis;
+  const tekst = d => d._s || (d._s = norm([d.titel, d.nummer, d.gruppe, d.kilde, d.omraade, d.type, d.runde].join(" ")));
+  const fuld = basis.filter(d => ord.every(w => tekst(d).includes(w)));
+  if (fuld.length || ord.length < 2) return fuld;
+  const krav = Math.ceil(ord.length / 2);
+  const del = basis.map(d => [d, ord.filter(w => tekst(d).includes(w)).length]).filter(x => x[1] >= krav).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  nærmeste = del.length > 0;
+  return del;
 }
 function tegn(){
   const hits = filtrer();
@@ -291,7 +306,10 @@ function tegn(){
   $("n").textContent = `${fmt(hits.length)} af ${fmt(docs.length)} dokumenter`;
   const vis = OMR.filter(o => !valgt || o.k === valgt);
   const synlige = vis.flatMap(o => pr[o.k]);
-  $("res").innerHTML = forklaring(synlige) + vis.map(o => {
+  const andre = valgt && !pr[valgt].length ? OMR.filter(o => pr[o.k].length).map(o => `<button class="lnkbtn" type="button" data-hop="${o.k}">${fmt(pr[o.k].length)} i ${o.k}</button>`) : [];
+  const info = (nærmeste ? `<p class="soeginfo">Ingen dokumenter indeholder alle ordene. Her er dem, der ligner mest.</p>` : "")
+    + (andre.length ? `<p class="soeginfo">Ingen hits i ${esc(valgt)}, men der er ${andre.join(", ")}.</p>` : "");
+  $("res").innerHTML = info + forklaring(synlige) + vis.map(o => {
     const liste = pr[o.k].sort(nrSort);
     const alle = åbne.has(o.k) || liste.length <= VIS + 5;
     const del = alle ? liste : liste.slice(0, VIS);
@@ -331,7 +349,7 @@ function ændringer(ch){
     : `<li class="empty">Ingen ændringer endnu. Når en kilde lægger en ny eller ændret version ud, står den her dagen efter.</li>`;
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; valgt = valgt === b.dataset.k ? "" : b.dataset.k; $("findres").innerHTML = ""; tegn(); });
-$("res").addEventListener("click", e => { const b = e.target.closest("[data-more]"); if (!b) return; åbne.add(b.dataset.more); tegn(); });
+$("res").addEventListener("click", e => { const h = e.target.closest("[data-hop]"); if (h) { valgt = h.dataset.hop; tegn(); return; } const b = e.target.closest("[data-more]"); if (!b) return; åbne.add(b.dataset.more); tegn(); });
 let timer; $("q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(tegn, 120); });
 $("type").addEventListener("change", tegn); $("runde").addEventListener("change", tegn); $("kungld").addEventListener("change", tegn);
 
