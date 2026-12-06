@@ -59,7 +59,13 @@ Regler:
 - Regn ikke løn eller tillæg ud for en bestemt person. Gengiv satser og regler, som de står, med angivelse af hvilket år/hvilken dato satsen gælder fra, hvis dokumentet siger det.
 - Skriv på klart, kort dansk uden juridisk fagsprog, med mindre det står sådan i teksten. Brug korte afsnit.
 - Nævn ikke sidetal; dem viser siden selv ud fra dine citater.
-- Er dokumentet markeret som afløst eller fjernet, så start svaret med at sige det."""
+- Er dokumentet markeret som afløst eller fjernet, så start svaret med at sige det.
+
+Nyere forlig:
+- Det første dokument er det, brugeren har valgt. Følger der dokumenter med "Nyere forlig" i titlen, er det forlig fra en senere overenskomstrunde, som kan ændre det første dokument.
+- Tjek altid forligene for det, der spørges om. Ændrer et forlig det, så skriv først, hvad der gælder nu ifølge forliget (med citat fra forliget), og derefter kort, hvad der stod i det oprindelige dokument (med citat). Det nyeste forlig går forud ved uenighed.
+- Nævner forligene ikke emnet, så svar ud fra det første dokument og skriv i én sætning, at du ikke har fundet ændringer til emnet i de nyere forlig.
+- Er det første dokument fra en ældre runde (se "nyere_runde_findes" i dets kontekst), og følger der ingen forlig med, så skriv i én sætning, at en nyere overenskomstrunde kan have ændret satser og regler, og at brugeren bør tjekke det hos kilden."""
 
 FIND_SYSTEM = """Du hjælper med at finde den overenskomst, der sandsynligvis gælder for en stilling.
 Du får en liste over gældende dokumenter (id, område, nummer, titel) og en beskrivelse fra brugeren.
@@ -201,7 +207,42 @@ def _json_ind(req: func.HttpRequest) -> dict:
 
 # ------------------------------------------------------------------ /api/spoerg
 
-def _dokumentblok(meta: dict, tekst: dict) -> tuple[dict, list[int]]:
+MAKS_FORLIG_TEGN = 400_000      # samlet tekst fra nyere forlig pr. spørgsmål
+
+
+def _rundeår(runde: str | None) -> int:
+    import re
+    m = re.fullmatch(r"OK(\d\d)", runde or "")
+    return (2000 + int(m.group(1)) if int(m.group(1)) < 50 else 1900 + int(m.group(1))) if m else 0
+
+
+def _nyere_runde_findes(meta: dict) -> bool:
+    år = _rundeår(meta.get("runde"))
+    return bool(år) and any(d.get("kilde") == meta.get("kilde") and _rundeår(d.get("runde")) > år
+                            for d in _katalog().values())
+
+
+def _nyere_forlig(meta: dict) -> list[tuple[dict, dict]]:
+    """Nyere forlig (fra data.json-feltet 'nyere') med tekst, inden for MAKS_FORLIG_TEGN."""
+    katalog, ud, tegn = _katalog(), [], 0
+    for nid in meta.get("nyere") or []:
+        fm = katalog.get(nid)
+        ft = _læs_json(_tekststi(nid), levetid=6 * 3600) if fm else None
+        if not ft or not ft.get("sider") or ft.get("scannet"):
+            continue
+        if tegn + ft.get("tegn", 0) > MAKS_FORLIG_TEGN:
+            continue
+        tegn += ft.get("tegn", 0)
+        ud.append((fm, ft))
+    return ud
+
+
+def _kort(meta: dict) -> dict:
+    return {"id": meta.get("id"), "titel": meta.get("titel"), "pdf": meta.get("pdf"), "runde": meta.get("runde")}
+
+
+def _dokumentblok(meta: dict, tekst: dict, cache: bool = True, forlig: bool = False,
+                  nyere_runde: bool = False) -> tuple[dict, list[int]]:
     """Hele dokumentet som én tekstblok med citater slået til. Returnerer også, hvor hver side starter."""
     starter, dele, pos = [], [], 0
     for side in tekst["sider"]:
@@ -214,14 +255,20 @@ def _dokumentblok(meta: dict, tekst: dict) -> tuple[dict, list[int]]:
         "status": "gældende" if meta.get("gaeldende", True)
         else ("afløst af " + ", ".join(meta["afloest_af"]) if meta.get("afloest_af") else "fjernet hos kilden"),
     }
+    if nyere_runde:
+        kontekst["nyere_runde_findes"] = True
+    titel = (meta.get("titel") or tekst.get("titel") or "")
+    if forlig:
+        titel = f"Nyere forlig ({meta.get('runde')}): {titel}"
     blok = {
         "type": "document",
         "source": {"type": "text", "media_type": "text/plain", "data": "\n\n".join(dele)},
-        "title": (meta.get("titel") or tekst.get("titel") or "")[:250],
+        "title": titel[:250],
         "context": json.dumps(kontekst, ensure_ascii=False),
         "citations": {"enabled": True},
-        "cache_control": {"type": "ephemeral", "ttl": "1h"},
     }
+    if cache:
+        blok["cache_control"] = {"type": "ephemeral", "ttl": "1h"}
     return blok, starter
 
 
@@ -255,14 +302,22 @@ def spoerg(req: func.HttpRequest) -> func.HttpResponse:
         _giv_tilbage("_i_alt", "spoerg")
         return _fejl(f"Du har brugt dine {GRATIS_PR_DAG} gratis spørgsmål i dag. Prøv igen i morgen.", 429)
 
-    blok, starter = _dokumentblok(meta, tekst)
+    forlig = _nyere_forlig(meta)
+    hoved, starter = _dokumentblok(meta, tekst, cache=not forlig,
+                                   nyere_runde=not forlig and _nyere_runde_findes(meta))
+    kilder_meta, alle_starter, blokke = [meta], [starter], [hoved]
+    for i, (fm, ft) in enumerate(forlig):
+        b, st = _dokumentblok(fm, ft, cache=i == len(forlig) - 1, forlig=True)
+        blokke.append(b)
+        kilder_meta.append(fm)
+        alle_starter.append(st)
     beskeder: list[dict] = []
     tidligere = [t for t in (ind.get("tidligere") or []) if isinstance(t, dict)][-MAKS_TIDLIGERE:]
     for i, t in enumerate(tidligere):
         indhold = [{"type": "text", "text": str(t.get("spoergsmaal", ""))[:MAKS_SPØRGSMÅL]}]
-        beskeder += [{"role": "user", "content": ([blok] if i == 0 else []) + indhold},
+        beskeder += [{"role": "user", "content": (blokke if i == 0 else []) + indhold},
                      {"role": "assistant", "content": str(t.get("svar", ""))[:4000] or "-"}]
-    beskeder.append({"role": "user", "content": ([] if tidligere else [blok]) + [{"type": "text", "text": spm}]})
+    beskeder.append({"role": "user", "content": ([] if tidligere else blokke) + [{"type": "text", "text": spm}]})
 
     try:
         r = _claude.messages.create(model=model, max_tokens=4000, system=SYSTEM, messages=beskeder)
@@ -281,7 +336,12 @@ def spoerg(req: func.HttpRequest) -> func.HttpResponse:
         kilder = []
         for c in b.citations or []:
             if c.type == "char_location":
-                kilder.append({"citat": c.cited_text.strip(), "side": _side(starter, c.start_char_index)})
+                di = getattr(c, "document_index", 0) or 0
+                di = di if 0 <= di < len(kilder_meta) else 0
+                km = kilder_meta[di]
+                kilder.append({"citat": c.cited_text.strip(), "side": _side(alle_starter[di], c.start_char_index),
+                               "id": km.get("id"), "pdf": km.get("pdf"), "runde": km.get("runde"),
+                               "forlig": di > 0})
         dele.append({"tekst": b.text, "kilder": kilder})
 
     svar_id = uuid.uuid4().hex
@@ -303,6 +363,7 @@ def spoerg(req: func.HttpRequest) -> func.HttpResponse:
                    "cache_laes": r.usage.cache_read_input_tokens or 0, "ud": r.usage.output_tokens},
         "dokument": {"id": nøgle, "titel": meta.get("titel"), "pdf": meta.get("pdf"),
                      "gaeldende": meta.get("gaeldende", True), "afloest_af": meta.get("afloest_af", [])},
+        "nyere_forlig": [_kort(fm) for fm, _ in forlig],
     })
 
 

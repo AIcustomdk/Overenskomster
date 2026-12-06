@@ -87,7 +87,9 @@ def kald(f, krop, ip="1.2.3.4"):
 def test_svar_med_citat_og_sidetal():
     s, d = kald(fa.spoerg, {"id": "kl:66.01", "spoergsmaal": "Hvor stort er tillægget?"})
     assert s == 200
-    assert d["dele"][0]["kilder"] == [{"citat": "Der ydes et tillæg på 1.234 kr. pr. måned.", "side": 2}]
+    k = d["dele"][0]["kilder"]
+    assert len(k) == 1 and k[0]["citat"] == "Der ydes et tillæg på 1.234 kr. pr. måned." and k[0]["side"] == 2
+    assert k[0]["pdf"] == "https://eks.dk/a.pdf" and k[0]["forlig"] is False
     assert d["tilbage"] == 1
     blok = fa._claude.kald[0]["messages"][0]["content"][0]
     assert blok["citations"] == {"enabled": True} and blok["cache_control"]["type"] == "ephemeral"
@@ -151,3 +153,47 @@ def test_forhaandsvisning_og_data(monkeypatch, tmp_path):
     assert s == 200 and json.loads(b) == KATALOG
     monkeypatch.setattr(fa, "_SIDE", str(tmp_path / "mangler.html"))
     assert hent(fa.side)[0] == 404
+
+
+def test_nyere_forlig_sendes_med_og_citater_peger_paa_forliget(monkeypatch):
+    gammel = {"id": "kl:41.21", "titel": "Overenskomst for rengøring", "kilde": "KL", "nummer": "41.21",
+              "runde": "OK24", "pdf": "https://eks.dk/ok24.pdf", "gaeldende": True, "nyere": ["kl:forlig-x"]}
+    forlig = {"id": "kl:forlig-x", "titel": "Forlig - Rengøring (41.21)", "kilde": "KL", "nummer": "",
+              "runde": "OK26", "pdf": "https://eks.dk/forlig.pdf", "gaeldende": True}
+    filer = {"site/data.json": {"dokumenter": [gammel, forlig]},
+             "tekst/kl-41-21.json": {"sider": ["Gammel tekst."], "tegn": 20},
+             "tekst/kl-forlig-x.json": {"sider": ["Forside", "Der ydes et tillæg på 1.234 kr. pr. måned."], "tegn": 60}}
+    monkeypatch.setattr(fa, "_læs_json", lambda sti, levetid=0: filer.get(sti))
+
+    class ForligClaude(FalskClaude):
+        def create(self, **kw):
+            self.kald.append(kw)
+            data = kw["messages"][0]["content"][1]["source"]["data"]
+            cit = NS(type="char_location", cited_text="Der ydes et tillæg på 1.234 kr. pr. måned.",
+                     start_char_index=data.index("Der ydes"), document_index=1)
+            return NS(stop_reason="end_turn", model=kw["model"],
+                      usage=NS(input_tokens=1, cache_read_input_tokens=0, cache_creation_input_tokens=0, output_tokens=1),
+                      content=[NS(type="text", text="Efter OK26 er tillægget 1.234 kr.", citations=[cit])])
+
+    monkeypatch.setattr(fa, "_claude", ForligClaude())
+    s, d = kald(fa.spoerg, {"id": "kl:41.21", "spoergsmaal": "Hvad er tillægget?"})
+    assert s == 200
+    indhold = fa._claude.kald[0]["messages"][0]["content"]
+    assert indhold[1]["title"].startswith("Nyere forlig (OK26)")
+    assert "cache_control" not in indhold[0] and "cache_control" in indhold[1]
+    k = d["dele"][0]["kilder"][0]
+    assert k["side"] == 2 and k["pdf"] == "https://eks.dk/forlig.pdf" and k["forlig"] is True
+    assert d["nyere_forlig"][0]["id"] == "kl:forlig-x"
+
+
+def test_aeldre_runde_uden_forlig_faar_markering(monkeypatch):
+    gammel = {"id": "kl:6.30.11", "titel": "Frederiksberg", "kilde": "KL", "nummer": "6.30.11", "runde": "OK24",
+              "pdf": "p", "gaeldende": True}
+    ny = {"id": "kl:30.12", "titel": "Ny", "kilde": "KL", "nummer": "30.12", "runde": "OK26", "pdf": "q", "gaeldende": True}
+    filer = {"site/data.json": {"dokumenter": [gammel, ny]},
+             "tekst/kl-6-30-11.json": {"sider": ["x", "Der ydes et tillæg på 1.234 kr. pr. måned."], "tegn": 50}}
+    monkeypatch.setattr(fa, "_læs_json", lambda sti, levetid=0: filer.get(sti))
+    s, d = kald(fa.spoerg, {"id": "kl:6.30.11", "spoergsmaal": "Tillæg?"})
+    assert s == 200 and d["nyere_forlig"] == []
+    blok = fa._claude.kald[0]["messages"][0]["content"][0]
+    assert json.loads(blok["context"])["nyere_runde_findes"] is True and "cache_control" in blok
