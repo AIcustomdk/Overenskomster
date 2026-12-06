@@ -8,6 +8,8 @@ import csv
 import io
 import json
 import os
+import re
+from collections import Counter
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
@@ -23,6 +25,12 @@ def kildedato(v: dict) -> str:
         return parsedate_to_datetime(v.get("last_modified") or "").date().isoformat()
     except (TypeError, ValueError, IndexError):
         return ""
+
+
+# Når mange filer fra samme kilde har samme Last-Modified, er det typisk datoen for en flytning af
+# kildens website, ikke en ændring af overenskomsten. Så viser siden "uændret siden" i stedet for "opdateret".
+MASSEDATO_GRÆNSE = 25
+MEDST_UDSTEDT = re.compile(r"/cirkulaerer/(\d{4})/([a-zæøå]+)/", re.I)
 
 
 def dokumenter(indeks: dict) -> list[dict]:
@@ -47,7 +55,11 @@ def dokumenter(indeks: dict) -> list[dict]:
             "kildedato": kildedato(v),                 # hvornår kilden sidst ændrede filen
             "erstatter": (p.get("ekstra") or {}).get("erstatter", []),
             "forsvundet": (p.get("forsvundet") or "")[:10],
+            "udstedt": " ".join(reversed(m.groups())).lower() if (m := MEDST_UDSTEDT.search(p.get("side", ""))) else "",
         })
+    antal = Counter((d["kilde"], d["kildedato"]) for d in ud if d["kildedato"])
+    for d in ud:
+        d["kildedato_usikker"] = antal[(d["kilde"], d["kildedato"])] > MASSEDATO_GRÆNSE
     return ud
 
 
