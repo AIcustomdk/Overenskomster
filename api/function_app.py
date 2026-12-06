@@ -46,7 +46,8 @@ LOFT_PR_DAG = int(os.environ.get("LOFT_PR_DAG", "500"))
 TEST_MODELLER = {"claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"}
 MAKS_SPØRGSMÅL = 1000          # tegn
 MAKS_TIDLIGERE = 3              # opfølgende spørgsmål i samme samtale
-MAKS_DOKUMENT = 800_000         # tegn (ca. 200.000 tokens)
+MAKS_DOKUMENT = 800_000         # tegn (ca. 200.000 tokens) i alt pr. spørgsmål
+MAKS_VALGTE = 5                 # "Mine overenskomster": spørg i op til 5 ad gangen
 GEM_DAGE = 90
 
 SYSTEM = """Du hjælper med at slå op i danske overenskomster, aftaler og cirkulærer.
@@ -65,6 +66,7 @@ Nyere forlig:
 - Det første dokument er det, brugeren har valgt. Følger der dokumenter med "Nyere forlig" i titlen, er det forlig fra en senere overenskomstrunde, som kan ændre det første dokument.
 - Tjek altid forligene for det, der spørges om. Ændrer et forlig det, så skriv først, hvad der gælder nu ifølge forliget (med citat fra forliget), og derefter kort, hvad der stod i det oprindelige dokument (med citat). Det nyeste forlig går forud ved uenighed.
 - Nævner forligene ikke emnet, så svar ud fra det første dokument og skriv i én sætning, at du ikke har fundet ændringer til emnet i de nyere forlig.
+- Er der flere dokumenter med "Valgt overenskomst" i titlen, har brugeren valgt dem selv. Svar ud fra dem alle: sig for hver relevant overenskomst, hvad den siger (nævn den ved navn), og sig tydeligt, hvis de er forskellige. Spring dem over, der ikke handler om emnet, og nævn kort hvilke det var. Hvilken der gælder for en bestemt medarbejder, afhænger af ansættelsen; sig det, men gæt ikke.
 - Er det første dokument fra en ældre runde (se "nyere_runde_findes" i dets kontekst), og følger der ingen forlig med, så skriv i én sætning, at en nyere overenskomstrunde kan have ændret satser og regler, og at brugeren bør tjekke det hos kilden."""
 
 FIND_SYSTEM = """Du hjælper med at finde den overenskomst, der sandsynligvis gælder for en stilling.
@@ -242,7 +244,7 @@ def _kort(meta: dict) -> dict:
 
 
 def _dokumentblok(meta: dict, tekst: dict, cache: bool = True, forlig: bool = False,
-                  nyere_runde: bool = False) -> tuple[dict, list[int]]:
+                  nyere_runde: bool = False, valgt: bool = False) -> tuple[dict, list[int]]:
     """Hele dokumentet som én tekstblok med citater slået til. Returnerer også, hvor hver side starter."""
     starter, dele, pos = [], [], 0
     for side in tekst["sider"]:
@@ -260,6 +262,8 @@ def _dokumentblok(meta: dict, tekst: dict, cache: bool = True, forlig: bool = Fa
     titel = (meta.get("titel") or tekst.get("titel") or "")
     if forlig:
         titel = f"Nyere forlig ({meta.get('runde')}): {titel}"
+    elif valgt:
+        titel = f"Valgt overenskomst: {titel}"
     blok = {
         "type": "document",
         "source": {"type": "text", "media_type": "text/plain", "data": "\n\n".join(dele)},
@@ -279,18 +283,29 @@ def _side(starter: list[int], tegn: int) -> int:
 @app.route(route="spoerg", methods=["POST"])
 def spoerg(req: func.HttpRequest) -> func.HttpResponse:
     ind = _json_ind(req)
-    nøgle = str(ind.get("id", ""))
+    ids = ind.get("ids") if isinstance(ind.get("ids"), list) else [ind.get("id", "")]
+    ids = list(dict.fromkeys(str(i) for i in ids if i))
+    if not ids or len(ids) > MAKS_VALGTE:
+        return _fejl(f"Vælg mellem 1 og {MAKS_VALGTE} overenskomster.")
+    nøgle = ids[0]
     spm = str(ind.get("spoergsmaal", "")).strip()
     if not spm or len(spm) > MAKS_SPØRGSMÅL:
         return _fejl(f"Skriv et spørgsmål på højst {MAKS_SPØRGSMÅL} tegn.")
-    meta = _katalog().get(nøgle)
-    tekst = _læs_json(_tekststi(nøgle), levetid=6 * 3600) if meta else None
-    if not meta or not tekst or not tekst.get("sider"):
-        return _fejl("Der er ikke tekst til dette dokument endnu.", 404)
-    if tekst.get("scannet"):
-        return _fejl("Dokumentet er en scannet PDF uden tekst, så AI'en kan ikke læse det.", 422)
-    if tekst.get("tegn", 0) > MAKS_DOKUMENT:
-        return _fejl("Dokumentet er for stort til at spørge i endnu.", 422)
+    valgte, tegn = [], 0
+    for i in ids:
+        meta = _katalog().get(i)
+        tekst = _læs_json(_tekststi(i), levetid=6 * 3600) if meta else None
+        navn = (meta or {}).get("titel") or i
+        if not meta or not tekst or not tekst.get("sider"):
+            return _fejl(f"Der er ikke tekst til {navn} endnu.", 404)
+        if tekst.get("scannet"):
+            return _fejl(f"{navn} er en scannet PDF uden tekst, så AI'en kan ikke læse den.", 422)
+        tegn += tekst.get("tegn", 0)
+        valgte.append((meta, tekst))
+    if tegn > MAKS_DOKUMENT:
+        return _fejl("Dokumentet er for stort til at spørge i endnu." if len(ids) == 1
+                     else "De valgte overenskomster er tilsammen for store. Vælg færre ad gangen.", 422)
+    meta = valgte[0][0]
 
     test = _er_test(req)
     model = ind.get("model") if test and ind.get("model") in TEST_MODELLER else MODEL
@@ -302,14 +317,22 @@ def spoerg(req: func.HttpRequest) -> func.HttpResponse:
         _giv_tilbage("_i_alt", "spoerg")
         return _fejl(f"Du har brugt dine {GRATIS_PR_DAG} gratis spørgsmål i dag. Prøv igen i morgen.", 429)
 
-    forlig = _nyere_forlig(meta)
-    hoved, starter = _dokumentblok(meta, tekst, cache=not forlig,
-                                   nyere_runde=not forlig and _nyere_runde_findes(meta))
-    kilder_meta, alle_starter, blokke = [meta], [starter], [hoved]
-    for i, (fm, ft) in enumerate(forlig):
-        b, st = _dokumentblok(fm, ft, cache=i == len(forlig) - 1, forlig=True)
+    # Valgte dokumenter først, derefter nyere forlig til dem (uden dubletter), så længe der er plads.
+    flere = len(valgte) > 1
+    forlig, sete = [], set(ids)
+    for m, _ in valgte:
+        for fm, ft in _nyere_forlig(m):
+            if fm["id"] not in sete and tegn + ft.get("tegn", 0) <= MAKS_DOKUMENT:
+                sete.add(fm["id"])
+                tegn += ft.get("tegn", 0)
+                forlig.append((fm, ft))
+    alle = [(m, t, False) for m, t in valgte] + [(fm, ft, True) for fm, ft in forlig]
+    kilder_meta, alle_starter, blokke = [], [], []
+    for i, (m, t, er_forlig) in enumerate(alle):
+        b, st = _dokumentblok(m, t, cache=i == len(alle) - 1, forlig=er_forlig, valgt=flere and not er_forlig,
+                              nyere_runde=not er_forlig and not m.get("nyere") and _nyere_runde_findes(m))
         blokke.append(b)
-        kilder_meta.append(fm)
+        kilder_meta.append(m)
         alle_starter.append(st)
     beskeder: list[dict] = []
     tidligere = [t for t in (ind.get("tidligere") or []) if isinstance(t, dict)][-MAKS_TIDLIGERE:]
@@ -347,7 +370,7 @@ def spoerg(req: func.HttpRequest) -> func.HttpResponse:
     svar_id = uuid.uuid4().hex
     try:
         _tabel("spoergsmaal").create_entity({
-            "PartitionKey": _dag(), "RowKey": svar_id, "dokument": nøgle, "spoergsmaal": spm,
+            "PartitionKey": _dag(), "RowKey": svar_id, "dokument": ",".join(ids)[:1000], "spoergsmaal": spm,
             "svar": "".join(d["tekst"] for d in dele)[:30000], "model": r.model,
             "tokens_ind": r.usage.input_tokens, "tokens_cache": r.usage.cache_read_input_tokens or 0,
             "tokens_ud": r.usage.output_tokens,
@@ -364,6 +387,7 @@ def spoerg(req: func.HttpRequest) -> func.HttpResponse:
         "dokument": {"id": nøgle, "titel": meta.get("titel"), "pdf": meta.get("pdf"),
                      "gaeldende": meta.get("gaeldende", True), "afloest_af": meta.get("afloest_af", [])},
         "nyere_forlig": [_kort(fm) for fm, _ in forlig],
+        "dokumenter": [_kort(m) for m, _ in valgte],
     })
 
 

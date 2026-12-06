@@ -197,3 +197,23 @@ def test_aeldre_runde_uden_forlig_faar_markering(monkeypatch):
     assert s == 200 and d["nyere_forlig"] == []
     blok = fa._claude.kald[0]["messages"][0]["content"][0]
     assert json.loads(blok["context"])["nyere_runde_findes"] is True and "cache_control" in blok
+
+
+def test_spoerg_paa_tvaers_af_valgte(monkeypatch):
+    a = {"id": "kl:66.01", "titel": "Dagplejere", "kilde": "KL", "runde": "OK26", "pdf": "a.pdf", "gaeldende": True}
+    b = {"id": "kl:41.21", "titel": "Rengøring", "kilde": "KL", "runde": "OK26", "pdf": "b.pdf", "gaeldende": True}
+    filer = {"site/data.json": {"dokumenter": [a, b]},
+             "tekst/kl-66-01.json": {"sider": SIDER, "tegn": 80},
+             "tekst/kl-41-21.json": {"sider": ["Rengøring."], "tegn": 10}}
+    monkeypatch.setattr(fa, "_læs_json", lambda sti, levetid=0: filer.get(sti))
+    s, d = kald(fa.spoerg, {"ids": ["kl:66.01", "kl:41.21"], "spoergsmaal": "Tillæg?"})
+    assert s == 200
+    indhold = fa._claude.kald[0]["messages"][0]["content"]
+    assert [b["title"] for b in indhold[:2]] == ["Valgt overenskomst: Dagplejere", "Valgt overenskomst: Rengøring"]
+    assert "cache_control" in indhold[1] and "cache_control" not in indhold[0]
+    assert [x["id"] for x in d["dokumenter"]] == ["kl:66.01", "kl:41.21"]
+
+
+def test_for_mange_valgte():
+    s, d = kald(fa.spoerg, {"ids": [f"kl:{i}" for i in range(6)], "spoergsmaal": "x"})
+    assert s == 400
