@@ -54,6 +54,16 @@ Login i Azure sker uden gemt adgangskode (OIDC). ID'erne (ikke hemmelige) står 
 
 Scriptet spørger kilderne, om filen er ændret, før det henter den. Kørslerne efter den første går derfor hurtigt.
 
+## Manuelt hentede overenskomster (indbakken)
+
+Nogle overenskomster kan robotten ikke eller må ikke hente. Dem kan du hente i din browser og lægge i arkivet:
+
+1. Find filnavnet i `manuelle.csv` og gem PDF'en med præcis det navn. Står den ikke på listen, så kald filen `Organisation - Titel.pdf`, fx `HK - Funktionæroverenskomsten 2025-2028.pdf`.
+2. Gå til Azure-portalen: Lagerkonti, `stoverenskomster`, Containere, `arkiv`, Upload. Under Avanceret skriver du `indbakke` i "Upload to folder". Siger portalen, at du ikke har adgang, så klik "Skift til adgangsnøgle" øverst.
+3. Næste nat lægges filen ind i arkivet. Kommer der en ny udgave, så upload den med samme navn og vælg "Overskriv". Den gamle version gemmes.
+
+Siden linker altid til kildesiden (kolonnen `kildeside`), ikke til vores kopi. Rækker i `manuelle.csv` uden fil vises på siden med "Kildeside"-link alene.
+
 ## Bevidste valg
 
 - **Scriptet giver sig til kende** som "AIcustom-overenskomstarkiv" og overholder robots.txt.

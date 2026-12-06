@@ -131,7 +131,7 @@ function række(d){
     : d.kildedato ? `${d.kildedato_usikker ? "Uændret siden" : "Opdateret"} ${esc(dato(d.kildedato))}` : ""].filter(Boolean).join(" · ");
   const erst = d.erstatter && d.erstatter.length ? ` · erstatter ${d.erstatter.map(esc).join(", ")}` : "";
   const side = d.side ? `<a href="${esc(d.side)}" rel="noopener">Kildeside</a>` : "";
-  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}</div></div><div class="lnk"><a href="${esc(d.pdf)}" rel="noopener">PDF</a>${side}</div></li>`;
+  return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}</div></div><div class="lnk">${d.pdf ? `<a href="${esc(d.pdf)}" rel="noopener">PDF</a>` : ""}${side}</div></li>`;
 }
 function filtrer(){
   const q = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);

@@ -5,13 +5,14 @@ Kilder i denne version:
   - KL (kommuner): alle PDF'er på KL's overenskomstsider
   - Medarbejder- og Kompetencestyrelsen (stat): alle cirkulærer med PDF
   - Private: faste PDF-links + TEKNIQ's overenskomstsider
+  - Manuel: PDF'er, som er hentet i hånden og lagt i indbakke/ (se manuelle.csv)
 
 Ikke med (se README): OK-portalen (regioner), DI og Dansk Erhverv.
 
 Kør:  python hent_overenskomster.py            (alle kilder, gem i mappen arkiv)
       python hent_overenskomster.py --azure https://stoverenskomster.blob.core.windows.net
                                                (gem i Azure-containeren "arkiv")
-      python hent_overenskomster.py --kun kl   (kun én kilde: kl, medst, privat)
+      python hent_overenskomster.py --kun kl   (kun én kilde: kl, medst, privat, manuel)
       python hent_overenskomster.py --tørkørsel (find dokumenter, men hent ikke PDF'er)
 """
 from __future__ import annotations
@@ -90,7 +91,41 @@ PRIVATE_PDF = [
     ("3F", "DIO II overenskomst for Hjem-IS 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/transportgruppen/dio-ii-overenskomst-for-hjem-is-2025-2028.pdf"),
     ("Blik & Rør", "Særoverenskomst VVS-området 2025-2028", "https://blikroer.dk/sites/default/files/2026-06/S%C3%A6roverenskomst%20VVS-omr%C3%A5det%202025%20-%202028.pdf"),
     ("DM", "Arkitektoverenskomsten 2025-2028", "https://dm.dk/media/l3nch4oe/arkitektoverenskomsten-2025-2028.pdf"),
+    # Tilføjet 2026-12-06: de største private områder (FAOS' hovedforhandlingsområder OK25)
+    ("3F", "Bygge- og anlægsoverenskomsten 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/byggegruppen/overenskomster/bygge--og-anlaegsoverenskomsten-2025-2028.pdf"),
+    ("3F", "Murer- og murerarbejdsmandsarbejde 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/byggegruppen/overenskomster/murer--og-murerarbejdsmandsarbejde-2025-2028_001.pdf"),
+    ("3F", "Industrioverenskomsten (byggeri) 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/byggegruppen/overenskomster/industrioverenskomsten-2025-2028_001.pdf"),
+    ("3F", "Fællesoverenskomst for lagerarbejdere, chauffører og havnearbejdere 2025-2028", "https://3f.dk/-/media/files/artikler/overenskomst/transportgruppen/fllesoverenskomst-for-lagerarbejdere-chauffrer-og-havnearbejdere-20252028.pdf"),
+    ("3F", "Transport- og logistikoverenskomst 2025-2028, bog II (organisationsaftaler og bilag)", "https://www.3f.dk/-/media/files/artikler/overenskomst/transportgruppen/transport-og-logistikoverenskomst-2025-2028---bog-ii----organisationsaftaler-og-bilag.pdf"),
+    ("3F", "DE Fællesoverenskomst for provinsen (DMA) 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/transportgruppen/dea-faellesoverenskomst-for-provinsen-dma-2025-2028.pdf"),
+    ("3F", "Lærlingeoverenskomst (transport) 2025-2028", "https://3f.dk/-/media/files/artikler/overenskomst/transportgruppen/laerlingeoverenskomst-2025-2028.pdf"),
+    ("3F", "Drivkraft Danmark landsoverenskomst for chauffører og lagerarbejdere 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/transportgruppen/drivkraft-danmark-landsoverenskomst-for-chauffoerer-og-lagerarbejdere-2025-2028.pdf"),
+    ("3F", "Serviceoverenskomsten (DI) 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/privat-service/overenskomster/serviceoverenskomsten---2025-2028.pdf"),
+    ("3F", "DE Serviceoverenskomst 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/privat-service/overenskomster/dea-serviceoverenskomt-2025-2028.pdf"),
+    ("3F", "DE Elevoverenskomst (service) 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/privat-service/overenskomster/dea---elevoverenskomst-2025-2028.pdf"),
+    ("3F", "Kantineoverenskomst 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/privat-service/overenskomster/kantineoverenskomst---2025-2028.pdf"),
+    ("3F", "Vinduespolereroverenskomsten (DI) 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/transportgruppen/2025-2028-di-vinduespolereroverenskomsten.pdf"),
+    ("3F", "Vikaroverenskomst (HORESTA) 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/privat-service/overenskomster/vikaroverenskomst-horesta-2025-2028.pdf"),
+    ("3F", "McDonald's overenskomst 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/privat-service/overenskomster/mcdonalds-2025-2028.pdf"),
+    ("3F", "Espresso House overenskomst 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/privat-service/overenskomster/espresso-house-2025-2028.pdf"),
+    ("3F", "Gartneroverenskomst (GLS-A) 2025-2028", "https://www.3f.dk/-/media/files/artikler/overenskomst/den-groenne-gruppe/overenskomster/4009---gartneroverenskomst-2025-2028.pdf"),
+    ("3F", "Agroindustri (GLS-A) 2026-2029", "https://www.3f.dk/-/media/files/artikler/overenskomst/den-groenne-gruppe/overenskomster/4012---agroindustri--2026-2029---endelig-07,-d-,07,-d-,26---web.pdf"),
+    ("HORESTA", "Hoteloverenskomst, fastløn 2025-2028", "https://shop.horesta.dk/media/l0rn3zju/hoteloverenskomst-fastloen-2025-2028_final_samlet-20-05-25.pdf"),
+    ("HORESTA", "Hoteloverenskomst, provisionsløn 2025-2028", "https://shop.horesta.dk/media/4qnlje0v/horesta-hoteloverenskomst-provisionsloen-2025-2028_final_samlet.pdf"),
+    ("HORESTA", "Konceptoverenskomst 2025-2028", "https://www.horesta.dk/media/ebibawfl/konceptoverenskomst-2025-2028-final-samlet.pdf"),
+    ("Fødevareforbundet NNF", "Slagterindustriens overenskomst 2025-2028", "https://nnf.dk/media/rygghoaq/slagterindustri-2025-2028.pdf"),
+    ("Fødevareforbundet NNF", "Den Fødevareindustrielle Overenskomst (DFO) 2025-2028", "https://nnf.dk/media/hcogdmv2/dfo-2025-2028-14082026.pdf"),
+    ("Fødevareforbundet NNF", "Mejeribranchens fællesoverenskomst 2025-2028", "https://www.nnf.dk/media/eaejga20/mejeribranchens-faellesoverenskomst-2025-2028-v2.pdf"),
+    ("Fødevareforbundet NNF", "HORESTA bageroverenskomsten 2025-2028", "https://nnf.dk/media/wslj3u40/horesta-bageroverenskomsten-ok-2025-2028-v1.pdf"),
+    ("Finans Danmark", "Standardoverenskomsten for finanssektoren (STOK) 2025-2028", "https://arbejdsgiver.finansdanmark.dk/system/files/documents/2025-05/Stok_2025-2028.pdf"),
+    ("Coop", "Teknikeroverenskomsten 2025-2028", "https://coop.dk/media/0wucdtrl/teknikeroverenskomsten-2025-2028.pdf"),
 ]
+
+# Manuelt hentede PDF'er: læg dem i mappen "indbakke/" i lageret (Azure-containeren arkiv).
+# Titel, organisation og kildeside slås op i manuelle.csv ud fra filnavnet. Ukendte filer
+# skal hedde "Organisation - Titel.pdf". Rækker uden fil vises på siden som "kun link".
+INDBAKKE = "indbakke/"
+MANUELLE_CSV = Path(__file__).resolve().parent / "manuelle.csv"
 
 # Domæner vi bevidst ikke henter fra, før der er givet tilladelse
 SPÆRREDE_DOMÆNER = {"danskindustri.dk", "www.danskindustri.dk", "danskerhverv.dk", "www.danskerhverv.dk"}
@@ -373,7 +408,7 @@ def fjern_dubletter(docs: list[Dokument]) -> list[Dokument]:
     return ud
 
 
-KILDER = {"kl": find_kl, "medst": lambda h: find_medst(h)[0], "privat": find_privat}
+KILDER = {"kl": find_kl, "medst": lambda h: find_medst(h)[0], "privat": find_privat, "manuel": None}
 
 
 # ---------------------------------------------------------------- lager
@@ -384,6 +419,7 @@ class Lager:
     def læs(self, sti: str) -> bytes | None: ...
     def skriv(self, sti: str, data: bytes, indholdstype: str = "application/octet-stream") -> None: ...
     def beskrivelse(self) -> str: ...
+    def liste(self, præfiks: str) -> list[str]: ...
 
 
 class LokaltLager(Lager):
@@ -404,6 +440,10 @@ class LokaltLager(Lager):
 
     def beskrivelse(self) -> str:
         return str(self.rod)
+
+    def liste(self, præfiks: str) -> list[str]:
+        mappe = self.rod / præfiks
+        return sorted(f.relative_to(self.rod).as_posix() for f in mappe.rglob("*") if f.is_file()) if mappe.exists() else []
 
 
 class AzureLager(Lager):
@@ -428,6 +468,9 @@ class AzureLager(Lager):
 
     def beskrivelse(self) -> str:
         return self.navn
+
+    def liste(self, præfiks: str) -> list[str]:
+        return sorted(b.name for b in self.c.list_blobs(name_starts_with=præfiks))
 
 
 # ---------------------------------------------------------------- arkiv
@@ -522,6 +565,65 @@ def hent_og_gem(h: Henter, lager: Lager, d: Dokument, indeks: dict, ændringer: 
     return True
 
 
+def læs_manuelle_csv() -> dict[str, dict]:
+    if not MANUELLE_CSV.exists():
+        return {}
+    rækker = csv.DictReader(io.StringIO(MANUELLE_CSV.read_text(encoding="utf-8-sig")), delimiter=";")
+    return {r["filnavn"].strip().lower(): r for r in rækker if (r.get("filnavn") or "").strip()}
+
+
+def gæt_fra_filnavn(navn: str) -> dict:
+    """'HK - Funktionæroverenskomsten 2025-2028.pdf' -> organisation HK, titel resten."""
+    stamme = Path(navn).stem
+    org, _, titel = stamme.partition(" - ")
+    return {"organisation": org.strip() if titel else "Andet", "titel": (titel or stamme).strip(),
+            "kildeside": "", "runde": ""}
+
+
+def indlæs_manuelle(lager: Lager, indeks: dict, ændringer: list, tørkørsel: bool = False) -> set[str]:
+    """Læg manuelt hentede PDF'er fra indbakken i arkivet. Returnerer de fundne nøgler.
+    Filerne bliver liggende i indbakken; en fil med samme navn og nyt indhold bliver en ny version."""
+    meta = læs_manuelle_csv()
+    filer = {Path(s).name.lower(): s for s in lager.liste(INDBAKKE) if s.lower().endswith(".pdf")}
+    fundne: set[str] = set()
+    for navn in sorted(set(meta) | set(filer)):
+        sti = filer.get(navn)
+        m = meta.get(navn) or gæt_fra_filnavn(Path(sti).name)
+        org, titel, side = m["organisation"].strip(), m["titel"].strip(), (m.get("kildeside") or "").strip()
+        if sti is None and not side:
+            continue   # hverken fil eller link: intet at vise
+        nøgle = f"manuel:{slug(org)}:{slug(titel)}"
+        fundne.add(nøgle)
+        if tørkørsel:
+            print(f"Privat;{dokumenttype(titel)};{nøgle};{m.get('runde', '')};{titel};{'fil' if sti else 'kun link'}")
+            continue
+        post = indeks.setdefault(nøgle, {"versioner": []})
+        post.update(titel=titel, område="Privat", gruppe=org, nummer="", runde=(m.get("runde") or "").strip(),
+                    kilde="manuel", side=side, type=dokumenttype(titel), url="", ekstra={},
+                    kun_link=sti is None, set_senest=nu())
+        if sti is None:
+            continue
+        data = lager.læs(sti)
+        if not data or not data.startswith(b"%PDF"):
+            log.warning("Manuel fil er ikke en PDF: %s", sti)
+            post["fejl"] = nu()
+            continue
+        post.pop("fejl", None)
+        sha = hashlib.sha256(data).hexdigest()
+        sidste = post["versioner"][-1] if post["versioner"] else None
+        if sidste and sidste["sha256"] == sha:
+            continue
+        ny = f"pdf/{slug(nøgle.replace(':', '-'))}/{datetime.now():%Y-%m-%d}_{sha[:10]}.pdf"
+        lager.skriv(ny, data, "application/pdf")
+        post["versioner"].append({"sha256": sha, "fil": ny, "url": "", "hentet": nu(), "etag": None,
+                                  "last_modified": None, "runde": post["runde"], "titel": titel, "indbakke": sti})
+        hændelse = "Ny" if sidste is None else "Ændret"
+        ændringer.append([nu(), hændelse, nøgle, "Privat", titel, side])
+        log.info("Manuel %s: %s (%s)", hændelse.lower(), titel, nøgle)
+    log.info("manuel: %d dokumenter (%d med fil)", len(fundne), len(filer))
+    return fundne
+
+
 def marker_forsvundne(indeks: dict, fundne: set[str], kilder: list[str], ændringer: list) -> set[str]:
     """Markér dokumenter fra de fuldt gennemgåede kilder, som ikke blev fundet. Returnerer genfundne."""
     genfundne = set()
@@ -585,6 +687,9 @@ def kør(lager: Lager, kilder: list[str], tørkørsel: bool = False) -> int:
 
     status = læs_status(lager)
     for k in list(kilder):
+        if k == "manuel":
+            fundne |= indlæs_manuelle(lager, indeks, ændringer, tørkørsel)
+            continue
         if k == "medst":
             docs, komplet = find_medst(h, indeks, tidlig_stop=bool(status.get(MEDST_STATUS_NØGLE)))
             if komplet:
