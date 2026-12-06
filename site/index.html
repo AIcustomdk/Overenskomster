@@ -21,8 +21,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 a{color:var(--blue)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 header{border-bottom:1px solid var(--line)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;font-size:14px;color:var(--mute)}
-.top a{color:var(--ink);font-weight:600;text-decoration:none}
+.brand{background:#101013;color:#e9e4d8}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;padding-block:10px;font-size:14px}
+.top img{display:block;height:36px;width:auto}
+.top a{color:#e2c28a}
+.top .pv{color:#a9a393;margin-right:12px}
 .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;padding-block:clamp(20px,3vw,40px)}
 h1{font:600 clamp(34px,5vw,52px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
 .lead{margin:0;color:var(--mute);max-width:60ch}
@@ -101,7 +104,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 </head>
 <body>
 <header>
-  <div class="wrap top"><a href="https://aicustom.dk">AIcustom</a><span>Prøveversion</span></div>
+  <div class="brand"><div class="wrap top"><a href="https://aicustom.dk" aria-label="AIcustom, til forsiden"><img src="aicustom-logo.png" alt="AIcustom" width="143" height="36"></a><span><span class="pv">Prøveversion</span>Kontakt: <a href="mailto:kontakt@aicustom.dk">kontakt@aicustom.dk</a></span></div></div>
   <div class="wrap head">
     <div>
       <h1>Overenskomster samlet ét sted</h1>
@@ -149,7 +152,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
   </div>
 </dialog>
 <footer><div class="wrap">
-  Kilder: <a href="https://www.kl.dk/arbejdsgiver/overenskomster-og-aftaler">KL</a>, <a href="https://cirkulaere.medst.dk/">Medarbejder- og Kompetencestyrelsen</a> og arbejdsmarkedets parter. Dokumenterne tilhører kilderne; siden viser en oversigt og linker til deres PDF'er. Tjek altid den gældende tekst hos kilden. <span id="opd"></span>
+  Kilder: <a href="https://www.kl.dk/arbejdsgiver/overenskomster-og-aftaler">KL</a>, <a href="https://cirkulaere.medst.dk/">Medarbejder- og Kompetencestyrelsen</a> og arbejdsmarkedets parter. Dokumenterne tilhører kilderne; siden viser en oversigt og linker til deres PDF'er. Tjek altid den gældende tekst hos kilden. <span id="opd"></span><br>Spørgsmål eller rettelser: <a href="mailto:kontakt@aicustom.dk">kontakt@aicustom.dk</a>. Siden er lavet af <a href="https://aicustom.dk">AIcustom</a>.
 </div></footer>
 <script>
 {
