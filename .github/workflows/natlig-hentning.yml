@@ -2,7 +2,8 @@ name: Natlig hentning
 
 on:
   schedule:
-    - cron: "23 1 * * *"   # ca. kl. 02:23 dansk vintertid (03:23 sommertid); GitHub kan forsinke planlagte kørsler
+    - cron: "37 1 * * *"   # ca. kl. 02:37 dansk vintertid; GitHub kan forsinke eller springe planlagte kørsler over
+    - cron: "52 4 * * *"   # reserve ca. kl. 05:52, hvis den første ikke kom i gang (to kørsler samme nat er ufarligt)
   workflow_dispatch:        # kan også startes manuelt under Actions
     inputs:
       kun_data:
