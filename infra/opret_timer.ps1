@@ -16,6 +16,10 @@ $mappe = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 az account set --subscription "AIcustom"
 
+Write-Host "0/3 Sikrer at Logic Apps er slaaet til i abonnementet (kan tage et par minutter foerste gang) ..."
+az provider register --namespace Microsoft.Logic --wait --only-show-errors
+if ($LASTEXITCODE -ne 0) { throw "Kunne ikke slaa Logic Apps til (se fejlen ovenfor). Proev igen om lidt." }
+
 Write-Host "1/3 Indsaet GitHub-noeglen (starter med github_pat_) og tryk Enter:"
 $sikker = Read-Host -AsSecureString
 $token = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sikker))
@@ -27,7 +31,7 @@ $parm = Join-Path $env:TEMP "timer-parm.json"
    parameters = @{ githubToken = @{ value = $token } } } | ConvertTo-Json -Depth 5 | Set-Content -Path $parm -Encoding ascii
 try {
   az deployment group create --resource-group $rg --name "timer-natlig" `
-    --template-file (Join-Path $mappe "timer.json") --parameters "@$parm" --only-show-errors | Out-Null
+    --template-file (Join-Path $mappe "timer.json") --parameters "@$parm" --only-show-errors --query "properties.provisioningState" -o tsv
   if ($LASTEXITCODE -ne 0) { throw "Oprettelsen af timeren fejlede (se fejlen ovenfor)." }
 } finally {
   Remove-Item $parm -Force -ErrorAction SilentlyContinue
@@ -39,5 +43,7 @@ az rest --method post --url "https://management.azure.com/subscriptions/$sub/res
 if ($LASTEXITCODE -ne 0) { throw "Testen kunne ikke startes (se fejlen ovenfor)." }
 
 Write-Host ""
+$findes = az resource list --resource-group $rg --resource-type "Microsoft.Logic/workflows" --query "[?name=='$navn'] | length(@)" -o tsv
+if ($findes -ne "1") { throw "Timeren blev ikke oprettet. Send skaermbilledet til Claude." }
 Write-Host "Faerdig. Timeren starter hentningen hver nat kl. 02:37."
 Write-Host "Skriv til Claude i traaden, at scriptet er koert, saa tjekker Claude, at hentningen er startet."
