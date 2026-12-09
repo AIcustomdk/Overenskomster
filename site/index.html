@@ -116,7 +116,7 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
 .hoejre{position:sticky;top:var(--hb,0px);height:calc(100vh - var(--hb,0px));overflow-y:auto;border-left:1px solid var(--line);background:color-mix(in srgb,var(--tint) 55%,var(--bg));padding:20px max(2vw,16px) 24px;display:flex;flex-direction:column;gap:16px}
 .hoejre[hidden]{display:none}
 .hoejre .find{margin:0;background:var(--bg)}
-.hint{border:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:10px;padding:14px 16px}
+.hint{border:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:10px;padding:10px 14px;font-size:14px}.hint .stjm{color:#b8860b}.hint .minebar:empty{display:none}.hint .minebar{margin-top:8px}
 .hint h2{font-size:20px;margin:0 0 4px}.hint .note{margin:0}
 .aip{display:flex;flex-direction:column;flex:1 1 0;min-height:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
 .aip[hidden]{display:none}
@@ -189,6 +189,10 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
 </main>
 </div>
 <aside class="hoejre" id="hoejre" aria-label="Spørg AI" hidden>
+  <section class="hint" id="hint">
+    <p class="note"><b class="stjm">★</b> Tryk på ☆ ved en overenskomst for at lægge den i <b>Mine overenskomster</b>. Så kan du spørge AI i op til 10 på én gang.</p>
+    <div class="minebar" id="hintmine"></div>
+  </section>
   <section class="find" id="find">
     <p class="aimaerke"><span class="aib">AI</span> Spørg AI</p>
     <h2>Find din overenskomst</h2>
@@ -196,12 +200,6 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
     <form id="findf"><input id="findq" maxlength="500" placeholder="Stilling og arbejdsplads" aria-label="Stilling og arbejdsplads" required><button class="mik" type="button" data-mik="findq" aria-pressed="false" aria-label="Tal i stedet for at skrive" title="Tal i stedet for at skrive" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn" id="findb">Find</button></form>
     <div id="findres" aria-live="polite"></div>
     <p class="ai">Forslagene er lavet med AI og er en hjælp til at komme i gang. Hvilken overenskomst der gælder, afhænger af arbejdsgiveren og dens medlemskab af en arbejdsgiverforening, så bekræft det hos arbejdsgiveren eller din faglige organisation. Skriv ikke navne eller CPR-numre.</p>
-  </section>
-  <section class="hint" id="hint">
-    <p class="aimaerke"><span class="aib">AI</span> Spørg AI</p>
-    <h2>Spørg i en overenskomst</h2>
-    <p class="note">Tryk på <b>Spørg AI</b> ved en overenskomst i listen til venstre. Så kan du stille spørgsmål til den her, med citater og sidetal fra dokumentet. Tryk på ☆ for at lægge overenskomster i <b>Mine overenskomster</b> og spørge i op til 10 på én gang.</p>
-    <div class="minebar" id="hintmine"></div>
   </section>
     <section class="aip" id="aip" hidden aria-labelledby="dlgt">
       <div class="dh"><div><p class="aimaerke"><span class="aib">AI</span> <span id="aimrk">Spørg AI i denne overenskomst</span></p><h2 id="dlgt"></h2><div class="meta" id="dlgm"></div></div><button class="luk" type="button" id="luk" aria-label="Luk">×</button></div>
