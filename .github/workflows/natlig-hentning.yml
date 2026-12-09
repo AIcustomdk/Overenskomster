@@ -1,9 +1,8 @@
 name: Natlig hentning
 
 on:
-  schedule:
-    - cron: "37 1 * * *"   # ca. kl. 02:37 dansk vintertid; GitHub kan forsinke eller springe planlagte kørsler over
-    - cron: "52 4 * * *"   # reserve ca. kl. 05:52, hvis den første ikke kom i gang (to kørsler samme nat er ufarligt)
+  # Startes hver nat kl. 02:37 af Logic App'en logic-natlig-hentning i Azure (infra/timer.json),
+  # fordi GitHubs egen tidsplan ikke er til at stole på i private repoer.
   workflow_dispatch:        # kan også startes manuelt under Actions
     inputs:
       kun_data:
