@@ -218,7 +218,7 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
 </div>
 
 <footer><div class="wrap">
-  Kilder: <a href="https://www.kl.dk/arbejdsgiver/overenskomster-og-aftaler">KL</a>, <a href="https://cirkulaere.medst.dk/">Medarbejder- og Kompetencestyrelsen</a> og arbejdsmarkedets parter. Dokumenterne tilhører kilderne; siden viser en oversigt og linker til deres PDF'er. Tjek altid den gældende tekst hos kilden. <span id="opd"></span><br>Spørgsmål eller rettelser: <a href="mailto:kontakt@aicustom.dk">kontakt@aicustom.dk</a>. Siden er lavet af <a href="https://aicustom.dk">AIcustom</a>.
+  Kilder: <a href="https://www.kl.dk/arbejdsgiver/overenskomster-og-aftaler">KL</a>, <a href="https://cirkulaere.medst.dk/">Medarbejder- og Kompetencestyrelsen</a> og arbejdsmarkedets parter. Dokumenterne tilhører kilderne; siden viser en oversigt og linker til deres PDF'er. Tjek altid den gældende tekst hos kilden. <span id="opd"></span><br>Spørgsmål eller rettelser: <a href="mailto:kontakt@aicustom.dk">kontakt@aicustom.dk</a>. Siden er lavet af <a href="https://aicustom.dk">AIcustom</a>. Vi bruger ingen cookies. Besøg tælles anonymt med Umami.
   <details class="ansvar" id="ansvar">
     <summary><b>Ansvarsfraskrivelse.</b> Overenskomstai.dk er et opslagsværktøj, ikke juridisk rådgivning. Tjek altid svaret i den gældende overenskomst hos kilden, før du handler på det. AIcustom hæfter ikke for tab som følge af brug af siden. <span class="mere">Læs hele ansvarsfraskrivelsen</span></summary>
     <p>Overenskomstai.dk samler offentligt tilgængelige overenskomster, aftaler og cirkulærer og giver mulighed for at stille spørgsmål til dem med kunstig intelligens (AI). Indholdet er alene til orientering og er ikke juridisk, faglig eller lønmæssig rådgivning. Dokumenterne tilhører de oprindelige udgivere, og den gældende tekst er altid den, der findes hos kilden.</p>
@@ -243,7 +243,7 @@ let docs = [], valgt = "", åbne = new Set(), mine = [];
 try { mine = JSON.parse(localStorage.getItem("ok-mine") || "[]").filter(x => typeof x === "string"); } catch(e) {}
 const MAKS_MINE = 10;
 /* Statistik: Umami (cookiefri). Indsæt website-id fra Umami, så tæller siden besøg og hændelser. */
-const UMAMI_ID = "", UMAMI_SRC = "https://cloud.umami.is/script.js";
+const UMAMI_ID = "ed09989a-d9cf-474c-81e7-46d2c64e1014", UMAMI_SRC = "https://cloud.umami.is/script.js";
 if (UMAMI_ID && /(^|\.)overenskomstai\.dk$/.test(location.hostname)) {
   const sc = document.createElement("script"); sc.defer = true; sc.src = UMAMI_SRC; sc.dataset.websiteId = UMAMI_ID; document.head.appendChild(sc);
 }
