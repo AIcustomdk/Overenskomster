@@ -242,6 +242,11 @@ const $ = id => document.getElementById(id);
 let docs = [], valgt = "", åbne = new Set(), mine = [];
 try { mine = JSON.parse(localStorage.getItem("ok-mine") || "[]").filter(x => typeof x === "string"); } catch(e) {}
 const MAKS_MINE = 10;
+/* Statistik: Umami (cookiefri). Indsæt website-id fra Umami, så tæller siden besøg og hændelser. */
+const UMAMI_ID = "", UMAMI_SRC = "https://cloud.umami.is/script.js";
+if (UMAMI_ID && /(^|\.)overenskomstai\.dk$/.test(location.hostname)) {
+  const sc = document.createElement("script"); sc.defer = true; sc.src = UMAMI_SRC; sc.dataset.websiteId = UMAMI_ID; document.head.appendChild(sc);
+}
 const spor = (navn, data) => { try { window.umami && window.umami.track(navn, data); } catch(e) {} };
 function gemMine(){ try { localStorage.setItem("ok-mine", JSON.stringify(mine)); } catch(e) {} }
 try { const g = JSON.parse(localStorage.getItem("ok-filter")||"{}"); valgt = g.omr||""; } catch(e) {}
@@ -414,6 +419,7 @@ $("samtale").addEventListener("click", e => {
   const b = e.target.closest("[data-v]"); if (!b) return;
   const box = b.closest(".vurd");
   box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  spor("vurdering-" + b.dataset.v);
   post("feedback", {svar_id: box.dataset.id, vurdering: b.dataset.v}).catch(() => {});
 });
 function lukAi(){ stopMik(); $("aip").hidden = true; $("hint").hidden = false; $("hoejre").classList.remove("chat"); }
@@ -454,6 +460,7 @@ $("findf").addEventListener("submit", e => {
   e.preventDefault();
   const q = $("findq").value.trim(); if (!q) return;
   stopMik(); $("findb").disabled = true; $("findres").innerHTML = TÆNK("AI'en leder efter de overenskomster, der passer bedst …");
+  spor("find");
   post("find", {beskrivelse: q}).then(r => {
     const li = r.forslag.map(f => `<li><div class="ti">${esc(f.titel)}</div><div class="meta">${[f.omraade, f.nummer, f.runde].filter(Boolean).map(esc).join(" · ")}</div><p class="note" style="margin:4px 0">${esc(f.begrundelse)}</p><div class="lnk">${f.tekst ? `<button class="ask" type="button" data-ask="${esc(f.id)}">Spørg AI</button>` : ""}<a href="${esc(f.pdf)}" rel="noopener">PDF</a></div></li>`).join("");
     $("findres").innerHTML = (li ? `<ul class="forslag">${li}</ul>` : "") + (r.bemaerkning ? `<p class="note">${esc(r.bemaerkning)}</p>` : "");
