@@ -42,7 +42,7 @@ h1{font:600 clamp(34px,5vw,52px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02
 #q{flex:1 1 280px}
 .ctl .n{font-size:14px;color:var(--mute);margin-left:auto;white-space:nowrap}
 main{padding-block:8px 48px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start}
 .split:not(.uden-ai) .grid{grid-template-columns:minmax(0,1fr)}
 .split:not(.uden-ai) #aendr{position:static;border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:32px}
 section.omr{margin-top:28px}
@@ -52,7 +52,7 @@ h2 small{font:400 14px Inter,sans-serif;color:var(--mute)}
 h3{font-size:14px;font-weight:600;margin:18px 0 4px;color:var(--mute)}
 ul.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.nr{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.nr{font-variant-numeric:tabular-nums;font-weight:600;overflow-wrap:anywhere}
 .nr span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
 .ti{overflow-wrap:anywhere}
 .meta{font-size:13px;color:var(--mute)}
@@ -68,6 +68,11 @@ ul.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 #aendr{position:sticky;top:84px;border-left:1px solid var(--line);padding-left:24px}
 aside h2{font-size:22px;margin-top:28px}
 .ch{list-style:none;margin:0;padding:0}
+.nat{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
+.nat summary{cursor:pointer;font-weight:600}
+.nat summary .mute{font-weight:400;color:var(--mute)}
+.nat h4{margin:12px 0 4px;font-size:13px;color:var(--mute);font-weight:600}
+.nat .ch li{padding:6px 0}
 .ch li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .ch .when{color:var(--mute);font-size:13px;white-space:nowrap}
 .empty{padding:24px 0;color:var(--mute)}
@@ -178,12 +183,8 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
 <main class="wrap">
   <div id="status">Henter oversigten …</div>
   <div class="grid" id="grid" hidden>
+    <details class="nat" id="nat"><summary id="natsum">Nattens hentning</summary><div id="natliste"></div></details>
     <div id="res"></div>
-    <aside id="aendr">
-      <h2>Seneste ændringer</h2>
-      <p class="note">Nye og ændrede dokumenter, efter at arkivet blev oprettet.</p>
-      <ul class="ch" id="ch"></ul>
-    </aside>
   </div>
 </main>
 </div>
@@ -256,7 +257,7 @@ function nrSort(a, b){
   if (a.omraade === "Stat") return (b.runde+b.nummer).localeCompare(a.runde+a.nummer, "da");
   return (a.gruppe||"").localeCompare(b.gruppe||"", "da") || (a.nummer||"").localeCompare(b.nummer||"", "da", {numeric:true}) || a.titel.localeCompare(b.titel, "da");
 }
-const FORKL = "Du behøver ikke selv vælge forliget. Når du spørger AI i en overenskomst med det orange mærke, læser AI'en automatisk forliget med og fortæller, hvad der gælder nu, og hvad der stod før.";
+const FORKL = "Når du spørger AI i en overenskomst med det orange mærke, læser AI'en automatisk forliget med og fortæller, hvad der gælder nu, og hvad der stod før.";
 let forligIds = null;
 function erForlig(id){ if (!forligIds) forligIds = new Set(docs.flatMap(d => d.nyere || [])); return forligIds.has(id); }
 function forklaring(liste){
@@ -266,7 +267,7 @@ function forklaring(liste){
 function række(d){
   const privat = d.omraade === "Privat";
   const nr = privat ? esc(d.gruppe) : d.nummer ? esc(d.nummer) : "";
-  const runde = d.runde ? (d.nummer ? `<span>${esc(d.runde)}</span>` : `<span style="display:inline;margin:0">${esc(d.runde)}</span>`) : "";
+  const runde = d.runde ? (d.nummer ? `<span>${esc(d.runde)}</span>` : `<span>${esc(d.runde)}</span>`) : "";
   const tags = `<span class="tag">${esc(d.type)}</span>` + (d.forsvundet ? `<span class="tag gone">Fjernet hos kilden ${esc(dato(d.forsvundet))}</span>` : "") + (privat ? "" : esc(d.kilde) + " · ");
   const opd = [d.udstedt ? `Udstedt ${esc(d.udstedt)}` : "",
     d.versioner > 1 ? `Ny version ${esc(dato(d.aendret))}`
@@ -347,11 +348,20 @@ function tegnMine(){
     <div class="minebar">${spørgMineKnap()}</div>
     ${liste.length ? `<ul class="list">${liste.map(række).join("")}</ul>` : `<p class="empty">Du har ikke valgt nogen endnu. Tryk på ☆ ved en overenskomst for at lægge den her.</p>`}</section>`;
 }
-function ændringer(ch){
+function ændringer(ch, opdateret){
   const første = ch.length ? ch.map(c => c.tid.slice(0,10)).sort()[0] : "";
-  const vis = ch.filter(c => !(c.haendelse === "Ny" && c.tid.slice(0,10) === første)).slice(0, 40);
-  $("ch").innerHTML = vis.length ? vis.map(c => `<li><span class="when">${esc(dato(c.tid))} · ${esc(c.haendelse)} · ${esc(c.omraade)}</span><br>${c.pdf ? `<a href="${esc(c.pdf)}" rel="noopener">${esc(c.titel)}</a>` : esc(c.titel)}</li>`).join("")
-    : `<li class="empty">Ingen ændringer endnu. Når en kilde lægger en ny eller ændret version ud, står den her dagen efter.</li>`;
+  const vis = ch.filter(c => !(c.haendelse === "Ny" && c.tid.slice(0,10) === første));
+  const dage = [...new Set(vis.map(c => c.tid.slice(0,10)))].sort().reverse().slice(0, 14);
+  const tæl = liste => { const ny = liste.filter(c => c.haendelse === "Ny").length, æ = liste.length - ny;
+    return [ny ? `${ny} ${ny === 1 ? "nyt dokument" : "nye dokumenter"}` : "", æ ? `${æ} ${æ === 1 ? "ændret" : "ændrede"}` : ""].filter(Boolean).join(" og "); };
+  const seneste = dage[0] ? vis.filter(c => c.tid.startsWith(dage[0])) : [];
+  const hentet = opdateret ? `Seneste hentning ${dato(opdateret)} kl. ${new Date(opdateret).toLocaleTimeString("da-DK", {hour:"2-digit", minute:"2-digit"})}` : "";
+  $("natsum").innerHTML = `Nyt fra hentningen: ${seneste.length ? `${esc(tæl(seneste))} ${esc(dato(dage[0]))}` : "ingen ændringer"} <span class="mute">· ${esc(hentet)} · vis liste</span>`;
+  $("natliste").innerHTML = dage.length ? dage.map(dag => {
+    const l = vis.filter(c => c.tid.startsWith(dag));
+    return `<h4>${esc(dato(dag))}: ${esc(tæl(l))}</h4><ul class="ch">${l.map(c => `<li><span class="when">${esc(c.haendelse === "Ny" ? "Nyt" : c.haendelse)} · ${esc(c.omraade)}</span> ${c.pdf ? `<a href="${esc(c.pdf)}" rel="noopener">${esc(c.titel)}</a>` : esc(c.titel)}</li>`).join("")}</ul>`;
+  }).join("") + `<p class="note">Siden henter fra kilderne hver nat. Listen viser nye dokumenter og nye versioner de seneste 14 dage med ændringer.</p>`
+    : `<p class="empty">Ingen ændringer endnu. Når en kilde lægger en ny eller ændret version ud, står den her dagen efter.</p>`;
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; valgt = valgt === b.dataset.k ? "" : b.dataset.k; $("findres").innerHTML = ""; tegn(); });
 $("res").addEventListener("click", e => { const h = e.target.closest("[data-hop]"); if (h) { valgt = h.dataset.hop; tegn(); return; } const b = e.target.closest("[data-more]"); if (!b) return; åbne.add(b.dataset.more); tegn(); });
@@ -480,7 +490,7 @@ fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.js
   $("runde").insertAdjacentHTML("beforeend", runder.map(t => `<option>${esc(t)}</option>`).join(""));
   $("opd").textContent = `Senest opdateret ${dato(data.opdateret)}.`;
   $("status").hidden = true; $("grid").hidden = false;
-  tegn(); ændringer(data.aendringer || []);
+  tegn(); ændringer(data.aendringer || [], data.opdateret);
 }).catch(() => { $("status").textContent = "Oversigten kunne ikke hentes. Prøv igen om lidt."; });
 }
 </script>
