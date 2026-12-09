@@ -2,9 +2,17 @@
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
   "parameters": {
-    "navn": { "type": "string", "defaultValue": "logic-natlig-hentning" },
-    "region": { "type": "string", "defaultValue": "swedencentral" },
-    "githubToken": { "type": "securestring" }
+    "navn": {
+      "type": "string",
+      "defaultValue": "logic-natlig-hentning"
+    },
+    "region": {
+      "type": "string",
+      "defaultValue": "swedencentral"
+    },
+    "githubToken": {
+      "type": "securestring"
+    }
   },
   "resources": [
     {
@@ -15,13 +23,17 @@
       "properties": {
         "state": "Enabled",
         "parameters": {
-          "token": { "value": "[parameters('githubToken')]" }
+          "token": {
+            "value": "[parameters('githubToken')]"
+          }
         },
         "definition": {
           "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
           "contentVersion": "1.0.0.0",
           "parameters": {
-            "token": { "type": "securestring" }
+            "token": {
+              "type": "securestring"
+            }
           },
           "triggers": {
             "Hver_nat": {
@@ -30,14 +42,27 @@
                 "frequency": "Day",
                 "interval": 1,
                 "timeZone": "Romance Standard Time",
-                "schedule": { "hours": [2], "minutes": [37] }
+                "schedule": {
+                  "hours": [
+                    2
+                  ],
+                  "minutes": [
+                    37
+                  ]
+                }
               }
             }
           },
           "actions": {
             "Start_natlig_hentning": {
               "type": "Http",
-              "runtimeConfiguration": { "secureData": { "properties": ["inputs"] } },
+              "runtimeConfiguration": {
+                "secureData": {
+                  "properties": [
+                    "inputs"
+                  ]
+                }
+              },
               "inputs": {
                 "method": "POST",
                 "uri": "https://api.github.com/repos/AIcustomdk/Overenskomster/actions/workflows/natlig-hentning.yml/dispatches",
@@ -47,9 +72,15 @@
                   "X-GitHub-Api-Version": "2022-11-28",
                   "User-Agent": "logic-natlig-hentning"
                 },
-                "body": { "ref": "main" }
-              },
-              "retryPolicy": { "type": "exponential", "count": 4, "interval": "PT5M" }
+                "body": {
+                  "ref": "main"
+                },
+                "retryPolicy": {
+                  "type": "exponential",
+                  "count": 4,
+                  "interval": "PT5M"
+                }
+              }
             }
           },
           "outputs": {}
