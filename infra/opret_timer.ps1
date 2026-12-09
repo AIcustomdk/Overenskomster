@@ -28,6 +28,7 @@ $parm = Join-Path $env:TEMP "timer-parm.json"
 try {
   az deployment group create --resource-group $rg --name "timer-natlig" `
     --template-file (Join-Path $mappe "timer.json") --parameters "@$parm" --only-show-errors | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw "Oprettelsen af timeren fejlede (se fejlen ovenfor)." }
 } finally {
   Remove-Item $parm -Force -ErrorAction SilentlyContinue
 }
@@ -35,6 +36,7 @@ try {
 Write-Host "3/3 Tester: starter hentningen en gang nu ..."
 $sub = az account show --query id -o tsv
 az rest --method post --url "https://management.azure.com/subscriptions/$sub/resourceGroups/$rg/providers/Microsoft.Logic/workflows/$navn/triggers/Hver_nat/run?api-version=2016-06-01" --only-show-errors | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "Testen kunne ikke startes (se fejlen ovenfor)." }
 
 Write-Host ""
 Write-Host "Faerdig. Timeren starter hentningen hver nat kl. 02:37."
