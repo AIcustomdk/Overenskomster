@@ -137,6 +137,8 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
 .mik[aria-pressed=true]{background:#c62828;border-color:#c62828;color:#fff}
 .mikstatus{margin:8px 0 0;font-size:14px;color:var(--mute)}
 .aip .mikstatus{padding:0 20px}
+.niveau{display:inline-block;vertical-align:middle;width:90px;height:8px;margin-left:10px;border-radius:4px;background:var(--line);overflow:hidden}
+.niveau i{display:block;height:100%;width:0;background:#2e9e5b;transition:width .1s}
 .mikstatus.fejl{color:var(--warn)}
 .mikstatus.lytter::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#c62828;animation:prik 1.2s infinite ease-in-out}
 @media(prefers-reduced-motion:reduce){.mikstatus.lytter::before{animation:none}}
@@ -459,20 +461,45 @@ function micStatus(felt, tekst, type){
   if (!p || !p.classList.contains("mikstatus")) { p = document.createElement("p"); p.setAttribute("role", "status"); form.after(p); }
   p.className = "mikstatus " + (type || ""); p.textContent = tekst; p.hidden = !tekst;
 }
+const INGENLYD = "Mikrofonen er åben, men der kommer ingen lyd fra den. Tjek, at den ikke er slået fra, og at den rigtige mikrofon er valgt i computerens lydindstillinger.";
+const INGENTEKST = "Mikrofonen virker, men browserens taletjeneste sender ingen tekst tilbage." + SKIFT;
+const MOBIL = /Android|iPhone|iPad/i.test(navigator.userAgent); /* her kan to ikke bruge mikrofonen samtidig */
+/* Lydmåler: viser, at mikrofonen opfanger lyd. Lyden måles kun i browseren og gemmes eller sendes ikke. */
+function lydmaaler(felt){
+  const m = { maalt: 0, lyd: 0, stop(){ m.slut = true; clearInterval(m.ur); if (m.spor) m.spor.getTracks().forEach(t => t.stop()); if (m.ctx) m.ctx.close(); } };
+  if (MOBIL || !navigator.mediaDevices) return m;
+  navigator.mediaDevices.getUserMedia({audio: true}).then(async spor => {
+    if (m.slut) { spor.getTracks().forEach(t => t.stop()); return; }
+    m.spor = spor; m.ctx = new AudioContext();
+    const a = m.ctx.createAnalyser(), data = new Float32Array(a.fftSize);
+    m.ctx.createMediaStreamSource(spor).connect(a); await m.ctx.resume();
+    if (m.slut) return;
+    const bar = document.createElement("span"); bar.className = "niveau"; bar.setAttribute("aria-hidden", "true"); bar.append(document.createElement("i"));
+    felt.closest("form").nextElementSibling.append(bar);
+    m.ur = setInterval(() => {
+      a.getFloatTimeDomainData(data);
+      const rms = Math.sqrt(data.reduce((x, y) => x + y * y, 0) / data.length);
+      m.maalt++; if (rms > .01) m.lyd++;
+      bar.firstChild.style.width = Math.min(100, rms * 600) + "%";
+    }, 100);
+  }).catch(() => {});
+  return m;
+}
 /* Slutter optagelsen med det samme. Sen tekst fra browseren må ikke lande i et felt, der er sendt eller rettet. */
 function stopMik(){ if (optag) { const o = optag; o.slut(""); o.genk.abort(); } }
 function startMik(b){
   const felt = $(b.dataset.mik), start = felt.value.trim() ? felt.value.trim() + " " : "", genk = new Tale();
-  let vagt = 0, hoert = false, startet = false;
-  const vent = (ms, t) => { clearTimeout(vagt); vagt = setTimeout(() => { o.slut(t, "fejl"); genk.abort(); }, ms); };
+  let vagt = 0, hoert = false, startet = false, maaler = null;
+  const intet = () => !maaler || maaler.maalt < 10 ? TALEFEJL["no-speech"] : maaler.lyd < 5 ? INGENLYD : INGENTEKST;
+  const vent = (ms, t) => { clearTimeout(vagt); vagt = setTimeout(() => { o.slut(t || intet(), "fejl"); genk.abort(); }, ms); };
   const o = { genk, knap: b, felt, slut(t, type){
     if (optag !== o) return;
-    clearTimeout(vagt); optag = null; b.setAttribute("aria-pressed", "false"); micStatus(felt, t, type);
+    clearTimeout(vagt); if (maaler) maaler.stop(); optag = null; b.setAttribute("aria-pressed", "false"); micStatus(felt, t, type);
   } };
   optag = o;
   genk.lang = "da-DK"; genk.interimResults = true;
   genk.continuous = !/Android/i.test(navigator.userAgent); /* Chrome på Android gentager ordene ved continuous */
-  genk.onstart = () => { startet = true; if (optag === o) { micStatus(felt, "Lytter … tal nu. Tryk på mikrofonen igen for at stoppe.", "lytter"); vent(12000, TALEFEJL["no-speech"]); } };
+  genk.onstart = () => { startet = true; if (optag === o) { micStatus(felt, "Lytter … tal nu. Tryk på mikrofonen igen for at stoppe.", "lytter"); maaler = lydmaaler(felt); vent(12000); } };
   genk.onresult = ev => {
     if (optag !== o) return;
     clearTimeout(vagt); hoert = true;
@@ -482,9 +509,9 @@ function startMik(b){
   };
   genk.onerror = ev => {
     if (ev.error === "aborted" || (ev.error === "no-speech" && hoert)) return;
-    o.slut(TALEFEJL[ev.error] || "Mikrofonen kunne ikke bruges." + SKIFT, "fejl");
+    o.slut(ev.error === "no-speech" ? intet() : TALEFEJL[ev.error] || "Mikrofonen kunne ikke bruges." + SKIFT, "fejl");
   };
-  genk.onend = () => { if (optag !== o) return; o.slut(hoert ? "" : TALEFEJL["no-speech"], hoert ? "" : "fejl"); if (hoert) felt.focus({preventScroll: true}); };
+  genk.onend = () => { if (optag !== o) return; o.slut(hoert ? "" : intet(), hoert ? "" : "fejl"); if (hoert) felt.focus({preventScroll: true}); };
   b.setAttribute("aria-pressed", "true");
   micStatus(felt, "Starter mikrofonen … sig ja, hvis browseren spørger om lov.", "lytter");
   /* Nogle browsere svarer aldrig. Vent længe, mens brugeren tager stilling til tilladelsen, og kort når den er givet. */
