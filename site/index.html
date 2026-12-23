@@ -43,8 +43,8 @@ h1{font:600 clamp(34px,5vw,52px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02
 .ctl .n{font-size:14px;color:var(--mute);margin-left:auto;white-space:nowrap}
 main{padding-block:8px 48px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start}
-.split:not(.uden-ai) .grid{grid-template-columns:minmax(0,1fr)}
-.split:not(.uden-ai) #aendr{position:static;border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:32px}
+.split .grid{grid-template-columns:minmax(0,1fr)}
+.split #aendr{position:static;border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:32px}
 section.omr{margin-top:28px}
 h2{font:600 28px/1.1 Spectral,Georgia,serif;margin:0 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 h2 small{font:400 14px Inter,sans-serif;color:var(--mute)}
@@ -86,6 +86,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 #status{padding:40px 0;color:var(--mute)}
 .ask{font:inherit;font-size:14px;min-height:32px;padding:2px 10px;border:1px solid var(--blue);border-radius:99px;background:transparent;color:var(--blue);cursor:pointer}
 .ask:hover{background:var(--tint)}
+.ask[disabled]{opacity:.5;cursor:wait;background:transparent}
 .stj{font:inherit;font-size:20px;line-height:1;min-width:36px;min-height:32px;border:0;background:transparent;color:var(--mute);cursor:pointer;border-radius:8px}
 .stj[aria-pressed=true]{color:#d4a017}
 .stj:hover{background:var(--tint)}
@@ -106,15 +107,12 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 .btn[disabled]{opacity:.5;cursor:wait}
 .forslag{list-style:none;margin:10px 0 0;padding:0}
 .forslag li{padding:10px 0;border-top:1px solid var(--line)}
-body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3vw,16px)}
-@media(min-width:1001px){body:has(.split:not(.uden-ai)){--hb:56px}body:has(.split:not(.uden-ai)) header{position:sticky;top:0;z-index:10}body:has(.split:not(.uden-ai)) .brand .top{height:56px;flex-wrap:nowrap;padding-block:0}body:has(.split:not(.uden-ai)) .bar{top:var(--hb)}}
+body:has(.split) .brand .wrap{max-width:none;padding-inline:max(3vw,16px)}
+@media(min-width:1001px){body:has(.split){--hb:56px}body:has(.split) header{position:sticky;top:0;z-index:10}body:has(.split) .brand .top{height:56px;flex-wrap:nowrap;padding-block:0}body:has(.split) .bar{top:var(--hb)}}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
-.split.uden-ai{grid-template-columns:minmax(0,1fr)}
 .split .wrap{max-width:none;margin:0;padding-inline:max(3vw,16px) 28px}
-.split.uden-ai .wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
 .split .head{grid-template-columns:minmax(0,1fr);gap:18px}
 .hoejre{position:sticky;top:var(--hb,0px);height:calc(100vh - var(--hb,0px));overflow-y:auto;border-left:1px solid var(--line);background:color-mix(in srgb,var(--tint) 55%,var(--bg));padding:20px max(2vw,16px) 24px;display:flex;flex-direction:column;gap:16px}
-.hoejre[hidden]{display:none}
 .hoejre .find{margin:0;background:var(--bg)}
 .hint{border:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:10px;padding:10px 14px;font-size:14px}.hint .stjm{color:#b8860b}.hint .minebar:empty{display:none}.hint .minebar{margin-top:8px}
 .hint h2{font-size:20px;margin:0 0 4px}.hint .note{margin:0}
@@ -126,9 +124,14 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
 #askf{padding:12px 20px 0;border-top:1px solid var(--line)}
 .aip .ai{margin:6px 0 0;padding:0 20px 12px;font-size:12px}
 .hoejre.chat #find,.hoejre.chat #hint{display:none}
+.hoejre.chat #kobl,.hoejre:not(.kobler) #kobl,.hoejre.kobler #find,.hoejre.kobler #hint{display:none}
+.kobl{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--bg)}
+.kobl h2{font-size:24px;margin:0 0 6px;text-wrap:balance}
+.kobl.nede .taenker i{display:none}
+.kobl .btn{margin-top:8px}
 .hoejre.chat{padding-block:12px}
 .taenker{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:15px;padding:6px 0}
-.taenker i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:prik 1.2s infinite ease-in-out}
+.taenker i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--blue);animation:prik 1.2s infinite ease-in-out}
 .taenker i:nth-child(2){animation-delay:.15s}.taenker i:nth-child(3){animation-delay:.3s}
 @keyframes prik{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1.15)}}
 @media(prefers-reduced-motion:reduce){.taenker i{animation:none;opacity:.7}}
@@ -168,7 +171,7 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
 .af{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .ai{font-size:13px;color:var(--mute);margin:12px 0 0}
 .fejl{color:var(--warn)}
-@media(max-width:1000px){.split,.split:not(.uden-ai){display:flex;flex-direction:column}.venstre{display:contents}.split .wrap{padding-inline:max(4vw,16px)}.split .head{order:1}.hoejre{order:2;position:static;height:auto;overflow:visible;border-left:0;border-block:1px solid var(--line);padding:16px max(4vw,16px)}.split .bar{order:3}.split main{order:4}.hint{display:none}.aip{position:fixed;inset:0;z-index:30;min-height:0;border-radius:0;border:0}}
+@media(max-width:1000px){.split{display:flex;flex-direction:column}.venstre{display:contents}.split .wrap{padding-inline:max(4vw,16px)}.split .head{order:1}.hoejre{order:2;position:static;height:auto;overflow:visible;border-left:0;border-block:1px solid var(--line);padding:16px max(4vw,16px)}.split .bar{order:3}.split main{order:4}.hint{display:none}.aip{position:fixed;inset:0;z-index:30;min-height:0;border-radius:0;border:0}}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}#aendr{position:static;border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:24px}}
 @media(max-width:700px){.head{grid-template-columns:minmax(0,1fr);gap:18px}.row{grid-template-columns:minmax(0,1fr)}.nr span{display:inline;margin-left:8px}.bar{position:static}}
 @media(max-width:520px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tab:nth-child(3){border-right:0}.tab:nth-child(-n+3){border-bottom:1px solid var(--line)}}
@@ -178,7 +181,7 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
 <header>
   <div class="brand"><div class="wrap top"><a href="https://aicustom.dk" aria-label="AIcustom, til forsiden"><img src="aicustom-logo.png" alt="AIcustom" width="143" height="36"></a><span><span class="pv">Prøveversion</span>Kontakt: <a href="mailto:kontakt@aicustom.dk">kontakt@aicustom.dk</a></span></div></div>
 </header>
-<div class="split uden-ai" id="split">
+<div class="split" id="split">
 <div class="venstre">
   <div class="wrap head">
     <div>
@@ -202,7 +205,13 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
   </div>
 </main>
 </div>
-<aside class="hoejre" id="hoejre" aria-label="Spørg AI" hidden>
+<aside class="hoejre kobler" id="hoejre" aria-label="Spørg AI">
+  <section class="kobl" id="kobl">
+    <p class="aimaerke"><span class="aib">AI</span> Spørg AI</p>
+    <h2 id="koblt">Lige et øjeblik, jeg kobler AI på</h2>
+    <div class="taenker" id="koblv"><i></i><i></i><i></i><span id="koblp" role="status">Om lidt kan du stille spørgsmål til overenskomsterne her. Du kan allerede nu søge i listen.</span></div>
+    <button class="btn" type="button" id="kobligen" hidden>Prøv igen</button>
+  </section>
   <section class="hint" id="hint">
     <p class="note"><b class="stjm">★</b> Tryk på ☆ ved en overenskomst for at lægge den i <b>Mine overenskomster</b>. Så kan du spørge AI i op til 10 på én gang.</p>
     <div class="minebar" id="hintmine"></div>
@@ -298,7 +307,7 @@ function række(d){
   const erst = d.erstatter && d.erstatter.length ? ` · erstatter ${d.erstatter.map(esc).join(", ")}` : "";
   const side = d.side ? `<a href="${esc(d.side)}" rel="noopener">Kildeside</a>` : "";
   const afl = d.afloest_af && d.afloest_af.length ? ` · <span class="fejl">afløst af ${d.afloest_af.map(esc).join(", ")}</span>` : "";
-  const spørg = (aiOk && d.tekst ? `<button class="ask" type="button" data-ask="${esc(d.id)}">Spørg AI</button>` : "")
+  const spørg = (d.tekst && ai !== "nede" ? `<button class="ask" type="button" data-ask="${esc(d.id)}"${ai === "klar" ? "" : ` disabled title="AI kobles på, lige et øjeblik"`}>Spørg AI</button>` : "")
     + `<button class="stj" type="button" data-mine="${esc(d.id)}" aria-pressed="${mine.includes(d.id)}" title="${mine.includes(d.id) ? "Fjern fra Mine overenskomster" : "Læg i Mine overenskomster"}" aria-label="Mine overenskomster">${mine.includes(d.id) ? "★" : "☆"}</button>`;
   return `<li class="row"><div class="nr">${nr}${runde}</div><div><div class="ti">${esc(d.titel)}</div><div class="meta">${tags}${opd ? `<span class="opd">${opd}</span>` : ""}${erst}${afl}${nyere}${flg}</div></div><div class="lnk">${spørg}${d.pdf ? `<a href="${esc(d.pdf)}" rel="noopener">PDF</a>` : ""}${side}</div></li>`;
 }
@@ -355,7 +364,7 @@ function tegn(){
 function mineDocs(){ return mine.map(id => docs.find(d => d.id === id)).filter(Boolean); }
 function spørgMineKnap(){
   const n = mineDocs().filter(d => d.tekst).length;
-  if (!aiOk || !n) return "";
+  if (ai !== "klar" || !n) return "";
   return `<button class="btn" type="button" data-spoergmine="1">Spørg AI i mine${n > MAKS_MINE ? ` (de første ${MAKS_MINE})` : ` (${n})`}</button>`;
 }
 function tegnMineKnap(){ const h = $("hintmine"); if (h) h.innerHTML = spørgMineKnap(); }
@@ -389,7 +398,8 @@ $("type").addEventListener("change", tegn); $("runde").addEventListener("change"
 
 /* ---------- AI: spørg i et dokument og find din overenskomst ---------- */
 const API = window.OK_API || "https://func-overenskomster.azurewebsites.net/api";
-let aiOk = false, aktiv = null, historik = [];
+/* ai: "kobler" (venter på API'et), "klar" eller "nede" */
+let ai = "kobler", aktiv = null, historik = [];
 const post = (sti, krop) => fetch(`${API}/${sti}`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(krop)})
   .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.fejl || "Noget gik galt. Prøv igen om lidt."); return d; });
 const sidelink = (pdf, side) => `${esc(pdf)}#page=${side}`;
@@ -589,9 +599,27 @@ $("findf").addEventListener("submit", e => {
     .finally(() => { $("findb").disabled = false; });
 });
 $("findres").addEventListener("click", e => { const b = e.target.closest("[data-ask]"); if (b) åbn(b.dataset.ask); });
-fetch(`${API}/status`).then(r => r.ok ? r.json() : Promise.reject()).then(s => {
-  aiOk = true; $("hoejre").hidden = false; $("split").classList.remove("uden-ai"); visTilbage(s.tilbage); if (docs.length) tegn();
-}).catch(() => {});
+/* API'et kan være flere sekunder om at vågne. Panelet står der fra begyndelsen med en
+   besked, så siden ikke skifter fra ét til to vinduer, når AI'en er klar. */
+function kobl(){
+  const vis = (titel, tekst, nede) => {
+    $("koblt").textContent = titel; $("koblp").textContent = tekst;
+    $("kobl").classList.toggle("nede", nede); $("kobligen").hidden = !nede;
+  };
+  const sæt = ny => { ai = ny; if (docs.length) tegn(); };
+  vis("Lige et øjeblik, jeg kobler AI på", "Om lidt kan du stille spørgsmål til overenskomsterne her. Du kan allerede nu søge i listen.", false);
+  if (ai !== "kobler") sæt("kobler");
+  const stop = new AbortController();
+  const langsom = setTimeout(() => { $("koblp").textContent = "Det tager lidt længere end normalt, men jeg er i gang. Du kan søge i listen imens."; }, 8000);
+  const slut = setTimeout(() => stop.abort(), 60000);
+  fetch(`${API}/status`, {signal: stop.signal}).then(r => r.ok ? r.json() : Promise.reject()).then(s => {
+    $("hoejre").classList.remove("kobler"); visTilbage(s.tilbage); sæt("klar");
+  }).catch(() => {
+    vis("AI'en svarer ikke lige nu", "Du kan stadig søge i listen og åbne dokumenterne. Prøv igen om lidt.", true); sæt("nede");
+  }).finally(() => { clearTimeout(langsom); clearTimeout(slut); });
+}
+$("kobligen").addEventListener("click", kobl);
+kobl();
 
 fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   docs = data.dokumenter;
