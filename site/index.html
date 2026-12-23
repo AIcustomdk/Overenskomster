@@ -137,6 +137,13 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
 .mik[aria-pressed=true]{background:#c62828;border-color:#c62828;color:#fff}
 .mikstatus{margin:8px 0 0;font-size:14px;color:var(--mute)}
 .aip .mikstatus{padding:0 20px}
+.mikhjaelp{max-width:480px;width:calc(100% - 32px);padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.mikhjaelp::backdrop{background:rgba(0,0,0,.5)}
+.mikhjaelp h2{margin:0 0 8px;font-size:22px}
+.mikhjaelp ol{margin:12px 0 20px;padding-left:22px}
+.mikhjaelp li{margin:6px 0}
+.mikhjaelp .knapper{justify-content:flex-end}
+.mikhjaelp .lukhj{font:inherit;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
 .niveau{display:inline-block;vertical-align:middle;width:90px;height:8px;margin-left:10px;border-radius:4px;background:var(--line);overflow:hidden}
 .niveau i{display:block;height:100%;width:0;background:#2e9e5b;transition:width .1s}
 .mikstatus.fejl{color:var(--warn)}
@@ -222,6 +229,13 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
     </section>
 </aside>
 </div>
+
+<dialog class="mikhjaelp" id="mikhj" aria-labelledby="mikhjt">
+  <h2 id="mikhjt"></h2>
+  <p id="mikhjp"></p>
+  <ol id="mikhjl"></ol>
+  <div class="knapper"><button class="lukhj" type="button" id="mikhjluk">Luk</button><button class="btn" type="button" id="mikhjigen">Prøv igen</button></div>
+</dialog>
 
 <footer><div class="wrap">
   Kilder: <a href="https://www.kl.dk/arbejdsgiver/overenskomster-og-aftaler">KL</a>, <a href="https://cirkulaere.medst.dk/">Medarbejder- og Kompetencestyrelsen</a> og arbejdsmarkedets parter. Dokumenterne tilhører kilderne; siden viser en oversigt og linker til deres PDF'er. Tjek altid den gældende tekst hos kilden. <span id="opd"></span><br>Spørgsmål eller rettelser: <a href="mailto:kontakt@aicustom.dk">kontakt@aicustom.dk</a>. Siden er lavet af <a href="https://aicustom.dk">AIcustom</a>. Vi bruger ingen cookies. Besøg tælles anonymt med Umami.
@@ -485,13 +499,33 @@ function lydmaaler(felt){
   }).catch(() => {});
   return m;
 }
+/* Pop op, når der ikke kom tekst, så brugeren ikke tror, at siden er i stykker. */
+let hjaelpKnap = null;
+function visMikHjaelp(b, grund){
+  const virker = grund === INGENTEKST;
+  $("mikhjt").textContent = virker ? "Vi kan ikke omsætte din tale til tekst" : "Vi kan ikke høre dig";
+  $("mikhjp").textContent = virker ? "Din mikrofon virker, men browseren sender ingen tekst tilbage. Det kan du gøre:"
+    : "Der kommer ingen tale fra din mikrofon. Det skyldes som regel en indstilling på din computer eller telefon og ikke siden. Tjek dette:";
+  const trin = virker ? ["Prøv igen, og tal tydeligt.", "Åbn siden i Google Chrome, hvis det stadig ikke virker.", "Du kan altid skrive i feltet i stedet."]
+    : ["Er mikrofonen slået fra på headsettet, tastaturet eller skærmen?",
+       /Windows/.test(navigator.userAgent) ? "Åbn Indstillinger > System > Lyd i Windows. Vælg den rigtige mikrofon under Input, og se, om lydstyrken bevæger sig, når du taler."
+         : "Åbn enhedens lydindstillinger, og se, om den rigtige mikrofon er valgt.",
+       "Prøv igen. Du kan altid skrive i feltet i stedet."];
+  $("mikhjl").innerHTML = trin.map(t => `<li>${esc(t)}</li>`).join("");
+  hjaelpKnap = b;
+  if (!$("mikhj").open) $("mikhj").showModal();
+}
+$("mikhjluk").addEventListener("click", () => $("mikhj").close());
+$("mikhjigen").addEventListener("click", () => { $("mikhj").close(); startMik(hjaelpKnap); });
 /* Slutter optagelsen med det samme. Sen tekst fra browseren må ikke lande i et felt, der er sendt eller rettet. */
 function stopMik(){ if (optag) { const o = optag; o.slut(""); o.genk.abort(); } }
 function startMik(b){
   const felt = $(b.dataset.mik), start = felt.value.trim() ? felt.value.trim() + " " : "", genk = new Tale();
-  let vagt = 0, hoert = false, startet = false, maaler = null;
+  let vagt = 0, hoert = false, startet = 0, maaler = null;
   const intet = () => !maaler || maaler.maalt < 10 ? TALEFEJL["no-speech"] : maaler.lyd < 5 ? INGENLYD : INGENTEKST;
-  const vent = (ms, t) => { clearTimeout(vagt); vagt = setTimeout(() => { o.slut(t || intet(), "fejl"); genk.abort(); }, ms); };
+  /* Ingen tekst: forklar hvorfor. Pop op kun efter 3 sekunder, så et hurtigt fortryd ikke forstyrrer. */
+  const tomt = () => { if (optag !== o) return; const t = intet(), pop = startet && Date.now() - startet > 3000; o.slut(t, "fejl"); genk.abort(); if (pop) visMikHjaelp(b, t); };
+  const vent = (ms, t) => { clearTimeout(vagt); vagt = setTimeout(() => { o.slut(t, "fejl"); genk.abort(); }, ms); };
   const o = { genk, knap: b, felt, slut(t, type){
     if (optag !== o) return;
     clearTimeout(vagt); if (maaler) maaler.stop(); optag = null; b.setAttribute("aria-pressed", "false"); micStatus(felt, t, type);
@@ -499,7 +533,7 @@ function startMik(b){
   optag = o;
   genk.lang = "da-DK"; genk.interimResults = true;
   genk.continuous = !/Android/i.test(navigator.userAgent); /* Chrome på Android gentager ordene ved continuous */
-  genk.onstart = () => { startet = true; if (optag === o) { micStatus(felt, "Lytter … tal nu. Tryk på mikrofonen igen for at stoppe.", "lytter"); maaler = lydmaaler(felt); vent(12000); } };
+  genk.onstart = () => { startet = Date.now(); if (optag === o) { micStatus(felt, "Lytter … tal nu. Tryk på mikrofonen igen for at stoppe.", "lytter"); maaler = lydmaaler(felt); clearTimeout(vagt); vagt = setTimeout(() => { if (intet() === INGENLYD) tomt(); else vagt = setTimeout(tomt, 4000); }, 8000); } };
   genk.onresult = ev => {
     if (optag !== o) return;
     clearTimeout(vagt); hoert = true;
@@ -509,9 +543,10 @@ function startMik(b){
   };
   genk.onerror = ev => {
     if (ev.error === "aborted" || (ev.error === "no-speech" && hoert)) return;
-    o.slut(ev.error === "no-speech" ? intet() : TALEFEJL[ev.error] || "Mikrofonen kunne ikke bruges." + SKIFT, "fejl");
+    if (ev.error === "no-speech") { tomt(); return; }
+    o.slut(TALEFEJL[ev.error] || "Mikrofonen kunne ikke bruges." + SKIFT, "fejl");
   };
-  genk.onend = () => { if (optag !== o) return; o.slut(hoert ? "" : intet(), hoert ? "" : "fejl"); if (hoert) felt.focus({preventScroll: true}); };
+  genk.onend = () => { if (optag !== o) return; if (!hoert) { tomt(); return; } o.slut(""); felt.focus({preventScroll: true}); };
   b.setAttribute("aria-pressed", "true");
   micStatus(felt, "Starter mikrofonen … sig ja, hvis browseren spørger om lov.", "lytter");
   /* Nogle browsere svarer aldrig. Vent længe, mens brugeren tager stilling til tilladelsen, og kort når den er givet. */
