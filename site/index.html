@@ -135,6 +135,11 @@ body:has(.split:not(.uden-ai)) .brand .wrap{max-width:none;padding-inline:max(3v
 .mik{font:inherit;min-height:44px;min-width:44px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
 .mik svg{width:18px;height:18px}
 .mik[aria-pressed=true]{background:#c62828;border-color:#c62828;color:#fff}
+.mikstatus{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.aip .mikstatus{padding:0 20px}
+.mikstatus.fejl{color:var(--warn)}
+.mikstatus.lytter::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#c62828;animation:prik 1.2s infinite ease-in-out}
+@media(prefers-reduced-motion:reduce){.mikstatus.lytter::before{animation:none}}
 .knapper{display:flex;gap:8px;align-items:center}
 .dh h2{font-size:22px;margin:0}
 .luk{font:inherit;font-size:22px;line-height:1;border:0;background:transparent;color:var(--mute);cursor:pointer;min-width:44px;min-height:44px}
@@ -382,7 +387,7 @@ function nyBoks(liste){
 }
 function åbnMine(){
   const valgte = mineDocs().filter(d => d.tekst).slice(0, MAKS_MINE); if (!valgte.length) return;
-  aktiv = {ids: valgte.map(d => d.id)}; historik = [];
+  stopMik(); aktiv = {ids: valgte.map(d => d.id)}; historik = [];
   $("dlgt").textContent = "Mine overenskomster"; $("aimrk").textContent = "Spørg AI i dine valgte overenskomster";
   $("dlgm").innerHTML = valgte.map(d => `<a href="${esc(d.pdf)}" rel="noopener">${esc(d.titel)}</a>`).join(" · ");
   $("dlgadv").innerHTML = nyBoks(valgte);
@@ -392,7 +397,7 @@ function åbnMine(){
 }
 function åbn(id){
   const d = docs.find(x => x.id === id); if (!d) return;
-  aktiv = d; historik = []; $("aimrk").textContent = "Spørg AI i denne overenskomst";
+  stopMik(); aktiv = d; historik = []; $("aimrk").textContent = "Spørg AI i denne overenskomst";
   $("dlgt").textContent = d.titel;
   $("dlgm").innerHTML = [d.kilde, d.nummer, d.runde].filter(Boolean).map(esc).join(" · ") + ` · <a href="${esc(d.pdf)}" rel="noopener">PDF</a>`;
   $("dlgadv").innerHTML = d.gaeldende === false ? `<p class="advar">${d.afloest_af && d.afloest_af.length ? `Dokumentet er afløst af ${d.afloest_af.map(esc).join(", ")}.` : "Dokumentet er fjernet hos kilden."} Svaret gælder måske ikke længere.</p>` : "";
@@ -435,25 +440,71 @@ $("luk").addEventListener("click", lukAi);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("aip").hidden) lukAi(); });
 $("askq").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!$("askb").disabled) $("askf").requestSubmit(); } });
 const TÆNK = t => `<div class="taenker" role="status"><i></i><i></i><i></i><span>${t}</span></div>`;
-/* Tale til tekst i browseren (Chrome, Edge, Safari). Knappen vises kun, hvor browseren kan. */
+/* Tale til tekst i browseren (Chrome, Edge, Safari). Knappen vises kun, hvor browseren kan.
+   Statuslinjen under feltet viser altid, hvad der sker, også når browserens taletjeneste svigter. */
 const Tale = window.SpeechRecognition || window.webkitSpeechRecognition;
-let genk = null, mikKnap = null;
-function stopMik(){ if (genk) { genk.stop(); } }
+const SKIFT = " Prøv igen, eller åbn siden i Google Chrome.";
+const TALEFEJL = {
+  "not-allowed": "Browseren har ikke adgang til mikrofonen. Klik på ikonet til venstre for adressen, tillad mikrofonen, og prøv igen.",
+  "service-not-allowed": "Browseren tillader ikke tale til tekst her." + SKIFT,
+  "network": "Browserens taletjeneste svarer ikke." + SKIFT,
+  "language-not-supported": "Browseren kan ikke omsætte dansk tale til tekst." + SKIFT,
+  "audio-capture": "Der blev ikke fundet en mikrofon. Tjek, at den er tilsluttet og slået til.",
+  "no-speech": "Der blev ikke hørt noget. Tjek mikrofonen." + SKIFT
+};
+let optag = null;
+function micStatus(felt, tekst, type){
+  const form = felt.closest("form");
+  let p = form.nextElementSibling;
+  if (!p || !p.classList.contains("mikstatus")) { p = document.createElement("p"); p.setAttribute("role", "status"); form.after(p); }
+  p.className = "mikstatus " + (type || ""); p.textContent = tekst; p.hidden = !tekst;
+}
+/* Slutter optagelsen med det samme. Sen tekst fra browseren må ikke lande i et felt, der er sendt eller rettet. */
+function stopMik(){ if (optag) { const o = optag; o.slut(""); o.genk.abort(); } }
+function startMik(b){
+  const felt = $(b.dataset.mik), start = felt.value.trim() ? felt.value.trim() + " " : "", genk = new Tale();
+  let vagt = 0, hoert = false, startet = false;
+  const vent = (ms, t) => { clearTimeout(vagt); vagt = setTimeout(() => { o.slut(t, "fejl"); genk.abort(); }, ms); };
+  const o = { genk, knap: b, felt, slut(t, type){
+    if (optag !== o) return;
+    clearTimeout(vagt); optag = null; b.setAttribute("aria-pressed", "false"); micStatus(felt, t, type);
+  } };
+  optag = o;
+  genk.lang = "da-DK"; genk.interimResults = true;
+  genk.continuous = !/Android/i.test(navigator.userAgent); /* Chrome på Android gentager ordene ved continuous */
+  genk.onstart = () => { startet = true; if (optag === o) { micStatus(felt, "Lytter … tal nu. Tryk på mikrofonen igen for at stoppe.", "lytter"); vent(12000, TALEFEJL["no-speech"]); } };
+  genk.onresult = ev => {
+    if (optag !== o) return;
+    clearTimeout(vagt); hoert = true;
+    let t = ""; for (const r of ev.results) t += r[0].transcript;
+    felt.value = (start + t.trimStart()).slice(0, felt.maxLength > 0 ? felt.maxLength : undefined);
+    felt.scrollTop = felt.scrollHeight; felt.scrollLeft = felt.scrollWidth;
+  };
+  genk.onerror = ev => {
+    if (ev.error === "aborted" || (ev.error === "no-speech" && hoert)) return;
+    o.slut(TALEFEJL[ev.error] || "Mikrofonen kunne ikke bruges." + SKIFT, "fejl");
+  };
+  genk.onend = () => { if (optag !== o) return; o.slut(hoert ? "" : TALEFEJL["no-speech"], hoert ? "" : "fejl"); if (hoert) felt.focus({preventScroll: true}); };
+  b.setAttribute("aria-pressed", "true");
+  micStatus(felt, "Starter mikrofonen … sig ja, hvis browseren spørger om lov.", "lytter");
+  /* Nogle browsere svarer aldrig. Vent længe, mens brugeren tager stilling til tilladelsen, og kort når den er givet. */
+  const IGANG = "Mikrofonen kom ikke i gang." + SKIFT;
+  vent(30000, IGANG);
+  if (navigator.permissions) navigator.permissions.query({name: "microphone"}).then(s => {
+    const kort = () => { if (s.state === "granted" && optag === o && !startet) vent(6000, IGANG); };
+    kort(); s.onchange = kort;
+  }).catch(() => {});
+  try { genk.start(); } catch (err) { o.slut("Mikrofonen kunne ikke startes." + SKIFT, "fejl"); }
+}
 if (Tale) {
   document.querySelectorAll(".mik").forEach(b => b.hidden = false);
   document.addEventListener("click", e => {
     const b = e.target.closest(".mik"); if (!b) return;
-    if (genk) { const samme = mikKnap === b; stopMik(); if (samme) return; }
-    const felt = $(b.dataset.mik), start = felt.value ? felt.value.trim() + " " : "";
-    genk = new Tale(); genk.lang = "da-DK"; genk.interimResults = true; genk.continuous = true;
-    mikKnap = b; b.setAttribute("aria-pressed", "true");
-    genk.onresult = ev => { let t = ""; for (const r of ev.results) t += r[0].transcript; felt.value = start + t; };
-    genk.onerror = ev => { if (ev.error === "not-allowed") alertFejl(felt, "Giv browseren lov til at bruge mikrofonen for at tale."); };
-    genk.onend = () => { b.setAttribute("aria-pressed", "false"); genk = null; mikKnap = null; felt.focus(); };
-    try { genk.start(); } catch (err) { genk = null; b.setAttribute("aria-pressed", "false"); }
+    if (optag && optag.knap === b) { micStatus(optag.felt, ""); optag.genk.stop(); return; } /* stop() giver de sidste ord med */
+    stopMik(); startMik(b);
   });
+  document.addEventListener("input", e => { if (optag && e.target === optag.felt) stopMik(); });
 }
-function alertFejl(felt, t){ const p = document.createElement("p"); p.className = "fejl"; p.textContent = t; felt.closest("form").after(p); setTimeout(() => p.remove(), 6000); }
 $("res").addEventListener("click", e => { const b = e.target.closest("[data-ask]"); if (b) åbn(b.dataset.ask); });
 document.addEventListener("click", e => {
   const m = e.target.closest("[data-mine]");
