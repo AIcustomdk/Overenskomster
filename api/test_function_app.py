@@ -217,3 +217,39 @@ def test_spoerg_paa_tvaers_af_valgte(monkeypatch):
 def test_for_mange_valgte():
     s, d = kald(fa.spoerg, {"ids": [f"kl:{i}" for i in range(11)], "spoergsmaal": "x"})
     assert s == 400
+
+
+class FindClaude(FalskClaude):
+    def create(self, **kw):
+        self.kald.append(kw)
+        svar = json.dumps({"forslag": [{"id": "kl:66.01", "begrundelse": "Passer"}], "bemaerkning": ""})
+        return NS(content=[NS(type="text", text=svar)])
+
+
+def _find(ip="1.2.3.4"):
+    return kald(fa.find, {"beskrivelse": "dagplejer i en kommune"}, ip=ip)
+
+
+def test_find_samlet_loft_gaelder_paa_tvaers_af_adresser(monkeypatch):
+    monkeypatch.setattr(fa, "_claude", FindClaude())
+    monkeypatch.setattr(fa, "FIND_LOFT_PR_DAG", 2)
+    assert [_find(f"10.0.0.{i}")[0] for i in range(4)] == [200, 200, 429, 429]
+    assert len(fa._claude.kald) == 2
+
+
+def test_find_brugerloft_bruger_ikke_af_det_samlede(monkeypatch):
+    monkeypatch.setattr(fa, "_claude", FindClaude())
+    monkeypatch.setattr(fa, "FIND_PR_DAG", 1)
+    monkeypatch.setattr(fa, "FIND_LOFT_PR_DAG", 2)
+    assert [_find()[0], _find()[0], _find("5.6.7.8")[0]] == [200, 429, 200]
+
+
+def test_find_fejl_hos_claude_taeller_ikke(monkeypatch):
+    class Nede(FalskClaude):
+        def create(self, **kw):
+            raise fa.anthropic.APIError("nede", request=None, body=None)
+    monkeypatch.setattr(fa, "FIND_LOFT_PR_DAG", 1)
+    monkeypatch.setattr(fa, "_claude", Nede())
+    assert _find()[0] == 502
+    monkeypatch.setattr(fa, "_claude", FindClaude())
+    assert _find()[0] == 200

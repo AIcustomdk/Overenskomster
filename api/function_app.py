@@ -12,6 +12,7 @@ Indstillinger (Application settings):
   FIND_MODEL              standard claude-haiku-5-5
   GRATIS_PR_DAG           standard 2
   LOFT_PR_DAG             standard 500 (alle brugere tilsammen)
+  FIND_LOFT_PR_DAG        standard 500 (alle brugere tilsammen i "Find din overenskomst")
   HASH_SALT               tilfældig tekst; bruges til at gøre IP-adresser uigenkendelige
   TEST_NOEGLE             sættes kun midlertidigt af test-workflowet: kald med headeren
                           X-Test-Noegle springer brugerloftet over og må vælge model
@@ -43,6 +44,7 @@ FIND_MODEL = os.environ.get("FIND_MODEL", "claude-haiku-5-5")
 GRATIS_PR_DAG = int(os.environ.get("GRATIS_PR_DAG", "2"))
 FIND_PR_DAG = int(os.environ.get("FIND_PR_DAG", "10"))
 LOFT_PR_DAG = int(os.environ.get("LOFT_PR_DAG", "500"))
+FIND_LOFT_PR_DAG = int(os.environ.get("FIND_LOFT_PR_DAG", "500"))
 TEST_MODELLER = {"claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"}
 MAKS_SPØRGSMÅL = 1000          # tegn
 MAKS_TIDLIGERE = 3              # opfølgende spørgsmål i samme samtale
@@ -398,7 +400,11 @@ def find(req: func.HttpRequest) -> func.HttpResponse:
     beskrivelse = str(_json_ind(req).get("beskrivelse", "")).strip()
     if not beskrivelse or len(beskrivelse) > 500:
         return _fejl("Beskriv stilling og arbejdsplads på højst 500 tegn.")
-    if _tæl(_bruger(req), "find", FIND_PR_DAG) is None:
+    bruger = _bruger(req)
+    if _tæl("_i_alt", "find", FIND_LOFT_PR_DAG) is None:
+        return _fejl("Der er lavet mange søgninger i dag. Prøv igen i morgen.", 429)
+    if _tæl(bruger, "find", FIND_PR_DAG) is None:
+        _giv_tilbage("_i_alt", "find")
         return _fejl("Du har brugt dagens søgninger. Prøv igen i morgen.", 429)
     katalog = _katalog()
     liste = "\n".join(f"{d['id']} | {d['omraade']} | {d.get('nummer', '')} | {d['titel']}"
@@ -412,8 +418,11 @@ def find(req: func.HttpRequest) -> func.HttpResponse:
             output_config={"format": {"type": "json_schema", "schema": FIND_SKEMA}},
         )
         data = json.loads(next(b.text for b in r.content if b.type == "text"))
-    except (anthropic.APIError, StopIteration, ValueError):
+    except (anthropic.APIError, StopIteration, ValueError) as fejl:
         log.exception("Find fejlede")
+        if isinstance(fejl, anthropic.APIError):   # intet svar fra Claude, så søgningen tæller ikke med
+            _giv_tilbage(bruger, "find")
+            _giv_tilbage("_i_alt", "find")
         return _fejl("Søgningen virkede ikke lige nu. Prøv igen om lidt.", 502)
     forslag = [{**katalog[f["id"]], "begrundelse": f["begrundelse"]} for f in data["forslag"] if f["id"] in katalog][:3]
     return _svar({"forslag": forslag, "bemaerkning": data.get("bemaerkning", "")})
